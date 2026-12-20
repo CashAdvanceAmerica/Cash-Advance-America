@@ -20,6 +20,13 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  // The pre-qualification and bank-authorization steps now live in the single application form.
+  async redirects() {
+    return [
+      { source: "/get-pre-qualified", destination: "/apply", permanent: true },
+      { source: "/bank-authorization", destination: "/apply", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },

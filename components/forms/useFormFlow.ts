@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from "react";
 import type { z } from "zod";
 import { fieldErrors } from "@/lib/validation";
+import { scrollToTarget } from "@/lib/scroll";
 
 export type Values = Record<string, string | boolean>;
 type Status = "idle" | "submitting" | "success" | "error";
@@ -34,13 +35,16 @@ export function useFormFlow<S extends z.ZodType>({
   const [result, setResult] = useState<Record<string, unknown> | null>(null);
   const valuesRef = useRef(values);
   valuesRef.current = values;
+  // Callers pass array literals; keep a stable reference so callbacks below don't change every render.
+  const moneyRef = useRef(moneyFields);
+  moneyRef.current = moneyFields;
 
   const computeErrors = useCallback(
     (v: Values) => {
-      const res = schema.safeParse(normalize(v, moneyFields));
+      const res = schema.safeParse(normalize(v, moneyRef.current));
       return res.success ? {} : fieldErrors(res.error);
     },
-    [schema, moneyFields],
+    [schema],
   );
 
   const set = useCallback(
@@ -110,7 +114,7 @@ export function useFormFlow<S extends z.ZodType>({
       const res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(normalize(valuesRef.current, moneyFields)),
+        body: JSON.stringify(normalize(valuesRef.current, moneyRef.current)),
         credentials: "same-origin",
         cache: "no-store",
       });
@@ -126,14 +130,16 @@ export function useFormFlow<S extends z.ZodType>({
       setStatus("success");
       // Clear sensitive values from memory once submitted.
       setValues(initial);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const top = document.getElementById("application") ?? document.querySelector("main");
+      if (top instanceof HTMLElement) scrollToTarget(top, -120);
       return { ok: true as const, fields: {} };
     } catch {
       setFormError("Network error — please check your connection and try again.");
       setStatus("error");
       return { ok: false as const, fields: {} };
     }
-  }, [computeErrors, endpoint, initial, moneyFields]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [computeErrors, endpoint]);
 
   const fieldProps = (name: string) => ({
     name,

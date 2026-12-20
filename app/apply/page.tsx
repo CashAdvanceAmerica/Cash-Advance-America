@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FileSignature, ShieldCheck, Scale, Clock3 } from "lucide-react";
+import { FileSignature, ShieldCheck, Scale, Clock3, SearchCheck } from "lucide-react";
 import { ApplicationForm } from "@/components/forms/ApplicationForm";
 import { FormPageLayout, AsideCard } from "@/components/ui/FormPageLayout";
 import { LOAN_PURPOSES } from "@/lib/validation";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Apply for a Loan",
-  description: "Complete a secure loan application with Patriot Finance.",
+  title: "Apply & Check Your Credit Score",
+  description: "One secure application: your details, a soft credit score check and bank verification — all in one place.",
 };
 
 export default async function ApplyPage({ searchParams }: { searchParams: Promise<{ purpose?: string }> }) {
@@ -16,11 +16,15 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
   const defaultPurpose = LOAN_PURPOSES.some(([c]) => c === purpose) ? purpose! : "";
   return (
     <FormPageLayout
-      eyebrow="Apply for a loan"
-      title={<>Your application, <span className="text-gradient-gold">start to finish.</span></>}
-      intro="Four short steps. Your progress stays on this page, and nothing is submitted until you review and sign."
+      eyebrow="Apply · Credit check · Bank verification"
+      title={<>One form. <span className="text-gradient-gold">Everything in one place.</span></>}
+      intro="Five short steps — about you, your home, your loan, your bank account, then review and sign. We run a soft credit check (no impact on your score) and verify your bank details, and nothing is submitted until you sign."
       aside={
         <>
+          <AsideCard icon={<SearchCheck className="h-5 w-5" />} title="Credit score included">
+            With your authorization we run a soft inquiry and show your credit score as soon as you submit. A soft inquiry
+            does not affect your credit score.
+          </AsideCard>
           <AsideCard icon={<FileSignature className="h-5 w-5" />} title="Review before you sign">
             You&apos;ll see a summary of your details before signing electronically. Submitting an application does not
             obligate you to accept any offer.

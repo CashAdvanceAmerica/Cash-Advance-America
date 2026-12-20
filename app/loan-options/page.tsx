@@ -50,7 +50,7 @@ export default function LoanOptionsPage() {
                       <h2 className="mt-6 text-3xl font-semibold">{loan.title}</h2>
                       <p className="mt-3 leading-relaxed text-silver-300">{loan.short}</p>
                       <div className="mt-8 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
-                        <Link href={`/get-pre-qualified?purpose=${purposeFor[loan.slug]}`} className="inline-flex items-center justify-center gap-2 rounded-full bg-patriot-600 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-patriot-500">
+                        <Link href={`/apply?purpose=${purposeFor[loan.slug]}`} className="inline-flex items-center justify-center gap-2 rounded-full bg-patriot-600 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-patriot-500">
                           Check my options <ArrowRight className="h-4 w-4" />
                         </Link>
                         <Link href={`/apply?purpose=${purposeFor[loan.slug]}`} className="inline-flex items-center justify-center rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:border-gold-400/50">

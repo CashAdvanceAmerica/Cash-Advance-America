@@ -10,9 +10,7 @@ Premium, conversion-focused lending website for **Patriot Finance**: cinematic 3
 | --- | --- |
 | `/` | Cinematic 3D hero, loan options, how it works, security, FAQ, contact |
 | `/loan-options` | Personal, Business, Auto, Debt Consolidation — uses, requirements, considerations |
-| `/apply` | 4-step loan application with review + e-signature |
-| `/get-pre-qualified` | 3-step pre-qualification + **credit score check** (soft pull) with animated score gauge |
-| `/bank-authorization` | Bank name, account & routing verification (live routing lookup) + Nacha/Reg E ACH authorization |
+| `/apply` | **The single form**: about you → home → loan & income → bank account (live routing lookup) → review & e-sign with FCRA, ACH (Nacha/Reg E), E-Sign and Terms consents. One submission runs the **soft credit score check** and **bank verification** and shows both results. `/get-pre-qualified` and `/bank-authorization` permanently redirect here. |
 | `/legal/*` | Privacy (GLBA + CCPA), Terms, Security & Encryption, Lending Disclosures (ECOA, MLA, PATRIOT Act, TILA), E-Sign Consent, FCRA Credit Authorization |
 
 On successful submission every form shows: *"Thank you for submitting! After verification of your details, we will get back to you within the next 24 hours."* with a reference ID, and a confirmation email is sent (no sensitive data in emails).
@@ -86,7 +84,7 @@ Verify `patriotfinance.site` in Resend (SPF, DKIM, DMARC), then set `RESEND_API_
 - **API pipeline** (`lib/server/handler.ts`): same-origin check → rate limit → 16 KB body cap → honeypot → Zod validation (shared with the client) → persist → generic responses. Logs never include payloads.
 - **Database:** RLS on, anon/authenticated revoked, service-role used server-side only.
 - **Consent evidence:** versioned consent strings, typed-name signature and timestamp stored per submission.
-- **Compliance statement** (`site.compliance` in `lib/site.ts`) shown on the bank page, footer, security page and emails. The Bank Authorization form collects bank name, account and routing numbers only.
+- **Compliance statement** (`site.compliance` in `lib/site.ts`) shown in the application, footer, security page and emails. The bank step collects bank name, account and routing numbers only.
 
 > The in-memory rate limiter works per instance. For serverless/multi-region hosting, back it with Redis (e.g. Upstash) or a Supabase table.
 

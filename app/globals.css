@@ -25,7 +25,9 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-tap-highlight-color: transparent; }
+  /* Smooth scrolling is handled by Lenis on desktop; native CSS smoothing would fight it. */
+  html:not(.lenis) { scroll-behavior: smooth; }
   body {
     @apply bg-navy-950 text-silver-100 font-sans antialiased;
     font-feature-settings: "ss01", "cv11";

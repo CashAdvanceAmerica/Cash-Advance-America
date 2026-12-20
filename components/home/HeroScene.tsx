@@ -236,7 +236,7 @@ export default function HeroScene({ progress }: { progress?: MotionValue<number>
       }}
     >
       <Canvas
-        dpr={[1, 1.75]}
+        dpr={[1, 1.5]}
         frameloop={visible ? "always" : "never"}
         camera={{ position: [0, 0.2, 9], fov: 34 }}
         gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}

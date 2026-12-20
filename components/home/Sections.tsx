@@ -161,7 +161,7 @@ export function CtaBand({ title = "Ready to see your options?", body = "Start wi
           <h2 className="text-3xl font-semibold sm:text-5xl">{title}</h2>
           <p className="mt-4 text-lg text-silver-300">{body}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/get-pre-qualified">Get Pre-Qualified <ArrowRight className="h-4 w-4" /></ButtonLink>
+            <ButtonLink href="/apply">Apply Now <ArrowRight className="h-4 w-4" /></ButtonLink>
             <ButtonLink href="/apply" variant="secondary">Start full application</ButtonLink>
           </div>
         </div>

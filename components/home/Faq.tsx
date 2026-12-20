@@ -12,8 +12,8 @@ export const FAQS: FaqItem[] = [
     a: "Pre-qualification uses a soft credit inquiry, which does not affect your credit score. If you later choose to move forward with a specific offer, the lender may perform a hard inquiry, which can affect your score. You will be told before that happens.",
   },
   {
-    q: "What information do I need to get pre-qualified?",
-    a: "Your name, phone number, email, home address, date of birth, Social Security number, income and the amount you'd like to explore. Your SSN and date of birth are used only to verify your identity and review your credit information with your permission.",
+    q: "What information do I need to apply?",
+    a: "Your name, phone number, email, home address, date of birth, Social Security number, income, the amount you'd like to explore, and your bank name, routing and account number. Your SSN and date of birth are used only to verify your identity and review your credit information with your permission.",
   },
   {
     q: "How soon will I hear back?",
@@ -24,8 +24,8 @@ export const FAQS: FaqItem[] = [
     a: "Every page is served over TLS encryption. Sensitive fields — Social Security number, date of birth, bank routing and account numbers — are additionally encrypted with AES-256 before they are stored, and access is restricted to authorized staff. See our Security & Encryption page for details.",
   },
   {
-    q: "Why would I complete the Bank Authorization?",
-    a: "Only if you move forward with an approved loan. The authorization lets funds be deposited to — and, if you agree, scheduled payments drawn from — your account by ACH. You can revoke it at any time. To pre-approve eligibility we verify your bank name, account number and routing number, in line with applicable law and the Nacha Operating Rules.",
+    q: "Why does the application ask for my bank details?",
+    a: "To pre-approve eligibility we verify your bank name, account number and routing number, in line with applicable law and the Nacha Operating Rules. The ACH authorization you sign is used only if you move forward with an approved loan: it lets funds be deposited to — and, if you agree, scheduled payments drawn from — your account by ACH. You can revoke it at any time.",
   },
   {
     q: "Is Patriot Finance a government program or a bank?",

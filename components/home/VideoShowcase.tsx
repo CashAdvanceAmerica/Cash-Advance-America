@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Play, X } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { lockScroll } from "@/lib/scroll";
 
 const VIDEOS = [
   { id: "offer-loans", title: "What we offer", body: "Personal, business, auto and debt-consolidation options in 30 seconds." },
@@ -15,7 +16,14 @@ type Video = (typeof VIDEOS)[number];
 
 function VideoCard({ v, i, onOpen }: { v: Video; i: number; onOpen: () => void }) {
   const ref = useRef<HTMLVideoElement>(null);
-  const play = () => { const el = ref.current; if (el) { el.currentTime = 0; void el.play().catch(() => {}); } };
+  // The <video> element is only mounted once the card is hovered/focused, so scrolling past never decodes video.
+  const [preview, setPreview] = useState(false);
+  const play = () => {
+    if (!window.matchMedia("(hover: hover)").matches) return;
+    setPreview(true);
+    const el = ref.current;
+    if (el) { el.currentTime = 0; void el.play().catch(() => {}); }
+  };
   const stop = () => ref.current?.pause();
   return (
     <Reveal delay={i * 0.08}>
@@ -30,16 +38,20 @@ function VideoCard({ v, i, onOpen }: { v: Video; i: number; onOpen: () => void }
         aria-label={`Play video: ${v.title} (30 seconds)`}
       >
         <div className="relative aspect-video overflow-hidden">
-          <video
-            ref={ref}
-            src={`/videos/${v.id}.mp4`}
-            poster={`/videos/${v.id}.jpg`}
-            muted
-            playsInline
-            loop
-            preload="none"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/videos/${v.id}.jpg`} alt="" loading="lazy" decoding="async" width={1280} height={720} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+          {preview && (
+            <video
+              ref={ref}
+              src={`/videos/${v.id}.mp4`}
+              muted
+              playsInline
+              loop
+              autoPlay
+              preload="auto"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/10 to-transparent" />
           <span className="absolute top-4 right-4 rounded-full border border-white/15 bg-navy-950/70 px-2.5 py-1 font-mono text-xs text-silver-200 backdrop-blur">0:30</span>
           <span className="absolute right-4 bottom-4 grid h-12 w-12 place-items-center rounded-full bg-patriot-600 text-white shadow-lg shadow-patriot-600/40 transition-transform duration-300 group-hover:scale-110">
@@ -59,9 +71,13 @@ export function VideoShowcase() {
   const [open, setOpen] = useState<Video | null>(null);
   useEffect(() => {
     if (!open) return;
+    lockScroll(true);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(null);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      lockScroll(false);
+    };
   }, [open]);
 
   return (

@@ -1,5 +1,6 @@
 "use client";
 
+import { lockScroll } from "@/lib/scroll";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -23,7 +24,9 @@ export function Header() {
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    lockScroll(true);
+    return () => lockScroll(false);
   }, [open]);
 
   return (
@@ -67,10 +70,10 @@ export function Header() {
             <Lock className="h-3.5 w-3.5 text-gold-400" aria-hidden /> Encrypted
           </span>
           <Link
-            href="/get-pre-qualified"
+            href="/apply"
             className="rounded-full bg-gradient-to-b from-patriot-500 to-patriot-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(201,38,58,0.9)] transition-transform hover:-translate-y-0.5"
           >
-            Get Pre-Qualified
+            Apply Now
           </Link>
         </div>
 
@@ -110,10 +113,10 @@ export function Header() {
               </Link>
             ))}
             <Link
-              href="/get-pre-qualified"
+              href="/apply"
               className="mt-2 block rounded-xl bg-patriot-600 px-4 py-3.5 text-center font-semibold text-white"
             >
-              Get Pre-Qualified
+              Apply Now
             </Link>
           </motion.nav>
         )}

@@ -75,12 +75,12 @@ export function Hero() {
             className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
           >
             <Magnetic className="w-full sm:w-auto">
-              <ButtonLink href="/get-pre-qualified" className="w-full sm:w-auto">
-                Get Pre-Qualified <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ButtonLink href="/apply" className="w-full sm:w-auto">
+                Apply Now <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </ButtonLink>
             </Magnetic>
             <Magnetic className="w-full sm:w-auto">
-              <ButtonLink href="/get-pre-qualified#credit" variant="secondary" className="w-full sm:w-auto">
+              <ButtonLink href="/apply" variant="secondary" className="w-full sm:w-auto">
                 Check Credit Score
               </ButtonLink>
             </Magnetic>

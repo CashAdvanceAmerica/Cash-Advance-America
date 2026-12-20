@@ -59,27 +59,33 @@ export function ConsentContact(p: CheckProps) {
 
 export function StepIndicator({ steps, current }: { steps: string[]; current: number }) {
   return (
-    <ol className="mb-8 grid gap-2" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} aria-label="Progress">
-      {steps.map((s, i) => {
-        const state = i < current ? "done" : i === current ? "current" : "todo";
-        return (
-          <li key={s} aria-current={state === "current" ? "step" : undefined} className={`min-w-0 ${state === "current" ? "overflow-visible whitespace-nowrap" : ""}`}>
-            <div className="h-1 overflow-hidden rounded-full bg-white/10">
-              <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-patriot-500 to-gold-400"
-                initial={false}
-                animate={{ width: state === "todo" ? "0%" : "100%" }}
-                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              />
-            </div>
-            <p className={`mt-2 text-[11px] sm:truncate font-medium uppercase tracking-wider ${state === "todo" ? "text-silver-500" : "text-white"}`}>
-              <span className="text-gold-400">{String(i + 1).padStart(2, "0")}</span>{" "}
-              <span className={state === "current" ? "" : "hidden sm:inline"}>{s}</span>
-            </p>
-          </li>
-        );
-      })}
-    </ol>
+    <div className="mb-8">
+      {/* Phones: one clear line for the current step, so long labels never clip. */}
+      <p className="mb-3 text-xs font-medium uppercase tracking-wider text-white sm:hidden" aria-hidden>
+        <span className="text-gold-400">Step {current + 1} of {steps.length}</span> · {steps[current]}
+      </p>
+      <ol className="grid gap-2" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} aria-label="Progress">
+        {steps.map((s, i) => {
+          const state = i < current ? "done" : i === current ? "current" : "todo";
+          return (
+            <li key={s} aria-current={state === "current" ? "step" : undefined} className="min-w-0">
+              <div className="h-1 overflow-hidden rounded-full bg-white/10">
+                <motion.div
+                  className="h-full rounded-full bg-gradient-to-r from-patriot-500 to-gold-400"
+                  initial={false}
+                  animate={{ width: state === "todo" ? "0%" : "100%" }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                />
+              </div>
+              <p className={`mt-2 hidden truncate text-[11px] font-medium uppercase tracking-wider sm:block ${state === "todo" ? "text-silver-500" : "text-white"}`}>
+                <span className="text-gold-400">{String(i + 1).padStart(2, "0")}</span> {s}
+              </p>
+              <span className="sr-only">{`Step ${i + 1}: ${s}${state === "done" ? " (complete)" : ""}`}</span>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
   );
 }
 

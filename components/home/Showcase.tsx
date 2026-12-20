@@ -55,7 +55,7 @@ export function CreditShowcase() {
           </ul>
           <div className="mt-10">
             <Magnetic>
-              <ButtonLink href="/get-pre-qualified#credit">
+              <ButtonLink href="/apply">
                 <SearchCheck className="h-4 w-4" /> Check my credit score <ArrowRight className="h-4 w-4" />
               </ButtonLink>
             </Magnetic>
@@ -95,15 +95,15 @@ function StackCard({ i, total, progress, stacked }: { i: number; total: number; 
   const dim = useTransform(progress, [(i + 1) / total - 0.05, Math.min(1, (i + 2) / total)], [0, i === total - 1 ? 0 : 0.55]);
   return (
     <div
-      className={stacked ? "sticky top-0 flex h-[100svh] items-center justify-center" : "flex justify-center py-3"}
-      style={stacked ? { paddingTop: `${80 + i * 22}px` } : undefined}
+      className="flex justify-center py-3 [@media(min-width:768px)_and_(min-height:640px)]:sticky [@media(min-width:768px)_and_(min-height:640px)]:top-0 [@media(min-width:768px)_and_(min-height:640px)]:h-[100svh] [@media(min-width:768px)_and_(min-height:640px)]:items-center [@media(min-width:768px)_and_(min-height:640px)]:pb-0 [@media(min-width:768px)_and_(min-height:640px)]:pt-[var(--stack-pt)]"
+      style={{ "--stack-pt": `${80 + i * 22}px` } as React.CSSProperties}
     >
       <motion.article
         style={stacked ? { scale } : undefined}
-        className="relative flex w-full md:min-h-[58vh] max-w-6xl origin-top flex-col justify-center overflow-hidden rounded-[36px] border border-white/12 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 p-8 shadow-[0_-30px_80px_-20px_rgba(0,0,0,0.9)] sm:p-14"
+        className="relative flex w-full will-change-transform [contain:paint] md:min-h-[58vh] max-w-6xl origin-top flex-col justify-center overflow-hidden rounded-[36px] border border-white/12 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 p-8 shadow-[0_-24px_48px_-16px_rgba(0,0,0,0.85)] sm:p-14"
       >
         {stacked && <motion.div aria-hidden style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-10 bg-navy-950" />}
-        <div aria-hidden className={`absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gradient-to-br ${loan.accent} blur-3xl`} />
+        <div aria-hidden className="absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full opacity-70" style={{ background: "radial-gradient(closest-side, rgba(201,38,58,0.28), rgba(42,91,176,0.14) 55%, transparent)" }} />
         <span aria-hidden className="pointer-events-none absolute -bottom-16 right-6 font-display text-[10rem] font-bold leading-none text-white/[0.035] sm:text-[16rem]">0{i + 1}</span>
         <div className="relative grid gap-10 md:grid-cols-[1.1fr_1fr]">
           <div>
@@ -148,11 +148,7 @@ export function StackedLoans() {
   const stacked = useStacked();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   return (
-    <div
-      ref={ref}
-      className={`relative mx-auto max-w-7xl px-5 sm:px-8 ${stacked ? "" : "py-10"}`}
-      style={stacked ? { height: `${LOANS.length * 100}svh` } : undefined}
-    >
+    <div ref={ref} className="relative mx-auto max-w-7xl px-5 py-10 sm:px-8 [@media(min-width:768px)_and_(min-height:640px)]:h-[400svh] [@media(min-width:768px)_and_(min-height:640px)]:py-0">
       {LOANS.map((l, i) => (
         <StackCard key={l.slug} i={i} total={LOANS.length} progress={scrollYProgress} stacked={stacked} />
       ))}
@@ -175,14 +171,21 @@ export function HorizontalSteps() {
   const track = useRef<HTMLDivElement>(null);
   const [dist, setDist] = useState(0);
   useEffect(() => {
+    const el = track.current;
     const measure = () => {
-      const el = track.current;
       if (!el || window.innerWidth < 1024) return setDist(0);
       setDist(Math.max(0, el.scrollWidth - window.innerWidth + 40));
     };
     measure();
+    // Re-measure when fonts/cards finish laying out, so the pinned track never jumps at the end.
+    const ro = new ResizeObserver(measure);
+    if (el) ro.observe(el);
+    document.fonts?.ready.then(measure);
     window.addEventListener("resize", measure);
-    return () => window.removeEventListener("resize", measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, []);
   const x = useTransform(scrollYProgress, [0.05, 0.95], [0, -dist]);
   const bar = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
@@ -211,7 +214,7 @@ export function HorizontalSteps() {
             </article>
           ))}
           <div className="hidden shrink-0 items-center lg:flex lg:w-[30vw]">
-            <ButtonLink href="/get-pre-qualified">Start now <ArrowRight className="h-4 w-4" /></ButtonLink>
+            <ButtonLink href="/apply">Start now <ArrowRight className="h-4 w-4" /></ButtonLink>
           </div>
         </motion.div>
       </div>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "motion/react";
+import { scrollToTarget } from "@/lib/scroll";
 
 /** Fixed right-edge tick rail showing the current chapter (sections with data-chapter). */
 export function ChapterRail() {
@@ -27,7 +28,7 @@ export function ChapterRail() {
           <li key={c.label}>
             <button
               type="button"
-              onClick={() => c.el.scrollIntoView({ behavior: "smooth" })}
+              onClick={() => scrollToTarget(c.el, -80)}
               className="group flex items-center gap-3"
               aria-current={i === active ? "true" : undefined}
             >

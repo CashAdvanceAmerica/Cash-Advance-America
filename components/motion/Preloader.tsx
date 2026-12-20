@@ -1,5 +1,6 @@
 "use client";
 
+import { lockScroll } from "@/lib/scroll";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { EagleMark } from "@/components/brand/Logo";
@@ -10,6 +11,7 @@ export function Preloader() {
   const [n, setN] = useState(0);
 
   const started = useRef(false);
+  const locked = useRef(false);
 
   useEffect(() => {
     // `started` survives StrictMode's effect re-run so the intro always completes.
@@ -18,7 +20,10 @@ export function Preloader() {
     sessionStorage.setItem("pf-intro", "1");
     setShow(true);
     const failsafe = setTimeout(() => setShow(false), 4000);
-    document.documentElement.style.overflow = "hidden";
+    if (!locked.current) {
+      locked.current = true;
+      lockScroll(true);
+    }
     const t0 = performance.now();
     let id = 0;
     const tick = (t: number) => {
@@ -35,7 +40,10 @@ export function Preloader() {
   }, []);
 
   useEffect(() => {
-    if (!show) document.documentElement.style.overflow = "";
+    if (!show && locked.current) {
+      locked.current = false;
+      lockScroll(false);
+    }
   }, [show]);
 
   return (

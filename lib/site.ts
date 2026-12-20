@@ -39,9 +39,9 @@ export const site = {
 export const nav = [
   { href: "/", label: "Home" },
   { href: "/loan-options", label: "Loan Options" },
-  { href: "/apply", label: "Apply" },
-  { href: "/get-pre-qualified", label: "Get Pre-Qualified" },
-  { href: "/bank-authorization", label: "Bank Authorization" },
+  { href: "/apply", label: "Apply & Check Credit" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#contact", label: "Contact" },
 ] as const;
 
 export const legalLinks = [

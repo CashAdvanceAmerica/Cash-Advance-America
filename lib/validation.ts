@@ -134,50 +134,6 @@ const consentCore = {
   consentContact: z.boolean().optional(), // TCPA — optional, never a condition of service
 };
 
-/* ───────────────────────── Get Pre-Qualified ───────────────────────── */
-export const prequalSchema = z.object({
-  ...identity,
-  ...address,
-  loanPurpose: z.enum(purposeCodes, { message: "Select a purpose" }),
-  loanAmount: money(500, 100000, "an amount"),
-  annualIncome: money(0, 10_000_000, "your annual income"),
-  employmentStatus: z.enum(employmentCodes, { message: "Select employment status" }),
-  ...consentCore,
-  website: honeypot,
-});
-export type PrequalInput = z.input<typeof prequalSchema>;
-
-/* ───────────────────────── Full Application ───────────────────────── */
-export const applicationSchema = z.object({
-  ...identity,
-  ...address,
-  housingStatus: z.enum(housingCodes, { message: "Select housing status" }),
-  monthlyHousingPayment: money(0, 100000, "your monthly payment"),
-  yearsAtAddress: z.coerce.number().int().min(0).max(80),
-  loanPurpose: z.enum(purposeCodes, { message: "Select a purpose" }),
-  loanAmount: money(500, 100000, "an amount"),
-  employmentStatus: z.enum(employmentCodes, { message: "Select employment status" }),
-  employerName: trimmed(100).optional().or(z.literal("")),
-  jobTitle: trimmed(80).optional().or(z.literal("")),
-  annualIncome: money(0, 10_000_000, "your annual income"),
-  payFrequency: z.enum(["weekly", "biweekly", "semimonthly", "monthly", "other"], {
-    message: "Select pay frequency",
-  }),
-  militaryStatus: z.enum(["no", "yes", "dependent"], {
-    message: "Please answer the Military Lending Act question",
-  }),
-  ...consentCore,
-  signature: trimmed(120).min(3, "Type your full legal name to sign"),
-  website: honeypot,
-}).refine(
-  (v) => v.signature.toLowerCase().replace(/\s+/g, " ") ===
-    `${v.firstName} ${v.lastName}`.toLowerCase().replace(/\s+/g, " "),
-  { path: ["signature"], message: "Signature must match your first and last name" },
-);
-export type ApplicationInput = z.input<typeof applicationSchema>;
-
-/* ───────────────────────── Bank Authorization ───────────────────────── */
-
 /** ABA routing-number checksum (3-7-1 weighting). */
 export function isValidRouting(r: string) {
   if (!/^\d{9}$/.test(r)) return false;
@@ -186,41 +142,59 @@ export function isValidRouting(r: string) {
   return sum % 10 === 0 && !/^0{9}$/.test(r);
 }
 
-export const bankAuthSchema = z
+const filled = (v: unknown, keys: string[]) =>
+  typeof v === "object" && v !== null && keys.every((k) => typeof (v as Record<string, unknown>)[k] === "string" && (v as Record<string, string>)[k] !== "");
+
+const sameName = (sig: string, first: string, last: string) =>
+  sig.toLowerCase().replace(/\s+/g, " ") === `${first} ${last}`.toLowerCase().replace(/\s+/g, " ");
+
+/* ─────────── Single application: details, credit check, bank verification, e-sign ─────────── */
+export const applicationSchema = z
   .object({
-    referenceId: trimmed(40).optional().or(z.literal("")),
-    firstName: name,
-    lastName: name,
-    email,
-    phone,
+    ...identity,
+    militaryStatus: z.enum(["no", "yes", "dependent"], {
+      message: "Please answer the Military Lending Act question",
+    }),
+    ...address,
+    housingStatus: z.enum(housingCodes, { message: "Select housing status" }),
+    monthlyHousingPayment: money(0, 100000, "your monthly payment"),
+    yearsAtAddress: z.coerce.number({ message: "Enter years at address" }).int().min(0).max(80),
+    loanPurpose: z.enum(purposeCodes, { message: "Select a purpose" }),
+    loanAmount: money(500, 100000, "an amount"),
+    employmentStatus: z.enum(employmentCodes, { message: "Select employment status" }),
+    employerName: trimmed(100).optional().or(z.literal("")),
+    jobTitle: trimmed(80).optional().or(z.literal("")),
+    annualIncome: money(0, 10_000_000, "your annual income"),
+    payFrequency: z.enum(["weekly", "biweekly", "semimonthly", "monthly", "other"], {
+      message: "Select pay frequency",
+    }),
     accountHolder: trimmed(120).min(3, "Enter the name on the account"),
     bankName: trimmed(100).min(2, "Enter your bank's name"),
     accountType: z.enum(["checking", "savings"], { message: "Select account type" }),
-    routingNumber: z
-      .string()
-      .transform(digits)
-      .refine(isValidRouting, "Enter a valid 9-digit ABA routing number"),
+    routingNumber: z.string().transform(digits).refine(isValidRouting, "Enter a valid 9-digit ABA routing number"),
     accountNumber: z
       .string()
       .transform(digits)
       .refine((d) => /^\d{4,17}$/.test(d), "Enter a valid account number (4–17 digits)"),
     accountNumberConfirm: z.string().transform(digits),
+    ...consentCore,
     consentAch: mustAccept("ACH authorization is required to continue"),
-    consentEsign: mustAccept("You must consent to electronic records and signatures"),
-    consentTerms: mustAccept("You must agree to the Terms of Use and Privacy Policy"),
     signature: trimmed(120).min(3, "Type your full legal name to sign"),
     website: honeypot,
   })
-  .refine((v) => v.accountNumber === v.accountNumberConfirm, {
+  // `when` lets each cross-field check run as soon as its own fields are filled,
+  // even while other steps of the form are still empty.
+  .refine((v) => digits(String(v.accountNumber)) === digits(String(v.accountNumberConfirm)), {
     path: ["accountNumberConfirm"],
     message: "Account numbers do not match",
+    when: (p) => filled(p.value, ["accountNumber", "accountNumberConfirm"]),
   })
-  .refine(
-    (v) => v.signature.toLowerCase().replace(/\s+/g, " ") ===
-      `${v.firstName} ${v.lastName}`.toLowerCase().replace(/\s+/g, " "),
-    { path: ["signature"], message: "Signature must match your first and last name" },
-  );
-export type BankAuthInput = z.input<typeof bankAuthSchema>;
+  .refine((v) => sameName(String(v.signature), String(v.firstName), String(v.lastName)), {
+    path: ["signature"],
+    message: "Signature must match your first and last name",
+    when: (p) => filled(p.value, ["signature", "firstName", "lastName"]),
+  });
+export type ApplicationInput = z.input<typeof applicationSchema>;
 
 /* ───────────────────────── Contact ───────────────────────── */
 export const contactSchema = z.object({
