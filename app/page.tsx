@@ -5,15 +5,21 @@ import { CreditShowcase, StackedLoans, HorizontalSteps, Stats } from "@/componen
 import { Marquee } from "@/components/motion/Marquee";
 import { SectionHeading } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
+import { MorphLayer } from "@/components/motion/MorphLayer";
+import { ChapterRail } from "@/components/motion/ChapterRail";
 
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      <MorphLayer />
+      <ChapterRail />
+      <div data-chapter="Intro" data-morph="galaxy" data-morph-strength="0.35">
+        <Hero />
+      </div>
       <TrustStrip />
       <Marquee items={["Personal Loans", "Business Funding", "Auto Financing", "Debt Consolidation", "Credit Score Check"]} />
 
-      <section className="relative pt-16">
+      <section className="relative pt-16" data-chapter="Loan options" data-morph="briefcase" data-morph-side="right" data-morph-strength="0.5">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading
             eyebrow="Loan options"
@@ -27,20 +33,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <CreditShowcase />
-      <Stats />
-      <HorizontalSteps />
-      <SecurityBento />
+      <div data-chapter="Credit check" data-morph="gauge" data-morph-side="left" data-morph-strength="0.22">
+        <CreditShowcase />
+      </div>
+      <div data-morph="eagle" data-morph-side="center" data-morph-strength="0.4">
+        <Stats />
+      </div>
+      <div data-chapter="How it works" data-morph="eagle" data-morph-side="right" data-morph-strength="0.5">
+        <HorizontalSteps />
+      </div>
+      <div data-chapter="Security" data-morph="shield" data-morph-side="center" data-morph-strength="0.45">
+        <SecurityBento />
+      </div>
 
-      <section id="faq" className="relative scroll-mt-28 py-28">
+      <section id="faq" className="relative scroll-mt-28 py-28" data-chapter="FAQ" data-morph="sphere" data-morph-side="left" data-morph-strength="0.5">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr]">
           <SectionHeading align="left" eyebrow="FAQ" title="Questions, answered." intro="Straight answers about pre-qualification, credit checks, security and what happens next." />
           <Faq />
         </div>
       </section>
 
-      <CtaBand />
-      <ContactSection />
+      <div data-morph="dollar" data-morph-side="right" data-morph-strength="0.35">
+        <CtaBand />
+      </div>
+      <div data-chapter="Contact" data-morph="lock" data-morph-side="left" data-morph-strength="0.4">
+        <ContactSection />
+      </div>
     </>
   );
 }

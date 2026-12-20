@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer } from "@react-three/drei";
+import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { EAGLE_LAYERS, type EagleLayer } from "@/components/brand/eagle-paths";
@@ -113,6 +113,63 @@ function Ribbon({ color, offset, y, z, width = 0.16, speed = 0.5, progress }: { 
   );
 }
 
+
+/* ───────── Orbiting chips: small glass/metal blocks and coins circling the eagle ───────── */
+const CHIP_COLORS = ["#D9B56D", "#c9263a", "#f4f6fb", "#1d4ea3"];
+function OrbitChips({ progress }: { progress: Progress }) {
+  const group = useRef<THREE.Group>(null);
+  const items = useMemo(
+    () =>
+      Array.from({ length: 14 }, (_, i) => ({
+        a: (i / 14) * Math.PI * 2,
+        r: 3.1 + (i % 3) * 0.22,
+        s: 0.16 + ((i * 37) % 10) / 70,
+        coin: i % 4 === 1,
+        color: CHIP_COLORS[i % CHIP_COLORS.length],
+        spin: 0.5 + ((i * 13) % 7) / 7,
+      })),
+    [],
+  );
+  const refs = useRef<(THREE.Object3D | null)[]>([]);
+  const ring = useMemo(() => {
+    const pts = new THREE.EllipseCurve(0, 0, 3.25, 3.25, 0, Math.PI * 2).getPoints(160);
+    return new THREE.BufferGeometry().setFromPoints(pts.map((p) => new THREE.Vector3(p.x, p.y, 0)));
+  }, []);
+  useEffect(() => () => ring.dispose(), [ring]);
+
+  useFrame((state) => {
+    const t = state.clock.elapsedTime * 0.18 + (progress?.get() ?? 0) * 2.5;
+    items.forEach((it, i) => {
+      const o = refs.current[i];
+      if (!o) return;
+      const a = it.a + t;
+      o.position.set(Math.cos(a) * it.r, Math.sin(a) * it.r * 0.92, Math.sin(a * 2 + i) * 0.25);
+      o.rotation.x = state.clock.elapsedTime * it.spin;
+      o.rotation.y = state.clock.elapsedTime * it.spin * 0.7;
+    });
+  });
+
+  return (
+    <group ref={group} rotation={[1.2, 0.15, -0.25]} position={[0.1, 0.1, -0.6]}>
+      <lineLoop geometry={ring}>
+        <lineBasicMaterial color="#D9B56D" transparent opacity={0.28} />
+      </lineLoop>
+      {items.map((it, i) =>
+        it.coin ? (
+          <mesh key={i} ref={(m) => { refs.current[i] = m; }} scale={it.s * 0.95}>
+            <cylinderGeometry args={[1, 1, 0.22, 40]} />
+            <meshPhysicalMaterial color="#e8c26e" metalness={1} roughness={0.22} clearcoat={1} />
+          </mesh>
+        ) : (
+          <RoundedBox key={i} ref={(m: THREE.Mesh | null) => { refs.current[i] = m; }} args={[1, 1, 1]} radius={0.18} smoothness={3} scale={it.s}>
+            <meshPhysicalMaterial color={it.color} metalness={0.55} roughness={0.25} clearcoat={1} />
+          </RoundedBox>
+        ),
+      )}
+    </group>
+  );
+}
+
 /* ───────── Drifting star-dust ───────── */
 function Dust({ count = 260 }: { count?: number }) {
   const ref = useRef<THREE.Points>(null);
@@ -203,6 +260,7 @@ export default function HeroScene({ progress }: { progress?: MotionValue<number>
           <Ribbon color="#1d4ea3" offset={1.8} y={-0.35} z={-0.6} width={0.18} progress={progress} />
         </group>
         <Eagle pointer={pointer} progress={progress} />
+        <OrbitChips progress={progress} />
         <Dust />
       </Canvas>
     </div>

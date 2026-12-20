@@ -22,6 +22,8 @@ On successful submission every form shows: *"Thank you for submitting! After ver
 - **Preloader** — branded intro (once per session), curtain reveal.
 - **Smooth scroll** (Lenis), top scroll-progress bar, page transitions (`app/template.tsx`).
 - **Scroll-driven 3D hero** — the extruded eagle swings in, then rotates/recedes as you scroll; ribbons accelerate with scroll; parallax glass cards follow the mouse.
+- **Scroll-morphing particle field** (`components/motion/ParticleMorph.tsx`) — ~5k particles reform into a new shape per section (galaxy → briefcase → gauge → eagle → shield → sphere → dollar → lock), part around the cursor and scatter with scroll speed. Sections opt in with `data-morph="shape"`.
+- **Orbiting 3D chips & coins** around the hero eagle; **chapter rail** on the right edge (`data-chapter`).
 - **3D credit gyroscope** (`components/home/OrbitScene.tsx`) behind a live credit-score gauge.
 - **Sticky stacking loan cards**, **pinned horizontal "How it works"**, velocity-reactive **marquee**, count-up **stats**, word-by-word **text reveals**, **magnetic buttons**, custom **cursor**.
 - All heavy effects are desktop-only and disabled for `prefers-reduced-motion`; WebGL canvases pause when off-screen.
