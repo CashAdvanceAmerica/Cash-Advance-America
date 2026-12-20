@@ -7,6 +7,7 @@ import { SectionHeading } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
 import { MorphLayer } from "@/components/motion/MorphLayer";
 import { ChapterRail } from "@/components/motion/ChapterRail";
+import { VideoShowcase } from "@/components/home/VideoShowcase";
 
 export default function HomePage() {
   return (
@@ -32,6 +33,10 @@ export default function HomePage() {
           <ButtonLink href="/loan-options" variant="secondary">Compare all loan options</ButtonLink>
         </div>
       </section>
+
+      <div data-chapter="Watch" data-morph="sphere" data-morph-side="center" data-morph-strength="0.25">
+        <VideoShowcase />
+      </div>
 
       <div data-chapter="Credit check" data-morph="gauge" data-morph-side="left" data-morph-strength="0.22">
         <CreditShowcase />

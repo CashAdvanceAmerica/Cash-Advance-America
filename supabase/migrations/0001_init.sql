@@ -134,8 +134,15 @@ alter table public.loan_applications        enable row level security;
 alter table public.bank_authorizations      enable row level security;
 alter table public.contact_messages         enable row level security;
 
-revoke all on public.prequalification_requests, public.loan_applications,
-  public.bank_authorizations, public.contact_messages from anon, authenticated;
+-- (Supabase roles; skipped on plain Postgres such as Railway, where only the
+--  app's own database user exists.)
+do $$
+begin
+  if exists (select 1 from pg_roles where rolname = 'anon') then
+    revoke all on public.prequalification_requests, public.loan_applications,
+      public.bank_authorizations, public.contact_messages from anon, authenticated;
+  end if;
+end $$;
 
 -- Retention: run daily (Supabase → Database → Cron, or pg_cron):
 --   select cron.schedule('purge-expired', '15 3 * * *', $$

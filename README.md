@@ -26,6 +26,7 @@ On successful submission every form shows: *"Thank you for submitting! After ver
 - **Orbiting 3D chips & coins** around the hero eagle; **chapter rail** on the right edge (`data-chapter`).
 - **3D credit gyroscope** (`components/home/OrbitScene.tsx`) behind a live credit-score gauge.
 - **Sticky stacking loan cards**, **pinned horizontal "How it works"**, velocity-reactive **marquee**, count-up **stats**, word-by-word **text reveals**, **magnetic buttons**, custom **cursor**.
+- **Three 30-second motion films** (`public/videos/*.mp4`, posters `*.jpg`) — *What we offer*, *Check your credit score*, *Secure verification* — in the home page "Watch" section: hover to preview, click for a lightbox player. Rendered frame-by-frame from a canvas engine (sample data, illustrative score) and encoded H.264 with `+faststart`.
 - All heavy effects are desktop-only and disabled for `prefers-reduced-motion`; WebGL canvases pause when off-screen.
 
 ## Credit score check & bank verification
@@ -55,7 +56,13 @@ npm run dev
 
 In **development** without Supabase/encryption keys, forms validate and return a `DEV-…` reference but store nothing. In **production** the API refuses submissions (HTTP 503) until storage *and* encryption are configured — sensitive data is never accepted without somewhere safe to put it.
 
-### Supabase
+### Railway (Postgres)
+1. Create a project with a **Postgres** service and a service for this repo (`railway.json` sets build/start/healthcheck).
+2. On the app service set `DATABASE_URL=${{Postgres.DATABASE_URL}}` (private network), `DATA_ENCRYPTION_KEY`, `DATA_HASH_KEY`, `NEXT_PUBLIC_SITE_URL`.
+3. `npm start` runs `scripts/migrate.mjs` (applies `supabase/migrations/*.sql` once each, tracked in `_migrations`) then `next start`.
+4. Schedule the retention purge (Railway cron service or pg_cron) using the SQL at the bottom of `0001_init.sql`.
+
+### Supabase (alternative)
 1. Create a project and run `supabase/migrations/0001_init.sql` (SQL editor or `supabase db push`).
 2. Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (server-only). RLS is enabled with no public policies.
 3. Schedule the retention purge shown at the bottom of the migration.
