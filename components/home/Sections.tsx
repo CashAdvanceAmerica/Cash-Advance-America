@@ -4,6 +4,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/Section";
 import { EagleMark } from "@/components/brand/Logo";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { WhatsAppIcon } from "@/components/ui/WhatsApp";
 import { site } from "@/lib/site";
 
 export function TrustStrip() {
@@ -129,6 +130,13 @@ export function ContactSection() {
               <span className="min-w-0">
                 <span className="block text-xs uppercase tracking-widest text-silver-500">Email</span>
                 <span className="break-all font-medium text-white">{site.email.contact}</span>
+              </span>
+            </a>
+            <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" className="glass flex items-center gap-4 rounded-2xl p-5 transition hover:border-[#25D366]/50">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#25D366]/15 text-[#25D366]"><WhatsAppIcon className="h-5 w-5" /></span>
+              <span className="min-w-0">
+                <span className="block text-xs uppercase tracking-widest text-silver-500">WhatsApp</span>
+                <span className="font-medium text-white">{site.whatsapp.display}</span>
               </span>
             </a>
             {site.phone && (

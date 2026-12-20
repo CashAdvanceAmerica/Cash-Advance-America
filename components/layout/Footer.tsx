@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Mail, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { site, nav, legalLinks } from "@/lib/site";
+import { WhatsAppIcon } from "@/components/ui/WhatsApp";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -15,6 +16,9 @@ export function Footer() {
             <p className="max-w-sm text-sm leading-relaxed text-silver-500">{site.tagline}</p>
             <a href={`mailto:${site.email.contact}`} className="inline-flex items-center gap-2 text-sm text-silver-300 hover:text-gold-300">
               <Mail className="h-4 w-4 text-gold-400" aria-hidden /> {site.email.contact}
+            </a>
+            <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-silver-300 hover:text-[#25D366]">
+              <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> WhatsApp {site.whatsapp.display}
             </a>
             {site.phone && <p className="text-sm text-silver-300">{site.phone}</p>}
             {site.address && <address className="text-sm not-italic text-silver-500">{site.address}</address>}

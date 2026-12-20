@@ -17,6 +17,12 @@ export const site = {
     noreply: "noreply@patriotfinance.site",
   },
   phone: null as string | null, // verified customer-service number
+  whatsapp: {
+    number: "+17278080006",
+    display: "+1 (727) 808-0006",
+    /** wa.me link with a neutral pre-filled greeting (never ask users to send SSN or bank details here). */
+    url: "https://wa.me/17278080006?text=" + encodeURIComponent("Hi Patriot Finance, I have a question."),
+  },
   address: null as string | null, // physical business address (required in many states)
   nmls: null as string | null, // NMLS ID, if applicable
   stateLicenses: [] as { state: string; license: string }[],

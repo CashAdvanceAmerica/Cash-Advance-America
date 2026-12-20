@@ -4,7 +4,8 @@ import { encrypt, blindIndex, last4 } from "@/lib/server/crypto";
 import { insertRow, updateRow } from "@/lib/server/db";
 import { checkCredit } from "@/lib/server/credit";
 import { verifyAccount } from "@/lib/server/bank-verify";
-import { sendReceipt, notifyInternal } from "@/lib/server/email";
+import { sendReceipt, notifyTeam } from "@/lib/server/email";
+import { LOAN_PURPOSES, EMPLOYMENT } from "@/lib/validation";
 import { CONSENT_VERSIONS } from "@/lib/server/consent";
 
 export const runtime = "nodejs";
@@ -108,7 +109,27 @@ export const POST = formHandler(
     ]);
     await Promise.allSettled([
       sendReceipt({ to: d.email, firstName: d.firstName, referenceId: ref, kind: "loan application" }),
-      notifyInternal("loan application", ref),
+      notifyTeam({
+        kind: "loan application",
+        referenceId: ref,
+        replyTo: d.email,
+        rows: [
+          ["Name", `${d.firstName} ${d.lastName}`],
+          ["Email", d.email],
+          ["Phone", d.phone.replace(/^(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3")],
+          ["Location", `${d.city}, ${d.state} ${d.zip}`],
+          ["Loan purpose", LOAN_PURPOSES.find(([c]) => c === d.loanPurpose)?.[1] ?? d.loanPurpose],
+          ["Amount requested", `$${d.loanAmount.toLocaleString("en-US")}`],
+          ["Annual income", `$${d.annualIncome.toLocaleString("en-US")}`],
+          ["Employment", EMPLOYMENT.find(([c]) => c === d.employmentStatus)?.[1] ?? d.employmentStatus],
+          ["Credit check", credit.status === "completed" ? `${credit.score} (${credit.band})${credit.sandbox ? " — sandbox" : ""}` : "Pending"],
+          ["Bank", d.bankName],
+          ["Branch", [d.branchName, d.branchAddress].filter(Boolean).join(" · ")],
+          ["Account", `${d.accountType} ••••${last4(d.accountNumber)}`],
+          ["Bank verification", bank.status],
+          ["SMS/call consent", d.consentContact ? "Yes" : "No"],
+        ],
+      }),
     ]);
     return { referenceId: ref, result: { credit, bank } };
   },

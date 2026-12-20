@@ -73,7 +73,11 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"   # 
 Store them in your host's secret manager. Losing `DATA_ENCRYPTION_KEY` makes stored SSNs/account numbers unrecoverable; rotating it requires re-encrypting.
 
 ### Email (Resend)
-Verify `patriotfinance.site` in Resend (SPF, DKIM, DMARC), then set `RESEND_API_KEY`, `EMAIL_FROM`, `EMAIL_INTERNAL_TO`.
+Every application and contact message sends two emails: a confirmation **from noreply@patriotfinance.site to the applicant**, and a summary **to contact@patriotfinance.site** (Reply-To = applicant). SSN, DOB and full bank numbers are never emailed.
+Verify `patriotfinance.site` in Resend (add its SPF/DKIM records in DNS), then set `RESEND_API_KEY` on the host. `EMAIL_FROM` and `EMAIL_INTERNAL_TO` are optional overrides. Without the key, emails are skipped and a warning is logged.
+
+### WhatsApp
+`site.whatsapp` in `lib/site.ts` drives the floating button, contact card, footer link and application aside.
 
 ## Security architecture
 
