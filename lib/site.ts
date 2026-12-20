@@ -1,0 +1,49 @@
+/**
+ * Central business configuration.
+ *
+ * COMPLIANCE NOTE: Fields set to `null` MUST be completed with verified
+ * information before launch. Components hide these lines when null rather
+ * than displaying invented data. See README → "Pre-launch compliance checklist".
+ */
+export const site = {
+  name: "Patriot Finance",
+  legalName: null as string | null, // e.g. "Patriot Finance LLC" — exact registered entity name
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://patriotfinance.site",
+  tagline: "Your Goals. Your Future. Your Financial Options.",
+  description:
+    "Explore personal, business, auto and debt consolidation financing options with a clear, secure digital experience from Patriot Finance.",
+  email: {
+    contact: "contact@patriotfinance.site",
+    noreply: "noreply@patriotfinance.site",
+  },
+  phone: null as string | null, // verified customer-service number
+  address: null as string | null, // physical business address (required in many states)
+  nmls: null as string | null, // NMLS ID, if applicable
+  stateLicenses: [] as { state: string; license: string }[],
+  /**
+   * How the business operates. Drives the footer disclosure wording.
+   * "lender"  – Patriot Finance funds loans itself.
+   * "broker"  – Patriot Finance connects consumers with third-party lenders.
+   */
+  businessModel: "broker" as "lender" | "broker",
+  responseWindowHours: 24,
+  lastUpdated: "December 20, 2026",
+} as const;
+
+export const nav = [
+  { href: "/", label: "Home" },
+  { href: "/loan-options", label: "Loan Options" },
+  { href: "/apply", label: "Apply" },
+  { href: "/get-pre-qualified", label: "Get Pre-Qualified" },
+  { href: "/bank-authorization", label: "Bank Authorization" },
+] as const;
+
+export const legalLinks = [
+  { href: "/legal/privacy", label: "Privacy Policy" },
+  { href: "/legal/terms", label: "Terms of Use" },
+  { href: "/legal/security", label: "Security & Encryption" },
+  { href: "/legal/disclosures", label: "Lending Disclosures" },
+  { href: "/legal/e-sign-consent", label: "E-Sign Consent" },
+  { href: "/legal/credit-authorization", label: "Credit Authorization" },
+  { href: "/legal/privacy#california", label: "Do Not Sell or Share My Info" },
+] as const;

@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { FileSignature, ShieldCheck, Scale, Clock3 } from "lucide-react";
+import { ApplicationForm } from "@/components/forms/ApplicationForm";
+import { FormPageLayout, AsideCard } from "@/components/ui/FormPageLayout";
+import { LOAN_PURPOSES } from "@/lib/validation";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  title: "Apply for a Loan",
+  description: "Complete a secure loan application with Patriot Finance.",
+};
+
+export default async function ApplyPage({ searchParams }: { searchParams: Promise<{ purpose?: string }> }) {
+  const { purpose } = await searchParams;
+  const defaultPurpose = LOAN_PURPOSES.some(([c]) => c === purpose) ? purpose! : "";
+  return (
+    <FormPageLayout
+      eyebrow="Apply for a loan"
+      title={<>Your application, <span className="text-gradient-gold">start to finish.</span></>}
+      intro="Four short steps. Your progress stays on this page, and nothing is submitted until you review and sign."
+      aside={
+        <>
+          <AsideCard icon={<FileSignature className="h-5 w-5" />} title="Review before you sign">
+            You&apos;ll see a summary of your details before signing electronically. Submitting an application does not
+            obligate you to accept any offer.
+          </AsideCard>
+          <AsideCard icon={<Clock3 className="h-5 w-5" />} title={`Follow-up within ${site.responseWindowHours} hours`}>
+            After verification of your details, a member of our team will contact you from an @patriotfinance.site address.
+          </AsideCard>
+          <AsideCard icon={<Scale className="h-5 w-5" />} title="Equal Credit Opportunity">
+            The federal Equal Credit Opportunity Act prohibits creditors from discriminating against credit applicants on
+            the basis of race, color, religion, national origin, sex, marital status, age (provided the applicant has the
+            capacity to contract), because all or part of the applicant&apos;s income derives from any public assistance
+            program, or because the applicant has in good faith exercised any right under the Consumer Credit Protection
+            Act. See our <Link href="/legal/disclosures" className="text-gold-400 underline">disclosures</Link>.
+          </AsideCard>
+          <AsideCard icon={<ShieldCheck className="h-5 w-5" />} title="Encrypted & private">
+            Sensitive fields are encrypted with AES-256. We never sell your Social Security number or bank details.
+          </AsideCard>
+        </>
+      }
+    >
+      <ApplicationForm defaultPurpose={defaultPurpose} />
+    </FormPageLayout>
+  );
+}
