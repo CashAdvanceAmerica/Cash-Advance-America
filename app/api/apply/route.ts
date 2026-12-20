@@ -75,6 +75,8 @@ export const POST = formHandler(
       account_holder: d.accountHolder,
       bank_name: d.bankName,
       account_type: d.accountType,
+      branch_name: d.branchName || null,
+      branch_address: d.branchAddress || null,
       routing_enc: encrypt(d.routingNumber),
       account_enc: encrypt(d.accountNumber),
       account_last4: last4(d.accountNumber),

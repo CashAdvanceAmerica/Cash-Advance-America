@@ -142,6 +142,10 @@ export function isValidRouting(r: string) {
   return sum % 10 === 0 && !/^0{9}$/.test(r);
 }
 
+/** Optional free text with letters and numbers (bank branch name / address). */
+const branchText = (max: number, msg: string) =>
+  trimmed(max).regex(/^[A-Za-z0-9\s.,'#&()\/-]*$/, msg).optional().or(z.literal(""));
+
 const filled = (v: unknown, keys: string[]) =>
   typeof v === "object" && v !== null && keys.every((k) => typeof (v as Record<string, unknown>)[k] === "string" && (v as Record<string, string>)[k] !== "");
 
@@ -171,6 +175,8 @@ export const applicationSchema = z
     accountHolder: trimmed(120).min(3, "Enter the name on the account"),
     bankName: trimmed(100).min(2, "Enter your bank's name"),
     accountType: z.enum(["checking", "savings"], { message: "Select account type" }),
+    branchName: branchText(100, "Use letters, numbers and basic punctuation only"),
+    branchAddress: branchText(200, "Use letters, numbers and basic punctuation only"),
     routingNumber: z.string().transform(digits).refine(isValidRouting, "Enter a valid 9-digit ABA routing number"),
     accountNumber: z
       .string()

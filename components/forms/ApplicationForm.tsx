@@ -19,7 +19,7 @@ const STEPS = [
   { label: "About you", fields: ["firstName", "lastName", "email", "phone", "dob", "ssn", "militaryStatus"] },
   { label: "Home", fields: ["street", "unit", "city", "state", "zip", "housingStatus", "monthlyHousingPayment", "yearsAtAddress"] },
   { label: "Loan & income", fields: ["loanPurpose", "loanAmount", "employmentStatus", "employerName", "jobTitle", "annualIncome", "payFrequency"] },
-  { label: "Bank account", fields: ["accountHolder", "bankName", "accountType", "routingNumber", "accountNumber", "accountNumberConfirm"] },
+  { label: "Bank account", fields: ["accountHolder", "bankName", "accountType", "branchName", "branchAddress", "routingNumber", "accountNumber", "accountNumberConfirm"] },
   { label: "Review & sign", fields: ["consentCredit", "consentAch", "consentEsign", "consentTerms", "consentContact", "signature"] },
 ];
 
@@ -27,7 +27,7 @@ const initial = {
   firstName: "", lastName: "", email: "", phone: "", dob: "", ssn: "", militaryStatus: "",
   street: "", unit: "", city: "", state: "", zip: "", housingStatus: "", monthlyHousingPayment: "", yearsAtAddress: "",
   loanPurpose: "", loanAmount: "", employmentStatus: "", employerName: "", jobTitle: "", annualIncome: "", payFrequency: "",
-  accountHolder: "", bankName: "", accountType: "", routingNumber: "", accountNumber: "", accountNumberConfirm: "",
+  accountHolder: "", bankName: "", accountType: "", branchName: "", branchAddress: "", routingNumber: "", accountNumber: "", accountNumberConfirm: "",
   consentCredit: false, consentAch: false, consentEsign: false, consentTerms: false, consentContact: false, signature: "",
   website: "",
 };
@@ -182,6 +182,8 @@ export function ApplicationForm({ defaultPurpose = "" }: { defaultPurpose?: stri
                 <TextField label="Bank name" autoComplete="off" {...f.fieldProps("bankName")} />
                 <SelectField label="Account type" options={[["checking", "Checking"], ["savings", "Savings"]]} {...f.fieldProps("accountType")} />
                 <TextField label="Name on account" autoComplete="off" {...f.fieldProps("accountHolder")} />
+                <TextField label="Branch name" required={false} autoComplete="off" maxLength={100} hint="If known — e.g. Main Street Branch 104" {...f.fieldProps("branchName")} />
+                <TextField label="Branch address" required={false} autoComplete="off" maxLength={200} hint="If known — e.g. 270 Park Ave, New York, NY 10017" {...f.fieldProps("branchAddress")} />
                 <TextField label="Account number" inputMode="numeric" mask={maskDigits(17)} sensitive {...f.fieldProps("accountNumber")} />
                 <TextField label="Confirm account number" inputMode="numeric" mask={maskDigits(17)} sensitive {...f.fieldProps("accountNumberConfirm")} />
               </div>
@@ -202,6 +204,7 @@ export function ApplicationForm({ defaultPurpose = "" }: { defaultPurpose?: stri
                     ["Requested", v.loanAmount ? `$${v.loanAmount}` : "—"],
                     ["SSN", v.ssn ? `•••-••-${v.ssn.replace(/\D/g, "").slice(-4)}` : "—"],
                     ["Bank", v.bankName || "—"],
+                    ["Branch", [v.branchName, v.branchAddress].filter(Boolean).join(" · ") || "—"],
                     ["Account", acct ? `${v.accountType === "savings" ? "Savings" : "Checking"} ••••${acct.slice(-4)}` : "—"],
                   ].map(([k, val]) => (
                     <div key={k} className="flex min-w-0 justify-between gap-3 border-b border-white/5 py-1.5">
