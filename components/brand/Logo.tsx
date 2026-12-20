@@ -58,9 +58,9 @@ export function Logo({ className = "", tone = "dark", compact = false }: LogoPro
               PATRIOT
             </span>
             <span className="mt-1 flex items-center gap-1.5">
-              <span className="h-px w-3 bg-gold-400" />
+              <span className="hidden h-px w-3 bg-gold-400 min-[360px]:block" />
               <span className="font-display text-[9.5px] font-bold tracking-[0.42em] text-gold-400">FINANCE</span>
-              <span className="h-px w-3 bg-gold-400" />
+              <span className="hidden h-px w-3 bg-gold-400 min-[360px]:block" />
             </span>
           </span>
           <span className="sr-only">Patriot Finance</span>

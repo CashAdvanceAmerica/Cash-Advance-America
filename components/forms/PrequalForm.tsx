@@ -124,7 +124,7 @@ export function PrequalForm({ defaultPurpose = "" }: { defaultPurpose?: string }
         <FormError message={f.formError} />
         <WizardNav step={step} last={last} submitting={f.status === "submitting"} onBack={() => setStep(step - 1)} submitLabel="Check my credit score" />
         <p id="prequal-secure" className="text-center text-xs text-silver-500 sm:text-left">
-          Submitting this request does not guarantee approval. There is no fee to submit.
+          Submitting this request does not guarantee approval. Our process abides by applicable US federal and state laws.
         </p>
       </form>
     </FormCard>

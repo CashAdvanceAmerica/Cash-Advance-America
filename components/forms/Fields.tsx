@@ -14,7 +14,7 @@ type Base = {
 };
 
 const inputCls = (err?: string) =>
-  `peer w-full rounded-xl border bg-navy-950/60 px-4 pb-2.5 pt-6 text-[15px] text-white placeholder-transparent outline-none transition-all duration-200 focus:bg-navy-900/80 ${
+  `peer w-full rounded-xl border bg-navy-950/60 px-4 pb-2.5 pt-6 text-base text-white placeholder-transparent outline-none transition-all duration-200 focus:bg-navy-900/80 ${
     err
       ? "border-patriot-500/80 focus:border-patriot-500 focus:ring-4 focus:ring-patriot-500/15"
       : "border-white/12 hover:border-white/25 focus:border-gold-400/70 focus:ring-4 focus:ring-gold-400/10"
@@ -70,7 +70,7 @@ export function TextField({
   return (
     <div className={className}>
       <div className="relative">
-        {prefix && <span className="pointer-events-none absolute left-4 top-6 text-[15px] text-silver-300">{prefix}</span>}
+        {prefix && <span className="pointer-events-none absolute left-4 top-6 text-base text-silver-300">{prefix}</span>}
         <input
           id={id}
           name={name}
@@ -101,7 +101,7 @@ export function TextField({
           <button
             type="button"
             onClick={() => setReveal((r) => !r)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-silver-500 hover:text-white"
+            className="absolute right-1.5 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg text-silver-500 hover:text-white"
             aria-label={reveal ? `Hide ${label}` : `Show ${label}`}
           >
             {reveal ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

@@ -1,4 +1,4 @@
-import { ShieldCheck, Lock, Eye, FileText, KeyRound, UserCheck, ArrowRight, Mail, Clock3, BadgeDollarSign, SearchCheck } from "lucide-react";
+import { ShieldCheck, Lock, Eye, FileText, KeyRound, UserCheck, ArrowRight, Mail, Clock3, Scale, SearchCheck } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/Section";
@@ -10,7 +10,7 @@ export function TrustStrip() {
   const items = [
     { icon: Lock, label: "256-bit encryption", sub: "TLS in transit · AES-256 at rest" },
     { icon: SearchCheck, label: "Soft inquiry to check", sub: "Won't affect your credit score" },
-    { icon: BadgeDollarSign, label: "No fee to apply", sub: "Free to check your options" },
+    { icon: Scale, label: "Abides by US law", sub: "Federal & state lending acts" },
     { icon: Clock3, label: `${site.responseWindowHours}-hour follow-up`, sub: "After your details are verified" },
   ];
   return (
@@ -116,7 +116,7 @@ export function ContactSection() {
   return (
     <section id="contact" className="relative scroll-mt-28 py-28">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1.2fr]">
-        <div>
+        <div className="min-w-0">
           <SectionHeading
             align="left"
             eyebrow="Contact"
@@ -125,10 +125,10 @@ export function ContactSection() {
           />
           <Reveal delay={0.1} className="mt-10 space-y-4">
             <a href={`mailto:${site.email.contact}`} className="glass flex items-center gap-4 rounded-2xl p-5 transition hover:border-gold-400/40">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-gold-400/10 text-gold-400"><Mail className="h-5 w-5" /></span>
-              <span>
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold-400/10 text-gold-400"><Mail className="h-5 w-5" /></span>
+              <span className="min-w-0">
                 <span className="block text-xs uppercase tracking-widest text-silver-500">Email</span>
-                <span className="font-medium text-white">{site.email.contact}</span>
+                <span className="break-all font-medium text-white">{site.email.contact}</span>
               </span>
             </a>
             {site.phone && (

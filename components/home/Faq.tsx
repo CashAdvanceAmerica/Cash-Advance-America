@@ -32,8 +32,8 @@ export const FAQS: FaqItem[] = [
     a: "No. Patriot Finance is a private company. It is not a bank or a government agency and is not affiliated with or endorsed by any government agency.",
   },
   {
-    q: "Is there a fee to apply?",
-    a: "No. There is no fee to submit a pre-qualification request or an application. Any loan fees are disclosed in your loan agreement before you accept.",
+    q: "Does Patriot Finance follow US lending laws?",
+    a: "Yes. Our process is designed to comply with applicable US federal and state laws and acts, including the Fair Credit Reporting Act, the Gramm-Leach-Bliley Act, the Equal Credit Opportunity Act, the Truth in Lending Act, the Electronic Fund Transfer Act, the E-SIGN Act and the Nacha Operating Rules.",
   },
 ];
 

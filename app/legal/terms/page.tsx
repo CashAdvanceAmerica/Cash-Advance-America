@@ -48,10 +48,10 @@ export default function TermsPage() {
         may apply. You agree to notify us if your number changes.
       </p>
 
-      <h2>6. Fees</h2>
+      <h2>6. Loan costs</h2>
       <p>
-        There is no fee to use the Site or to submit a request. Any fees associated with a loan are disclosed in your loan agreement before you
-        accept it.
+        The costs and terms of any loan, including the annual percentage rate (APR) and finance charges, are disclosed in your loan agreement
+        before you accept it, as required by the Truth in Lending Act and other applicable federal and state law.
       </p>
 
       <h2>7. Acceptable use</h2>

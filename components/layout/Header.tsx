@@ -30,10 +30,10 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={`mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-2xl px-4 py-3 transition-all duration-500 sm:px-6 ${
-          scrolled ? "glass-strong !bg-navy-950/85 mx-3 sm:mx-auto" : "border border-transparent"
+          scrolled ? "glass-strong !bg-navy-950/95 lg:!bg-navy-950/85 mx-3 sm:mx-auto" : "border border-transparent"
         }`}
       >
-        <Link href="/" aria-label="Patriot Finance home" className="shrink-0">
+        <Link href="/" aria-label="Patriot Finance home" className="min-w-0 shrink">
           <Logo />
         </Link>
 
@@ -95,7 +95,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className="glass-strong mx-3 mt-2 rounded-2xl p-3 lg:hidden"
+            className="glass-strong mx-3 mt-2 rounded-2xl !bg-navy-950/[0.97] p-3 lg:hidden"
           >
             {nav.map((item) => (
               <Link

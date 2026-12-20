@@ -50,7 +50,7 @@ function TiltCard({ loan, index }: { loan: LoanProduct; index: number }) {
           <p className="mt-3 flex-1 text-sm leading-relaxed text-silver-300">{loan.short}</p>
           <Link
             href={`/loan-options#${loan.slug}`}
-            className="mt-7 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-400 transition-colors hover:text-gold-300"
+            className="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-gold-400 transition-colors hover:text-gold-300"
           >
             Learn more
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
