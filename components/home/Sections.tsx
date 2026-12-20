@@ -1,4 +1,4 @@
-import { ShieldCheck, Lock, Eye, FileText, KeyRound, UserCheck, ArrowRight, Mail, Clock3, Scale, SearchCheck } from "lucide-react";
+import { ShieldCheck, Lock, Eye, FileText, KeyRound, UserCheck, ArrowRight, Mail, Clock3, Scale, SearchCheck, Phone } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/Section";
@@ -140,7 +140,13 @@ export function ContactSection() {
               </span>
             </a>
             {site.phone && (
-              <p className="glass rounded-2xl p-5 text-white">{site.phone}</p>
+              <a href={site.phoneHref} className="glass flex items-center gap-4 rounded-2xl p-5 transition hover:border-gold-400/40">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold-400/10 text-gold-400"><Phone className="h-5 w-5" /></span>
+                <span className="min-w-0">
+                  <span className="block text-xs uppercase tracking-widest text-silver-500">Call us</span>
+                  <span className="font-medium text-white">{site.phone}</span>
+                </span>
+              </a>
             )}
             <p className="text-xs leading-relaxed text-silver-500">
               Official messages from us only come from <span className="text-silver-300">@patriotfinance.site</span>. If you

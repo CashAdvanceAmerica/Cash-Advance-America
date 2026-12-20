@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, ShieldCheck } from "lucide-react";
+import { Mail, Phone, ShieldCheck } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { site, nav, legalLinks } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/ui/WhatsApp";
@@ -20,7 +20,11 @@ export function Footer() {
             <a href={site.whatsapp.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-silver-300 hover:text-[#25D366]">
               <WhatsAppIcon className="h-4 w-4 text-[#25D366]" /> WhatsApp {site.whatsapp.display}
             </a>
-            {site.phone && <p className="text-sm text-silver-300">{site.phone}</p>}
+            {site.phone && (
+              <a href={site.phoneHref} className="inline-flex items-center gap-2 text-sm text-silver-300 hover:text-gold-300">
+                <Phone className="h-4 w-4 text-gold-400" aria-hidden /> {site.phone}
+              </a>
+            )}
             {site.address && <address className="text-sm not-italic text-silver-500">{site.address}</address>}
             <p className="inline-flex items-center gap-2 text-xs text-silver-500">
               <ShieldCheck className="h-4 w-4 text-gold-400" aria-hidden /> TLS-encrypted connection · AES-256 encrypted sensitive data
