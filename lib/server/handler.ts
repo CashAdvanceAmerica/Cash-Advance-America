@@ -43,8 +43,14 @@ type Ctx = { ip: string; userAgent: string };
  */
 export function formHandler<S extends z.ZodType>(
   schema: S,
-  opts: { name: string; limit?: number; requiresStorage?: boolean },
-  persist: (data: z.output<S>, ctx: Ctx) => Promise<{ referenceId: string }>,
+  opts: {
+    name: string;
+    limit?: number;
+    requiresStorage?: boolean;
+    /** Development preview when storage isn't configured (e.g. sandbox credit check). Nothing is stored. */
+    preview?: (data: z.output<S>) => Promise<Record<string, unknown>>;
+  },
+  persist: (data: z.output<S>, ctx: Ctx) => Promise<{ referenceId: string; result?: Record<string, unknown> }>,
 ) {
   return async function POST(req: NextRequest) {
     if (!sameOrigin(req)) {
@@ -97,15 +103,16 @@ export function formHandler<S extends z.ZodType>(
       // Development preview: accept without storing anything.
       const ref = referenceId("DEV");
       console.info(`[${opts.name}] DEV mode — validated submission ${ref} (not stored)`);
-      return NextResponse.json({ ok: true, referenceId: ref });
+      const result = opts.preview ? await opts.preview(parsed.data).catch(() => undefined) : undefined;
+      return NextResponse.json({ ok: true, referenceId: ref, result });
     }
 
     try {
-      const { referenceId: ref } = await persist(parsed.data, {
+      const { referenceId: ref, result } = await persist(parsed.data, {
         ip,
         userAgent: req.headers.get("user-agent")?.slice(0, 300) ?? "",
       });
-      return NextResponse.json({ ok: true, referenceId: ref });
+      return NextResponse.json({ ok: true, referenceId: ref, result });
     } catch (err) {
       // Log the error class only — never the payload.
       console.error(`[${opts.name}] submission failed:`, (err as Error).message);

@@ -50,8 +50,8 @@ export default function TermsPage() {
 
       <h2>6. Fees</h2>
       <p>
-        There is no fee to use the Site or to submit a request. {site.name} will never require an upfront payment, gift card
-        or wire transfer in order to receive a loan. If anyone asks you to do so on our behalf, it is a scam — contact us.
+        There is no fee to use the Site or to submit a request. Any fees associated with a loan are disclosed in your loan agreement before you
+        accept it.
       </p>
 
       <h2>7. Acceptable use</h2>

@@ -11,11 +11,31 @@ Premium, conversion-focused lending website for **Patriot Finance**: cinematic 3
 | `/` | Cinematic 3D hero, loan options, how it works, security, FAQ, contact |
 | `/loan-options` | Personal, Business, Auto, Debt Consolidation — uses, requirements, considerations |
 | `/apply` | 4-step loan application with review + e-signature |
-| `/get-pre-qualified` | 3-step pre-qualification (name, phone, home address, DOB/SSN for soft credit pull) |
-| `/bank-authorization` | Bank account + Nacha/Reg E ACH authorization with e-signature |
+| `/get-pre-qualified` | 3-step pre-qualification + **credit score check** (soft pull) with animated score gauge |
+| `/bank-authorization` | Bank name, account & routing verification (live routing lookup) + Nacha/Reg E ACH authorization |
 | `/legal/*` | Privacy (GLBA + CCPA), Terms, Security & Encryption, Lending Disclosures (ECOA, MLA, PATRIOT Act, TILA), E-Sign Consent, FCRA Credit Authorization |
 
 On successful submission every form shows: *"Thank you for submitting! After verification of your details, we will get back to you within the next 24 hours."* with a reference ID, and a confirmation email is sent (no sensitive data in emails).
+
+## Motion & 3D
+
+- **Preloader** — branded intro (once per session), curtain reveal.
+- **Smooth scroll** (Lenis), top scroll-progress bar, page transitions (`app/template.tsx`).
+- **Scroll-driven 3D hero** — the extruded eagle swings in, then rotates/recedes as you scroll; ribbons accelerate with scroll; parallax glass cards follow the mouse.
+- **3D credit gyroscope** (`components/home/OrbitScene.tsx`) behind a live credit-score gauge.
+- **Sticky stacking loan cards**, **pinned horizontal "How it works"**, velocity-reactive **marquee**, count-up **stats**, word-by-word **text reveals**, **magnetic buttons**, custom **cursor**.
+- All heavy effects are desktop-only and disabled for `prefers-reduced-motion`; WebGL canvases pause when off-screen.
+
+## Credit score check & bank verification
+
+| Feature | Module | Env |
+| --- | --- | --- |
+| Soft-pull credit score | `lib/server/credit.ts` | `CREDIT_PROVIDER=http`, `CREDIT_API_URL`, `CREDIT_API_KEY` |
+| Bank account verification + routing lookup | `lib/server/bank-verify.ts`, `/api/routing` | `BANK_VERIFY_PROVIDER=http`, `BANK_VERIFY_URL`, `BANK_VERIFY_API_KEY` |
+
+- **Development:** a *sandbox* provider runs automatically — simulated scores and a small routing directory, always labelled "Sandbox — simulated" in the UI.
+- **Production:** sandbox is never used. Without a configured vendor, results show as "in progress" and are completed during manual verification. Adapt the request/response mapping in each module to your vendor (e.g. a bureau soft-pull reseller; GIACT / Plaid Identity Match / Finicity for accounts).
+- Results are stored with the submission (`supabase/migrations/0002_verification.sql`).
 
 ## Brand assets
 
@@ -57,7 +77,7 @@ Verify `patriotfinance.site` in Resend (SPF, DKIM, DMARC), then set `RESEND_API_
 - **API pipeline** (`lib/server/handler.ts`): same-origin check → rate limit → 16 KB body cap → honeypot → Zod validation (shared with the client) → persist → generic responses. Logs never include payloads.
 - **Database:** RLS on, anon/authenticated revoked, service-role used server-side only.
 - **Consent evidence:** versioned consent strings, typed-name signature and timestamp stored per submission.
-- **Anti-phishing:** site and emails state that we never ask for online-banking credentials or upfront fees. The Bank Authorization form collects routing/account numbers only — never banking logins.
+- **Compliance statement** (`site.compliance` in `lib/site.ts`) shown on the bank page, footer, security page and emails. The Bank Authorization form collects bank name, account and routing numbers only.
 
 > The in-memory rate limiter works per instance. For serverless/multi-region hosting, back it with Redis (e.g. Upstash) or a Supabase table.
 
@@ -70,6 +90,7 @@ This codebase does **not** invent business facts. Before going live:
 - [ ] Have qualified counsel review all `/legal/*` pages, consent wording, and the ACH authorization.
 - [ ] Confirm the substantiated claims used on the site: soft-inquiry pre-qualification, no application fee, 24-hour follow-up after verification, $500–$100,000 request range. Remove any you cannot support.
 - [ ] Do **not** add rates, APRs, payment examples or "guaranteed approval" language without TILA/Reg Z–compliant disclosures.
+- [ ] Have counsel approve the compliance statement wording in `lib/site.ts` ("designed to comply" is used deliberately rather than an absolute guarantee).
 - [ ] Sign a permissible-purpose agreement with your credit bureau/reseller before pulling credit; send FCRA adverse-action notices.
 - [ ] Complete a written information security program (FTC Safeguards Rule): qualified individual, risk assessment, MFA for staff, vendor oversight, incident response, annual report.
 - [ ] Consider tokenized bank verification (e.g. Plaid/MX) instead of manually keyed account numbers, and Nacha account-validation requirements for first-use WEB debits.

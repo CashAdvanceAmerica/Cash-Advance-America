@@ -6,6 +6,9 @@ import { Environment, Lightformer } from "@react-three/drei";
 import * as THREE from "three";
 import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
 import { EAGLE_LAYERS, type EagleLayer } from "@/components/brand/eagle-paths";
+import type { MotionValue } from "motion/react";
+
+type Progress = MotionValue<number> | undefined;
 
 /* ───────── Materials ───────── */
 function useMaterials() {
@@ -24,7 +27,7 @@ function useMaterials() {
 }
 
 /* ───────── Eagle sculpture: the brand mark, extruded into layered 3D relief ───────── */
-function Eagle({ pointer }: { pointer: React.RefObject<{ x: number; y: number }> }) {
+function Eagle({ pointer, progress }: { pointer: React.RefObject<{ x: number; y: number }>; progress: Progress }) {
   const group = useRef<THREE.Group>(null);
   const mats = useMaterials();
 
@@ -59,11 +62,16 @@ function Eagle({ pointer }: { pointer: React.RefObject<{ x: number; y: number }>
     if (!g) return;
     const t = state.clock.elapsedTime;
     const p = pointer.current ?? { x: 0, y: 0 };
-    const targetY = 0.12 + p.x * 0.28 + Math.sin(t * 0.35) * 0.06;
-    const targetX = 0.06 - p.y * 0.2 + Math.cos(t * 0.3) * 0.03;
+    const s = progress?.get() ?? 0; // 0 → 1 as the hero scrolls away
+    // Intro: the sculpture swings in from a side angle during the first seconds.
+    const intro = Math.max(0, 1 - t / 2.2);
+    const introEase = intro * intro * (3 - 2 * intro);
+    const targetY = 0.12 + p.x * 0.28 + Math.sin(t * 0.35) * 0.06 - introEase * 1.4 + s * 1.6;
+    const targetX = 0.06 - p.y * 0.2 + Math.cos(t * 0.3) * 0.03 + s * 0.35;
     g.rotation.y = THREE.MathUtils.damp(g.rotation.y, targetY, 3, dt);
     g.rotation.x = THREE.MathUtils.damp(g.rotation.x, targetX, 3, dt);
-    g.position.y = Math.sin(t * 0.8) * 0.08;
+    g.position.y = Math.sin(t * 0.8) * 0.08 + s * 1.2;
+    g.position.z = THREE.MathUtils.damp(g.position.z, -introEase * 3 - s * 2.5, 3, dt);
   });
 
   return (
@@ -79,13 +87,13 @@ function Eagle({ pointer }: { pointer: React.RefObject<{ x: number; y: number }>
 }
 
 /* ───────── Flowing ribbons (red / white / blue) ───────── */
-function Ribbon({ color, offset, y, z, width = 0.16, speed = 0.5 }: { color: string; offset: number; y: number; z: number; width?: number; speed?: number }) {
+function Ribbon({ color, offset, y, z, width = 0.16, speed = 0.5, progress }: { color: string; offset: number; y: number; z: number; width?: number; speed?: number; progress?: Progress }) {
   const mesh = useRef<THREE.Mesh>(null);
   const geo = useMemo(() => new THREE.PlaneGeometry(14, width, 220, 1), [width]);
   const base = useMemo(() => Float32Array.from(geo.attributes.position.array), [geo]);
 
   useFrame((state) => {
-    const t = state.clock.elapsedTime * speed + offset;
+    const t = state.clock.elapsedTime * speed + offset + (progress?.get() ?? 0) * 6;
     const pos = geo.attributes.position as THREE.BufferAttribute;
     for (let i = 0; i < pos.count; i++) {
       const x = base[i * 3];
@@ -141,7 +149,7 @@ function CameraRig({ pointer }: { pointer: React.RefObject<{ x: number; y: numbe
   return null;
 }
 
-export default function HeroScene() {
+export default function HeroScene({ progress }: { progress?: MotionValue<number> }) {
   const wrap = useRef<HTMLDivElement>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const [visible, setVisible] = useState(true);
@@ -190,11 +198,11 @@ export default function HeroScene() {
 
         <CameraRig pointer={pointer} />
         <group position={[0, -2.9, -4.5]}>
-          <Ribbon color="#c9263a" offset={0} y={0.35} z={0} width={0.18} />
-          <Ribbon color="#f4f6fb" offset={0.9} y={0} z={-0.3} width={0.16} />
-          <Ribbon color="#1d4ea3" offset={1.8} y={-0.35} z={-0.6} width={0.18} />
+          <Ribbon color="#c9263a" offset={0} y={0.35} z={0} width={0.18} progress={progress} />
+          <Ribbon color="#f4f6fb" offset={0.9} y={0} z={-0.3} width={0.16} progress={progress} />
+          <Ribbon color="#1d4ea3" offset={1.8} y={-0.35} z={-0.6} width={0.18} progress={progress} />
         </group>
-        <Eagle pointer={pointer} />
+        <Eagle pointer={pointer} progress={progress} />
         <Dust />
       </Canvas>
     </div>

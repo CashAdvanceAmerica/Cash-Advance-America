@@ -10,6 +10,8 @@ import {
   FormCard, FormError, StepIndicator, StepTransition, SuccessPanel, WizardNav,
 } from "./Shared";
 import { ButtonLink } from "@/components/ui/Button";
+import { CreditResultPanel } from "./ResultPanels";
+import type { CreditResult } from "@/lib/credit-bands";
 
 const STEPS = [
   { label: "Personal", fields: ["firstName", "lastName", "email", "phone", "dob", "ssn", "militaryStatus"] },
@@ -47,7 +49,9 @@ export function ApplicationForm({ defaultPurpose = "" }: { defaultPurpose?: stri
           title="Thank you — your application is in."
           referenceId={f.referenceId}
           next={<ButtonLink href="/bank-authorization">Bank authorization</ButtonLink>}
-        />
+        >
+          <CreditResultPanel credit={f.result?.credit as CreditResult | undefined} />
+        </SuccessPanel>
       </FormCard>
     );
 

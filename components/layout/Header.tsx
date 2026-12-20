@@ -30,7 +30,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={`mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-2xl px-4 py-3 transition-all duration-500 sm:px-6 ${
-          scrolled ? "glass-strong mx-3 sm:mx-auto" : "border border-transparent"
+          scrolled ? "glass-strong !bg-navy-950/85 mx-3 sm:mx-auto" : "border border-transparent"
         }`}
       >
         <Link href="/" aria-label="Patriot Finance home" className="shrink-0">

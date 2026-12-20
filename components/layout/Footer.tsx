@@ -66,8 +66,9 @@ export function Footer() {
           <p>
             Checking your options may involve a soft credit inquiry, which does not affect your credit score. If you
             choose to proceed with a specific lender, that lender may perform a hard credit inquiry, which may affect
-            your credit score. We will never ask for your online banking username or password.
+            your credit score.
           </p>
+          <p>{site.compliance.statement}</p>
           {site.nmls && <p>NMLS ID: {site.nmls}. <Link href="/legal/disclosures" className="underline">State licenses</Link>.</p>}
           <p className="pt-2">
             © {year} {site.legalName ?? site.name}. All rights reserved.

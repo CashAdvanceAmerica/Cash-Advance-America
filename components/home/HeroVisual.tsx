@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "motion/react";
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, type MotionValue } from "motion/react";
 import { ShieldCheck, Clock3, FileCheck2, Car, Briefcase, Wallet, Layers } from "lucide-react";
 import { EagleMark } from "@/components/brand/Logo";
 
@@ -65,7 +65,7 @@ function FloatCard({
   );
 }
 
-export function HeroVisual() {
+export function HeroVisual({ progress }: { progress?: MotionValue<number> }) {
   const [use3D, setUse3D] = useState(false);
   const reduce = useReducedMotion();
   const rawX = useMotionValue(0);
@@ -86,7 +86,7 @@ export function HeroVisual() {
 
   return (
     <div className="relative h-[380px] w-full sm:h-[460px] lg:h-[600px]">
-      {use3D ? <HeroScene /> : <Fallback />}
+      {use3D ? <HeroScene progress={progress} /> : <Fallback />}
 
       <FloatCard mx={mx} my={my} depth={-14} delay={0.5} className="left-0 top-[6%] hidden w-60 sm:block">
         <div className="flex items-center gap-3">

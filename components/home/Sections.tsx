@@ -10,7 +10,7 @@ export function TrustStrip() {
   const items = [
     { icon: Lock, label: "256-bit encryption", sub: "TLS in transit · AES-256 at rest" },
     { icon: SearchCheck, label: "Soft inquiry to check", sub: "Won't affect your credit score" },
-    { icon: BadgeDollarSign, label: "No fee to apply", sub: "Never pay upfront for a loan" },
+    { icon: BadgeDollarSign, label: "No fee to apply", sub: "Free to check your options" },
     { icon: Clock3, label: `${site.responseWindowHours}-hour follow-up`, sub: "After your details are verified" },
   ];
   return (
@@ -91,7 +91,7 @@ export function SecurityBento() {
             </div>
           </Reveal>
           {[
-            { icon: KeyRound, title: "No banking passwords", body: "We will never ask for your online banking login, password or one-time codes." },
+            { icon: KeyRound, title: "Verified bank details", body: "Bank name, account and routing number are verified lawfully to pre-approve eligibility." },
             { icon: Eye, title: "Clear consent", body: "You see exactly what you're authorizing — credit checks, e-sign and contact preferences." },
             { icon: UserCheck, title: "You stay in control", body: "Request access to or deletion of your data, and opt out of marketing at any time." },
             { icon: FileText, title: "Plain-language policies", body: "Privacy, terms and disclosures written to be read, not skimmed past." },

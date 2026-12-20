@@ -20,6 +20,11 @@ export function db(): SupabaseClient {
   return client;
 }
 
+export async function updateRow(table: string, id: string, patch: Record<string, unknown>) {
+  const { error } = await db().from(table).update(patch).eq("id", id);
+  if (error) console.error(`DB update failed (${table}): ${error.code ?? "unknown"}`);
+}
+
 export async function insertRow(table: string, row: Record<string, unknown>) {
   const { data, error } = await db().from(table).insert(row).select("id, reference_id").single();
   if (error) throw new Error(`DB insert failed (${table}): ${error.code ?? "unknown"}`);

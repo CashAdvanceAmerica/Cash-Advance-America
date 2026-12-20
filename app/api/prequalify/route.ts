@@ -1,15 +1,21 @@
 import { prequalSchema } from "@/lib/validation";
 import { formHandler, referenceId } from "@/lib/server/handler";
 import { encrypt, blindIndex, last4 } from "@/lib/server/crypto";
-import { insertRow } from "@/lib/server/db";
+import { insertRow, updateRow } from "@/lib/server/db";
+import { checkCredit } from "@/lib/server/credit";
 import { sendReceipt, notifyInternal } from "@/lib/server/email";
 import { CONSENT_VERSIONS } from "@/lib/server/consent";
 
 export const runtime = "nodejs";
 
-export const POST = formHandler(prequalSchema, { name: "prequalify" }, async (d, ctx) => {
+const TABLE = "prequalification_requests";
+
+export const POST = formHandler(
+  prequalSchema,
+  { name: "prequalify", preview: async (d) => ({ credit: await checkCredit(d) }) },
+  async (d, ctx) => {
   const ref = referenceId("PQ");
-  await insertRow("prequalification_requests", {
+  const row = await insertRow(TABLE, {
     reference_id: ref,
     first_name: d.firstName,
     last_name: d.lastName,
@@ -35,9 +41,17 @@ export const POST = formHandler(prequalSchema, { name: "prequalify" }, async (d,
     ip_enc: encrypt(ctx.ip),
     user_agent: ctx.userAgent,
   });
+  const credit = await checkCredit(d);
+  await updateRow(TABLE, row.id, {
+    credit_status: credit.status,
+    credit_score: credit.score ?? null,
+    credit_band: credit.band ?? null,
+    credit_model: credit.model ?? null,
+    credit_checked_at: credit.status === "completed" ? new Date().toISOString() : null,
+  });
   await Promise.allSettled([
     sendReceipt({ to: d.email, firstName: d.firstName, referenceId: ref, kind: "pre-qualification request" }),
     notifyInternal("pre-qualification request", ref),
   ]);
-  return { referenceId: ref };
+  return { referenceId: ref, result: { credit } };
 });

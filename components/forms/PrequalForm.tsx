@@ -10,6 +10,8 @@ import {
   FormCard, FormError, StepIndicator, StepTransition, SuccessPanel, WizardNav,
 } from "./Shared";
 import { ButtonLink } from "@/components/ui/Button";
+import { CreditResultPanel } from "./ResultPanels";
+import type { CreditResult } from "@/lib/credit-bands";
 
 const STEPS = [
   { label: "About you", fields: ["firstName", "lastName", "email", "phone"] },
@@ -41,7 +43,9 @@ export function PrequalForm({ defaultPurpose = "" }: { defaultPurpose?: string }
         <SuccessPanel
           referenceId={f.referenceId}
           next={<ButtonLink href="/apply">Continue to full application</ButtonLink>}
-        />
+        >
+          <CreditResultPanel credit={f.result?.credit as CreditResult | undefined} />
+        </SuccessPanel>
       </FormCard>
     );
 
@@ -84,7 +88,7 @@ export function PrequalForm({ defaultPurpose = "" }: { defaultPurpose?: string }
                   <TextField label="ZIP code" inputMode="numeric" autoComplete="postal-code" mask={maskZip} {...f.fieldProps("zip")} />
                 </div>
               </FieldGroup>
-              <FieldGroup title="Identity verification" description="Used to verify your identity and review your credit information (soft inquiry).">
+              <FieldGroup title="Identity & credit check" description="Used to verify your identity and check your credit score with a soft inquiry — no impact on your score.">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <TextField label="Date of birth" type="date" autoComplete="bday" {...f.fieldProps("dob")} />
                   <TextField label="Social Security number" inputMode="numeric" mask={maskSsn} sensitive {...f.fieldProps("ssn")} />
@@ -118,7 +122,7 @@ export function PrequalForm({ defaultPurpose = "" }: { defaultPurpose?: string }
         </StepTransition>
 
         <FormError message={f.formError} />
-        <WizardNav step={step} last={last} submitting={f.status === "submitting"} onBack={() => setStep(step - 1)} submitLabel="Submit securely" />
+        <WizardNav step={step} last={last} submitting={f.status === "submitting"} onBack={() => setStep(step - 1)} submitLabel="Check my credit score" />
         <p id="prequal-secure" className="text-center text-xs text-silver-500 sm:text-left">
           Submitting this request does not guarantee approval. There is no fee to submit.
         </p>

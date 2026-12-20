@@ -1,15 +1,19 @@
 import { bankAuthSchema } from "@/lib/validation";
 import { formHandler, referenceId } from "@/lib/server/handler";
 import { encrypt, blindIndex, last4 } from "@/lib/server/crypto";
-import { insertRow } from "@/lib/server/db";
+import { insertRow, updateRow } from "@/lib/server/db";
+import { verifyAccount } from "@/lib/server/bank-verify";
 import { sendReceipt, notifyInternal } from "@/lib/server/email";
 import { CONSENT_VERSIONS } from "@/lib/server/consent";
 
 export const runtime = "nodejs";
 
-export const POST = formHandler(bankAuthSchema, { name: "bank-authorization", limit: 3 }, async (d, ctx) => {
+export const POST = formHandler(
+  bankAuthSchema,
+  { name: "bank-authorization", limit: 3, preview: async (d) => ({ bank: await verifyAccount(d) }) },
+  async (d, ctx) => {
   const ref = referenceId("BA");
-  await insertRow("bank_authorizations", {
+  const row = await insertRow("bank_authorizations", {
     reference_id: ref,
     related_reference: d.referenceId || null,
     first_name: d.firstName,
@@ -31,9 +35,16 @@ export const POST = formHandler(bankAuthSchema, { name: "bank-authorization", li
     ip_enc: encrypt(ctx.ip),
     user_agent: ctx.userAgent,
   });
+  const bank = await verifyAccount(d);
+  await updateRow("bank_authorizations", row.id, {
+    verification_status: bank.status,
+    verification_method: bank.method ?? null,
+    verified_bank_name: bank.bankName ?? null,
+    verified_at: bank.status === "verified" ? new Date().toISOString() : null,
+  });
   await Promise.allSettled([
     sendReceipt({ to: d.email, firstName: d.firstName, referenceId: ref, kind: "bank authorization" }),
     notifyInternal("bank authorization", ref),
   ]);
-  return { referenceId: ref };
+  return { referenceId: ref, result: { bank } };
 });

@@ -8,6 +8,9 @@ import { ConsentEsign, ConsentTerms, FormCard, FormError, SuccessPanel } from ".
 import { Button } from "@/components/ui/Button";
 import { Loader2, ShieldCheck, Landmark, BadgeCheck } from "lucide-react";
 import { site } from "@/lib/site";
+import { BankResultPanel } from "./ResultPanels";
+import type { BankVerification } from "@/lib/credit-bands";
+import { useEffect, useState } from "react";
 
 const initial = {
   referenceId: "", firstName: "", lastName: "", email: "", phone: "",
@@ -20,11 +23,33 @@ export function BankAuthForm() {
   const f = useFormFlow({ schema: bankAuthSchema, endpoint: "/api/bank-authorization", initial });
   const v = f.values as Record<string, string>;
   const routingOk = v.routingNumber.length === 9 && isValidRouting(v.routingNumber);
+  const [lookup, setLookup] = useState<{ bankName?: string; sandbox?: boolean } | null>(null);
+  const { set } = f;
+  const bankNameValue = v.bankName;
+
+  // Look up the bank for a valid routing number and auto-fill the bank name.
+  useEffect(() => {
+    setLookup(null);
+    if (!routingOk) return;
+    const ctrl = new AbortController();
+    fetch(`/api/routing?number=${v.routingNumber}`, { signal: ctrl.signal, cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { valid?: boolean; bankName?: string; sandbox?: boolean } | null) => {
+        if (!d?.valid) return;
+        setLookup(d);
+        if (d.bankName && !bankNameValue) set("bankName", d.bankName);
+      })
+      .catch(() => undefined);
+    return () => ctrl.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [routingOk, v.routingNumber]);
 
   if (f.status === "success")
     return (
       <FormCard>
-        <SuccessPanel title="Thank you — authorization received." referenceId={f.referenceId} />
+        <SuccessPanel title="Thank you — authorization received." referenceId={f.referenceId}>
+          <BankResultPanel bank={f.result?.bank as BankVerification | undefined} />
+        </SuccessPanel>
       </FormCard>
     );
 
@@ -60,7 +85,7 @@ export function BankAuthForm() {
               inputMode="numeric"
               autoComplete="off"
               mask={maskDigits(9)}
-              hint={routingOk ? <span className="inline-flex items-center gap-1 text-emerald-300"><BadgeCheck className="h-3.5 w-3.5" /> Valid ABA routing format</span> : "Bottom-left of a check"}
+              hint={routingOk ? <span className="inline-flex items-center gap-1 text-emerald-300"><BadgeCheck className="h-3.5 w-3.5" /> {lookup?.bankName ? `Matched: ${lookup.bankName}${lookup.sandbox ? " (sandbox)" : ""}` : "Valid ABA routing number"}</span> : "Bottom-left of a check"}
               {...f.fieldProps("routingNumber")}
             />
             <TextField label="Account number" inputMode="numeric" mask={maskDigits(17)} sensitive {...f.fieldProps("accountNumber")} />
@@ -68,7 +93,7 @@ export function BankAuthForm() {
           </div>
           <SecureNote>
             Routing and account numbers are encrypted with AES-256 before storage; only the last four digits are ever
-            displayed. <strong>{site.name} will never ask for your online banking username, password or one-time codes.</strong>
+            displayed. {site.compliance.statement}
           </SecureNote>
         </FieldGroup>
 

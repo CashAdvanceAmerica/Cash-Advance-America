@@ -152,7 +152,7 @@ export function WizardNav({
   );
 }
 
-export function SuccessPanel({ referenceId, title = "Thank you for submitting!", next }: { referenceId: string | null; title?: string; next?: ReactNode }) {
+export function SuccessPanel({ referenceId, title = "Thank you for submitting!", next, children }: { referenceId: string | null; title?: string; next?: ReactNode; children?: ReactNode }) {
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.97, y: 16 }}
@@ -172,6 +172,7 @@ export function SuccessPanel({ referenceId, title = "Thank you for submitting!",
         <CheckCircle2 className="h-10 w-10 text-emerald-300" strokeWidth={1.6} />
       </motion.div>
       <h2 className="text-3xl font-semibold">{title}</h2>
+      {children && <div className="mt-6 w-full">{children}</div>}
       <p className="mt-4 max-w-md text-base leading-relaxed text-silver-300">
         After verification of your details, we will get back to you within the next{" "}
         <strong className="text-white">{site.responseWindowHours} hours</strong>.
@@ -185,12 +186,11 @@ export function SuccessPanel({ referenceId, title = "Thank you for submitting!",
       )}
       <ul className="mt-8 w-full max-w-md space-y-3 text-left text-sm text-silver-300">
         <li className="flex gap-3"><span className="text-gold-400">01</span> We verify the details you submitted.</li>
-        <li className="flex gap-3"><span className="text-gold-400">02</span> A team member contacts you by phone or email from <span className="text-white">@patriotfinance.site</span>.</li>
+        <li className="flex gap-3"><span className="text-gold-400">02</span> <span>A team member contacts you by phone or email from <span className="text-white">@patriotfinance.site</span>.</span></li>
         <li className="flex gap-3"><span className="text-gold-400">03</span> You review any available options — there&apos;s no obligation to accept.</li>
       </ul>
       <p className="mt-6 max-w-md text-xs text-silver-500">
-        Submitting a request does not guarantee approval. We will never ask for your online banking password or for an
-        upfront fee to receive a loan.
+        Submitting a request does not guarantee approval.
       </p>
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         {next}

@@ -1,7 +1,8 @@
 import { Hero } from "@/components/home/Hero";
-import { LoanCards } from "@/components/home/LoanCards";
 import { Faq } from "@/components/home/Faq";
-import { TrustStrip, HowItWorks, SecurityBento, ContactSection, CtaBand } from "@/components/home/Sections";
+import { TrustStrip, SecurityBento, ContactSection, CtaBand } from "@/components/home/Sections";
+import { CreditShowcase, StackedLoans, HorizontalSteps, Stats } from "@/components/home/Showcase";
+import { Marquee } from "@/components/motion/Marquee";
 import { SectionHeading } from "@/components/ui/Section";
 import { ButtonLink } from "@/components/ui/Button";
 
@@ -10,24 +11,25 @@ export default function HomePage() {
     <>
       <Hero />
       <TrustStrip />
+      <Marquee items={["Personal Loans", "Business Funding", "Auto Financing", "Debt Consolidation", "Credit Score Check"]} />
 
-      <section className="relative py-28">
+      <section className="relative pt-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading
             eyebrow="Loan options"
             title={<>Financing for your <span className="text-gradient-gold">next chapter.</span></>}
             intro="Whether it's a planned purchase, a growing business, a new vehicle or simplifying existing debt — explore options that fit your goals."
           />
-          <div className="mt-16">
-            <LoanCards />
-          </div>
-          <div className="mt-10 flex justify-center">
-            <ButtonLink href="/loan-options" variant="secondary">Compare all loan options</ButtonLink>
-          </div>
+        </div>
+        <StackedLoans />
+        <div className="flex justify-center pb-10">
+          <ButtonLink href="/loan-options" variant="secondary">Compare all loan options</ButtonLink>
         </div>
       </section>
 
-      <HowItWorks />
+      <CreditShowcase />
+      <Stats />
+      <HorizontalSteps />
       <SecurityBento />
 
       <section id="faq" className="relative scroll-mt-28 py-28">

@@ -25,7 +25,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: "Why would I complete the Bank Authorization?",
-    a: "Only if you move forward with an approved loan. The authorization lets funds be deposited to — and, if you agree, scheduled payments drawn from — your account by ACH. You can revoke it at any time. We will never ask for your online banking username or password.",
+    a: "Only if you move forward with an approved loan. The authorization lets funds be deposited to — and, if you agree, scheduled payments drawn from — your account by ACH. You can revoke it at any time. To pre-approve eligibility we verify your bank name, account number and routing number, in line with applicable law and the Nacha Operating Rules.",
   },
   {
     q: "Is Patriot Finance a government program or a bank?",
@@ -33,7 +33,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: "Is there a fee to apply?",
-    a: "No. There is no fee to submit a pre-qualification request or an application. Be cautious of anyone who asks you to pay an upfront fee to receive a loan.",
+    a: "No. There is no fee to submit a pre-qualification request or an application. Any loan fees are disclosed in your loan agreement before you accept.",
   },
 ];
 

@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
+import { Magnetic } from "@/components/motion/Magnetic";
 import { ArrowRight, Lock } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { HeroVisual } from "./HeroVisual";
@@ -8,12 +10,16 @@ import { HeroVisual } from "./HeroVisual";
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export function Hero() {
+  const ref = useRef<HTMLElement>(null);
   const { scrollY } = useScroll();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const bgY = useTransform(scrollY, [0, 800], [0, 160]);
   const glowY = useTransform(scrollY, [0, 800], [0, -80]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const textOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
-    <section className="noise relative isolate overflow-hidden pt-28 pb-10 sm:pt-32 lg:min-h-[100svh] lg:pt-24">
+    <section ref={ref} className="noise relative isolate overflow-hidden pt-28 pb-10 sm:pt-32 lg:min-h-[100svh] lg:pt-24">
       {/* Layered atmosphere with parallax */}
       <motion.div aria-hidden style={{ y: bgY }} className="absolute inset-0 -z-10">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,#12346B_0%,#07152F_45%,#040d1f_80%)]" />
@@ -26,7 +32,7 @@ export function Hero() {
       </motion.div>
 
       <div className="mx-auto grid max-w-7xl items-center gap-6 px-5 sm:px-8 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[1.02fr_1fr]">
-        <div className="relative z-10 flex flex-col items-start gap-7">
+        <motion.div style={{ y: textY, opacity: textOpacity }} className="relative z-10 flex flex-col items-start gap-7">
           <motion.span
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
@@ -68,12 +74,16 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.6, ease }}
             className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row"
           >
-            <ButtonLink href="/get-pre-qualified" className="w-full sm:w-auto">
-              Get Pre-Qualified <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </ButtonLink>
-            <ButtonLink href="/loan-options" variant="secondary" className="w-full sm:w-auto">
-              Explore Loan Options
-            </ButtonLink>
+            <Magnetic className="w-full sm:w-auto">
+              <ButtonLink href="/get-pre-qualified" className="w-full sm:w-auto">
+                Get Pre-Qualified <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </ButtonLink>
+            </Magnetic>
+            <Magnetic className="w-full sm:w-auto">
+              <ButtonLink href="/get-pre-qualified#credit" variant="secondary" className="w-full sm:w-auto">
+                Check Credit Score
+              </ButtonLink>
+            </Magnetic>
           </motion.div>
 
           <motion.p
@@ -85,9 +95,9 @@ export function Hero() {
             <Lock className="h-4 w-4 text-gold-400" aria-hidden />
             Clear information. Secure processes. Support when you need it.
           </motion.p>
-        </div>
+        </motion.div>
 
-        <HeroVisual />
+        <HeroVisual progress={scrollYProgress} />
       </div>
     </section>
   );

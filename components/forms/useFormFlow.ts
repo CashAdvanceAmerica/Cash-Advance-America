@@ -31,6 +31,7 @@ export function useFormFlow<S extends z.ZodType>({
   const [status, setStatus] = useState<Status>("idle");
   const [formError, setFormError] = useState<string | null>(null);
   const [referenceId, setReferenceId] = useState<string | null>(null);
+  const [result, setResult] = useState<Record<string, unknown> | null>(null);
   const valuesRef = useRef(values);
   valuesRef.current = values;
 
@@ -113,7 +114,7 @@ export function useFormFlow<S extends z.ZodType>({
         credentials: "same-origin",
         cache: "no-store",
       });
-      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; referenceId?: string; error?: string; fields?: Record<string, string> };
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; referenceId?: string; error?: string; fields?: Record<string, string>; result?: Record<string, unknown> };
       if (!res.ok || !data.ok) {
         if (data.fields) setErrors(data.fields);
         setFormError(data.error ?? "Something went wrong. Please try again.");
@@ -121,6 +122,7 @@ export function useFormFlow<S extends z.ZodType>({
         return { ok: false as const, fields: data.fields ?? {} };
       }
       setReferenceId(data.referenceId ?? null);
+      setResult(data.result ?? null);
       setStatus("success");
       // Clear sensitive values from memory once submitted.
       setValues(initial);
@@ -148,5 +150,5 @@ export function useFormFlow<S extends z.ZodType>({
     onChange: (v: boolean) => set(name, v),
   });
 
-  return { values, errors, status, formError, referenceId, set, submit, validateFields, fieldProps, checkProps };
+  return { values, errors, status, formError, referenceId, result, set, submit, validateFields, fieldProps, checkProps };
 }

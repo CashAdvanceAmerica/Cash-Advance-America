@@ -35,7 +35,7 @@ function layout(body: string) {
 <tr><td style="background:#07152F;padding:22px 28px;color:#fff;font-size:20px;font-weight:bold;letter-spacing:1px">PATRIOT <span style="color:#D9B56D">FINANCE</span></td></tr>
 <tr><td style="padding:28px;font-size:15px;line-height:1.6">${body}</td></tr>
 <tr><td style="padding:18px 28px;background:#E9EDF5;font-size:12px;color:#4a5875">
-This message was sent by ${site.name} (${site.url}). We will never ask for your online banking password or a full Social Security number by email, text or phone.
+This message was sent by ${site.name} (${site.url}). Our verification process is designed to comply with applicable federal and state law.
 Questions? ${site.email.contact}</td></tr></table></td></tr></table></body></html>`;
 }
 

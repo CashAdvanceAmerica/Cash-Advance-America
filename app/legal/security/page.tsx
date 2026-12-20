@@ -56,10 +56,15 @@ export default function SecurityPage() {
         you and regulators as required by applicable law, including the FTC Safeguards Rule notification requirement.
       </p>
 
+      <h2>Compliant bank &amp; credit verification</h2>
+      <p>{site.compliance.statement}</p>
+      <ul>
+        <li>Bank details are checked for valid ABA routing format and, where a verification provider is configured, validated as an open account in your name.</li>
+        <li>Credit information is obtained through a soft inquiry with your written authorization under the FCRA.</li>
+      </ul>
+
       <h2>Protecting yourself from fraud</h2>
       <ul>
-        <li>We will <strong>never</strong> ask for your online banking username, password, PIN or one-time passcodes.</li>
-        <li>We will never ask you to pay an upfront fee, buy gift cards or send a wire transfer to get a loan.</li>
         <li>Our emails come only from <strong>@patriotfinance.site</strong>. Check the address before you respond.</li>
         <li>Always confirm the address bar shows <strong>https://patriotfinance.site</strong> before entering information.</li>
       </ul>

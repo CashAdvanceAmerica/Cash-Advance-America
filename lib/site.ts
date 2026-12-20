@@ -27,6 +27,12 @@ export const site = {
    */
   businessModel: "broker" as "lender" | "broker",
   responseWindowHours: 24,
+  /** Shown wherever bank details are requested. */
+  compliance: {
+    headline: "Compliant, lawful verification",
+    statement:
+      "Our verification process is designed to comply with applicable federal and state law — including the Fair Credit Reporting Act, the Gramm-Leach-Bliley Act, the Electronic Fund Transfer Act (Regulation E) and the Nacha Operating Rules. To pre-approve your eligibility, and only with your authorization, we verify the banking details you provide — bank name, account number and routing number — together with your identity and credit information.",
+  },
   lastUpdated: "December 20, 2026",
 } as const;
 

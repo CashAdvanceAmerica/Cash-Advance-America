@@ -7,7 +7,7 @@ import { LOAN_PURPOSES } from "@/lib/validation";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Get Pre-Qualified",
+  title: "Credit Score Check & Pre-Qualification",
   description: "Check your financing options with a quick, secure pre-qualification. Uses a soft credit inquiry.",
 };
 
@@ -17,8 +17,8 @@ export default async function PrequalPage({ searchParams }: { searchParams: Prom
   return (
     <FormPageLayout
       eyebrow="Get pre-qualified"
-      title={<>See your options — <span className="text-gradient-gold">securely.</span></>}
-      intro="Share a few basic details so we can verify your identity and review your credit information with a soft inquiry. It takes about three minutes."
+      title={<>Check your credit score. <span className="text-gradient-gold">Get pre-qualified.</span></>}
+      intro="Share your name, phone, home address and a few basic details. We verify your identity, run a soft credit check — no impact on your score — and show your credit score result. About three minutes."
       aside={
         <>
           <AsideCard icon={<SearchCheck className="h-5 w-5" />} title="Soft inquiry only">
@@ -43,7 +43,9 @@ export default async function PrequalPage({ searchParams }: { searchParams: Prom
         </>
       }
     >
-      <PrequalForm defaultPurpose={defaultPurpose} />
+      <div id="credit" className="scroll-mt-28">
+        <PrequalForm defaultPurpose={defaultPurpose} />
+      </div>
     </FormPageLayout>
   );
 }
