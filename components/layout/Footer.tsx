@@ -39,8 +39,6 @@ export function Footer() {
                   <Link href={n.href} className="text-sm text-silver-300 hover:text-white">{n.label}</Link>
                 </li>
               ))}
-              <li><Link href="/#faq" className="text-sm text-silver-300 hover:text-white">FAQ</Link></li>
-              <li><Link href="/#contact" className="text-sm text-silver-300 hover:text-white">Contact</Link></li>
             </ul>
           </div>
 

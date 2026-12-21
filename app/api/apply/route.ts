@@ -7,6 +7,7 @@ import { verifyAccount } from "@/lib/server/bank-verify";
 import { sendReceipt, notifyTeam } from "@/lib/server/email";
 import { LOAN_PURPOSES, EMPLOYMENT } from "@/lib/validation";
 import { CONSENT_VERSIONS } from "@/lib/server/consent";
+import { site } from "@/lib/site";
 
 export const runtime = "nodejs";
 
@@ -113,6 +114,7 @@ export const POST = formHandler(
         kind: "loan application",
         referenceId: ref,
         replyTo: d.email,
+        adminUrl: `${site.url}/admin/applications/${encodeURIComponent(ref)}`,
         rows: [
           ["Name", `${d.firstName} ${d.lastName}`],
           ["Email", d.email],

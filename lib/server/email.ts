@@ -85,14 +85,21 @@ export async function notifyTeam(opts: {
   replyTo: string;
   rows: [string, string | number | null | undefined][];
   note?: string;
+  /** Link to the full record in the password-protected admin area. */
+  adminUrl?: string;
 }) {
   const to = process.env.EMAIL_INTERNAL_TO || site.email.contact;
   const t = table([["Reference", opts.referenceId], ...opts.rows]);
-  const footer = "SSN, date of birth and full bank numbers are never emailed — they are stored encrypted.";
-  const text = `New ${opts.kind} received.\n\n${t.text}\n\n${opts.note ? opts.note + "\n\n" : ""}${footer}\nReply to this email to respond to the applicant.`;
+  const footer = opts.adminUrl
+    ? "SSN, date of birth and full bank numbers are never emailed. View them, or download the CSV, in the secure admin area (password required)."
+    : "SSN, date of birth and full bank numbers are never emailed — they are stored encrypted.";
+  const link = opts.adminUrl
+    ? `<p><a href="${esc(opts.adminUrl)}" style="display:inline-block;background:#0B1B3F;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">View full application</a></p>`
+    : "";
+  const text = `New ${opts.kind} received.\n\n${t.text}\n\n${opts.note ? opts.note + "\n\n" : ""}${opts.adminUrl ? `Full application: ${opts.adminUrl}\n` : ""}${footer}\nReply to this email to respond to the applicant.`;
   const html = layout(
     `<p><strong>New ${esc(opts.kind)} received.</strong></p>${t.html}${opts.note ? `<p style="white-space:pre-wrap;background:#E9EDF5;padding:12px 16px;border-radius:8px">${esc(opts.note)}</p>` : ""}
-<p style="font-size:12px;color:#4a5875">${footer} Reply to this email to respond to the applicant.</p>`,
+${link}<p style="font-size:12px;color:#4a5875">${footer} Reply to this email to respond to the applicant.</p>`,
   );
   return send({ to, subject: `New ${opts.kind} — ${opts.referenceId}`, html, text, replyTo: opts.replyTo });
 }

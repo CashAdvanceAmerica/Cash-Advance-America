@@ -83,3 +83,50 @@ export async function updateRow(table: string, id: string, patch: Record<string,
     console.error(`DB update failed (${table}): ${code(e)}`);
   }
 }
+
+/* ───────── Admin reads (server-only; callers must check isAdmin() first) ───────── */
+export type AppRecord = Record<string, unknown> & { reference_id: string; created_at: unknown };
+
+const BANK_COLS = [
+  "reference_id", "account_holder", "bank_name", "account_type", "branch_name", "branch_address",
+  "routing_enc", "account_enc", "account_last4", "verification_status", "verification_method",
+  "verified_bank_name", "verified_at", "consent_ach_version",
+];
+
+/** Applications, newest first, with the linked bank authorization merged in as bank_* fields. */
+export async function readApplications(opts: { ref?: string; limit?: number } = {}): Promise<AppRecord[]> {
+  const limit = Math.min(opts.limit ?? 500, 5000);
+  if (useSupabase()) {
+    let q = supabase().from("loan_applications").select("*").order("created_at", { ascending: false }).limit(limit);
+    if (opts.ref) q = q.eq("reference_id", opts.ref);
+    const { data, error } = await q;
+    if (error) throw new Error(`DB read failed: ${error.code ?? "unknown"}`);
+    const apps = (data ?? []) as AppRecord[];
+    const refs = apps.map((a) => a.reference_id);
+    const banks = refs.length
+      ? ((await supabase().from("bank_authorizations").select(["related_reference", ...BANK_COLS].join(",")).in("related_reference", refs))
+          .data as unknown as Record<string, unknown>[] | null) ?? []
+      : [];
+    const byRef = new Map(banks.map((b) => [b.related_reference as string, b]));
+    return apps.map((a) => {
+      const b = byRef.get(a.reference_id);
+      const out: AppRecord = { ...a };
+      for (const c of BANK_COLS) out[`bank_${c}`] = b?.[c] ?? null;
+      return out;
+    });
+  }
+  if (!usePostgres()) return [];
+  const sel = BANK_COLS.map((c) => `b."${c}" as "bank_${c}"`).join(", ");
+  try {
+    const res = await pgPool().query(
+      `select a.*, ${sel} from public.loan_applications a
+         left join public.bank_authorizations b on b.related_reference = a.reference_id
+        ${opts.ref ? "where a.reference_id = $2" : ""}
+        order by a.created_at desc limit $1`,
+      opts.ref ? [limit, opts.ref] : [limit],
+    );
+    return res.rows as AppRecord[];
+  } catch (e) {
+    throw new Error(`DB read failed: ${code(e)}`);
+  }
+}
