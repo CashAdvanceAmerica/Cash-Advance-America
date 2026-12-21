@@ -159,7 +159,10 @@ export async function notifyTeam(opts: {
     `<p><strong>New ${esc(opts.kind)} received.</strong></p>${t.html}${opts.note ? `<p style="white-space:pre-wrap;background:#E9EDF5;padding:12px 16px;border-radius:8px">${esc(opts.note)}</p>` : ""}
 ${link}<p style="font-size:12px;color:#4a5875">${footer} Reply to this email to respond to the applicant.</p>`,
   );
-  return send({
+  const wa = sendWhatsApp(
+    `New ${opts.kind} received.\n\n${t.text}\n\n${opts.note ? opts.note.slice(0, 500) + "\n\n" : ""}${opts.adminUrl ? `Full application: ${opts.adminUrl}` : ""}`.trim(),
+  );
+  const mail = send({
     to,
     subject: `New ${opts.kind} — ${opts.referenceId}`,
     html,
@@ -167,6 +170,47 @@ ${link}<p style="font-size:12px;color:#4a5875">${footer} Reply to this email to 
     replyTo: opts.replyTo,
     log: { kind: "auto", template: "team_notification", referenceId: opts.referenceId },
   });
+  const [m] = await Promise.all([mail, wa]);
+  return m;
+}
+
+/**
+ * WhatsApp notification to the institution's number via the Meta WhatsApp Cloud API.
+ * Needs WHATSAPP_TOKEN + WHATSAPP_PHONE_NUMBER_ID. Never throws; same non-sensitive summary as the team email.
+ * Note: free-form text only delivers inside a 24h customer-service window; otherwise set
+ * WHATSAPP_TEMPLATE (an approved template with one body variable).
+ */
+async function sendWhatsApp(text: string) {
+  const token = process.env.WHATSAPP_TOKEN;
+  const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID;
+  if (!token || !phoneId) {
+    console.warn("[whatsapp] WHATSAPP_TOKEN / WHATSAPP_PHONE_NUMBER_ID not set — skipped");
+    return;
+  }
+  const to = (process.env.WHATSAPP_NOTIFY_TO ?? site.whatsapp.number).replace(/\D/g, "");
+  const tpl = process.env.WHATSAPP_TEMPLATE;
+  const body = tpl
+    ? {
+        messaging_product: "whatsapp",
+        to,
+        type: "template",
+        template: {
+          name: tpl,
+          language: { code: process.env.WHATSAPP_TEMPLATE_LANG ?? "en_US" },
+          components: [{ type: "body", parameters: [{ type: "text", text: text.replace(/\s*\n+\s*/g, " | ").slice(0, 1000) }] }],
+        },
+      }
+    : { messaging_product: "whatsapp", to, type: "text", text: { body: text.slice(0, 4000) } };
+  try {
+    const res = await fetch(`${process.env.WHATSAPP_API_BASE ?? "https://graph.facebook.com/v21.0"}/${phoneId}/messages`, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) console.error(`[whatsapp] send failed: HTTP ${res.status}`);
+  } catch (e) {
+    console.error("[whatsapp] send failed:", (e as Error).message);
+  }
 }
 
 /** Plain text → simple, safe HTML paragraphs (escaped; URLs and emails linked). */
