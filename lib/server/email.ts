@@ -33,8 +33,13 @@ async function send({ to, subject, html, text, replyTo }: SendOpts) {
     }),
   });
   if (!res.ok) {
-    // Log status only — never the payload.
-    console.error(`[email] send failed: HTTP ${res.status}`);
+    // Log status and Resend's error reason only — never the payload. Email addresses are redacted.
+    let reason = "";
+    try {
+      const body = (await res.json()) as { name?: string; message?: string };
+      reason = `${body.name ?? ""}: ${body.message ?? ""}`.replace(/[^\s@]+@[^\s@]+/g, "[redacted]").slice(0, 300);
+    } catch {}
+    console.error(`[email] send failed: HTTP ${res.status} ${reason}`);
     throw new Error(`Email send failed: ${res.status}`);
   }
   return { skipped: false };
