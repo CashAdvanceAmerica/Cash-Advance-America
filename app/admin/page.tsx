@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Download } from "lucide-react";
+import { Download, Mail } from "lucide-react";
 import { isAdmin } from "@/lib/server/admin";
 import { getApplications } from "@/lib/server/admin-data";
 import { dbConfigured } from "@/lib/server/db";
-import { LogoutButton, Notice, btnGold } from "./ui";
+import { LogoutButton, Notice, btnGold, btnGhost } from "./ui";
 
 const fmt = (iso: string) =>
   iso ? new Date(iso).toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "America/New_York" }) : "";
@@ -27,6 +27,9 @@ export default async function AdminHome() {
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
+          <Link href="/admin/emails" className={btnGhost}>
+            <Mail className="h-4 w-4" /> Emails
+          </Link>
           <a href="/api/admin/export" className={btnGold} download>
             <Download className="h-4 w-4" /> Download all (CSV)
           </a>
@@ -46,7 +49,7 @@ export default async function AdminHome() {
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead className="text-silver-300">
               <tr>
-                {["Submitted", "Reference", "Name", "Amount", "Email", "Phone", "State", ""].map((h) => (
+                {["Submitted", "Reference", "Name", "Amount", "Email", "Phone", "Status", ""].map((h) => (
                   <th key={h} className="border-b border-white/10 px-4 py-3 font-medium">
                     {h}
                   </th>
@@ -62,7 +65,7 @@ export default async function AdminHome() {
                   <td className="px-4 py-3">{a.amount}</td>
                   <td className="px-4 py-3 break-all">{field(a, "Email")}</td>
                   <td className="whitespace-nowrap px-4 py-3">{field(a, "Phone")}</td>
-                  <td className="px-4 py-3">{field(a, "State")}</td>
+                  <td className="px-4 py-3 capitalize">{field(a, "Status")}</td>
                   <td className="px-4 py-3 text-right">
                     <Link href={`/admin/applications/${encodeURIComponent(a.ref)}`} className="font-semibold text-gold-400 hover:text-gold-300">
                       View

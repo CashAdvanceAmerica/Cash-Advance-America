@@ -1,5 +1,6 @@
 import "server-only";
 import { site } from "@/lib/site";
+import { dbConfigured, insertRow } from "./db";
 
 /**
  * Transactional email via Resend's REST API (HTTPS — works on hosts that block SMTP).
@@ -11,26 +12,53 @@ import { site } from "@/lib/site";
  * Emails NEVER contain SSNs, dates of birth, or full account/routing numbers —
  * only contact details, the request summary and last-4 digits.
  */
-type SendOpts = { to: string; subject: string; html: string; text: string; replyTo?: string };
+type SendOpts = {
+  to: string;
+  subject: string;
+  html: string;
+  text: string;
+  replyTo?: string;
+  from?: string;
+  /** Recorded in the email_log table. */
+  log?: { kind: "auto" | "manual"; template?: string; referenceId?: string };
+};
 
-async function send({ to, subject, html, text, replyTo }: SendOpts) {
+const defaultFrom = () => process.env.EMAIL_FROM ?? `${site.name} <${site.email.noreply}>`;
+
+async function record(o: SendOpts, from: string, status: "sent" | "failed" | "skipped", providerId?: string, error?: string) {
+  if (!dbConfigured()) return;
+  try {
+    await insertRow("email_log", {
+      reference_id: o.log?.referenceId ?? null,
+      kind: o.log?.kind ?? "auto",
+      template: o.log?.template ?? null,
+      from_email: from.slice(0, 200),
+      to_email: o.to.slice(0, 254),
+      subject: o.subject.slice(0, 200),
+      body_text: o.text.slice(0, 20000),
+      status,
+      provider_id: providerId ?? null,
+      error: error?.slice(0, 300) ?? null,
+    });
+  } catch (e) {
+    console.error("[email] could not record email log:", (e as Error).message);
+  }
+}
+
+async function send(o: SendOpts) {
+  const { to, subject, html, text, replyTo } = o;
+  const from = o.from ?? defaultFrom();
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.warn(`[email] RESEND_API_KEY not set — skipped "${subject.split(" — ")[0]}"`);
+    await record(o, from, "skipped", undefined, "Email sending is not configured");
     return { skipped: true };
   }
   // RESEND_API_BASE is only overridden in local tests.
   const res = await fetch(`${process.env.RESEND_API_BASE ?? "https://api.resend.com"}/emails`, {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from: process.env.EMAIL_FROM ?? `${site.name} <${site.email.noreply}>`,
-      to: [to],
-      reply_to: replyTo ?? site.email.contact,
-      subject,
-      html,
-      text,
-    }),
+    body: JSON.stringify({ from, to: [to], reply_to: replyTo ?? site.email.contact, subject, html, text }),
   });
   if (!res.ok) {
     // Log status and Resend's error reason only — never the payload. Email addresses are redacted.
@@ -40,9 +68,15 @@ async function send({ to, subject, html, text, replyTo }: SendOpts) {
       reason = `${body.name ?? ""}: ${body.message ?? ""}`.replace(/[^\s@]+@[^\s@]+/g, "[redacted]").slice(0, 300);
     } catch {}
     console.error(`[email] send failed: HTTP ${res.status} ${reason}`);
+    await record(o, from, "failed", undefined, `HTTP ${res.status} ${reason}`);
     throw new Error(`Email send failed: ${res.status}`);
   }
-  return { skipped: false };
+  let id: string | undefined;
+  try {
+    id = ((await res.json()) as { id?: string }).id;
+  } catch {}
+  await record(o, from, "sent", id);
+  return { skipped: false, id };
 }
 
 const esc = (s: string) =>
@@ -80,7 +114,7 @@ export async function sendReceipt(opts: { to: string; firstName: string; referen
 <p style="font-size:13px;color:#4a5875">Submitting a request does not guarantee approval. Available options depend on verification and eligibility.</p>
 <p style="font-size:13px;color:#4a5875">This is an automated message — please don't reply. Questions? Email <a href="mailto:${site.email.contact}">${site.email.contact}</a> or <a href="${site.whatsapp.url}">WhatsApp ${site.whatsapp.display}</a>.</p>`,
   );
-  return send({ to: opts.to, subject, html, text });
+  return send({ to: opts.to, subject, html, text, log: { kind: "auto", template: "receipt", referenceId: opts.referenceId } });
 }
 
 /** Team notification to contact@ with a non-sensitive summary; Reply-To is the applicant. */
@@ -106,5 +140,47 @@ export async function notifyTeam(opts: {
     `<p><strong>New ${esc(opts.kind)} received.</strong></p>${t.html}${opts.note ? `<p style="white-space:pre-wrap;background:#E9EDF5;padding:12px 16px;border-radius:8px">${esc(opts.note)}</p>` : ""}
 ${link}<p style="font-size:12px;color:#4a5875">${footer} Reply to this email to respond to the applicant.</p>`,
   );
-  return send({ to, subject: `New ${opts.kind} — ${opts.referenceId}`, html, text, replyTo: opts.replyTo });
+  return send({
+    to,
+    subject: `New ${opts.kind} — ${opts.referenceId}`,
+    html,
+    text,
+    replyTo: opts.replyTo,
+    log: { kind: "auto", template: "team_notification", referenceId: opts.referenceId },
+  });
+}
+
+/** Plain text → simple, safe HTML paragraphs (escaped; URLs and emails linked). */
+function textToHtml(text: string) {
+  const linkify = (h: string) =>
+    h
+      .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#0B1B3F">$1</a>')
+      .replace(/(^|[\s(])([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, '$1<a href="mailto:$2" style="color:#0B1B3F">$2</a>');
+  return text
+    .trim()
+    .split(/\n{2,}/)
+    .map((para) => `<p style="margin:0 0 14px">${linkify(esc(para)).replace(/\n/g, "<br>")}</p>`)
+    .join("");
+}
+
+/**
+ * Manual email written by the Patriot Finance team in the admin portal.
+ * Sent from contact@ so replies land in the team inbox.
+ */
+export async function sendManual(opts: { to: string; subject: string; body: string; referenceId?: string; template?: string }) {
+  const from = process.env.EMAIL_MANUAL_FROM ?? `${site.name} <${site.email.contact}>`;
+  const ref = opts.referenceId
+    ? `<p style="background:#E9EDF5;padding:10px 16px;border-radius:8px;font-size:13px;margin:18px 0 0">Reference ID: <strong>${esc(opts.referenceId)}</strong></p>`
+    : "";
+  const html = layout(`${textToHtml(opts.body)}${ref}`);
+  const text = `${opts.body.trim()}${opts.referenceId ? `\n\nReference ID: ${opts.referenceId}` : ""}\n\n—\n${site.name} · ${site.url}`;
+  return send({
+    to: opts.to,
+    subject: opts.subject,
+    html,
+    text,
+    from,
+    replyTo: site.email.contact,
+    log: { kind: "manual", template: opts.template, referenceId: opts.referenceId },
+  });
 }

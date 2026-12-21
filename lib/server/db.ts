@@ -10,7 +10,7 @@ import { Pool } from "pg";
  *    network. Migrations run via `npm run migrate` before the server starts.
  * Sensitive fields are AES-256-GCM encrypted by the app before reaching either.
  */
-const TABLES = new Set(["prequalification_requests", "loan_applications", "bank_authorizations", "contact_messages"]);
+const TABLES = new Set(["prequalification_requests", "loan_applications", "bank_authorizations", "contact_messages", "email_log"]);
 const COLUMN = /^[a-z_][a-z0-9_]*$/;
 
 const useSupabase = () => Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
@@ -128,5 +128,58 @@ export async function readApplications(opts: { ref?: string; limit?: number } = 
     return res.rows as AppRecord[];
   } catch (e) {
     throw new Error(`DB read failed: ${code(e)}`);
+  }
+}
+
+export type EmailLogRow = {
+  id: string;
+  reference_id: string | null;
+  created_at: unknown;
+  kind: string;
+  template: string | null;
+  from_email: string;
+  to_email: string;
+  subject: string;
+  body_text: string | null;
+  status: string;
+  error: string | null;
+};
+
+/** Email history, newest first — optionally for one application/message reference. */
+export async function readEmailLog(opts: { ref?: string; limit?: number } = {}): Promise<EmailLogRow[]> {
+  const limit = Math.min(opts.limit ?? 200, 1000);
+  if (useSupabase()) {
+    let q = supabase().from("email_log").select("*").order("created_at", { ascending: false }).limit(limit);
+    if (opts.ref) q = q.eq("reference_id", opts.ref);
+    const { data, error } = await q;
+    if (error) throw new Error(`DB read failed: ${error.code ?? "unknown"}`);
+    return (data ?? []) as EmailLogRow[];
+  }
+  if (!usePostgres()) return [];
+  try {
+    const res = await pgPool().query(
+      `select * from public.email_log ${opts.ref ? "where reference_id = $2" : ""} order by created_at desc limit $1`,
+      opts.ref ? [limit, opts.ref] : [limit],
+    );
+    return res.rows as EmailLogRow[];
+  } catch (e) {
+    throw new Error(`DB read failed: ${code(e)}`);
+  }
+}
+
+export const APPLICATION_STATUSES = ["received", "verifying", "contacted", "approved", "declined", "closed", "withdrawn"] as const;
+
+/** Update an application's status by its reference ID. */
+export async function setApplicationStatus(ref: string, status: (typeof APPLICATION_STATUSES)[number]) {
+  if (!APPLICATION_STATUSES.includes(status)) throw new Error("Invalid status");
+  if (useSupabase()) {
+    const { error } = await supabase().from("loan_applications").update({ status }).eq("reference_id", ref);
+    if (error) throw new Error(`DB update failed: ${error.code ?? "unknown"}`);
+    return;
+  }
+  try {
+    await pgPool().query(`update public.loan_applications set status = $1 where reference_id = $2`, [status, ref]);
+  } catch (e) {
+    throw new Error(`DB update failed: ${code(e)}`);
   }
 }

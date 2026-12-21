@@ -1,9 +1,13 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowLeft, Download } from "lucide-react";
+import { ArrowLeft, Download, Mail } from "lucide-react";
 import { isAdmin } from "@/lib/server/admin";
 import { getApplication } from "@/lib/server/admin-data";
+import { readEmailLog } from "@/lib/server/db";
+import { site } from "@/lib/site";
 import { LogoutButton, Notice, btnGold, btnGhost } from "../../ui";
+import { EmailComposer } from "../../EmailComposer";
+import { EmailHistory } from "../../EmailHistory";
 
 const SENSITIVE = new Set(["SSN", "Date of birth", "Routing number", "Account number", "IP address"]);
 
@@ -22,6 +26,18 @@ export default async function AdminApplication({ params }: { params: Promise<{ r
     );
   }
 
+  const f = (k: string) => app.fields.find(([n]) => n === k)?.[1] ?? "";
+  const emails = await readEmailLog({ ref: app.ref, limit: 100 }).catch(() => []);
+  const vars = {
+    firstName: f("First name"),
+    fullName: app.name,
+    reference: app.ref,
+    phone: site.phone ?? site.whatsapp.display,
+    whatsapp: site.whatsapp.display,
+    email: site.email.contact,
+    hours: site.responseWindowHours,
+  };
+
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -33,6 +49,9 @@ export default async function AdminApplication({ params }: { params: Promise<{ r
           <p className="mt-1 font-mono text-sm text-silver-300">{app.ref}</p>
         </div>
         <div className="flex flex-wrap gap-3">
+          <a href="#email" className={btnGhost}>
+            <Mail className="h-4 w-4" /> Email applicant
+          </a>
           <a href={`/api/admin/export?ref=${encodeURIComponent(app.ref)}`} className={btnGold} download>
             <Download className="h-4 w-4" /> Download CSV
           </a>
@@ -53,6 +72,20 @@ export default async function AdminApplication({ params }: { params: Promise<{ r
           ))}
         </dl>
       </div>
+
+      <section id="email" className="glass mt-8 scroll-mt-28 rounded-2xl p-5 sm:p-6">
+        <h2 className="text-xl font-semibold text-white">Email the applicant</h2>
+        <p className="mt-1 mb-5 text-sm text-silver-300">
+          Pick a template, edit it if needed, and send. The applicant receives it in the Patriot Finance email design.
+        </p>
+        <EmailComposer defaultTo={f("Email")} reference={app.ref} vars={vars} currentStatus={f("Status")} />
+      </section>
+
+      <section className="glass mt-8 rounded-2xl p-5 sm:p-6">
+        <h2 className="text-xl font-semibold text-white">Email history</h2>
+        <p className="mt-1 mb-3 text-sm text-silver-300">Every email sent about this application, automatic and manual. Click one to read it.</p>
+        <EmailHistory rows={emails} />
+      </section>
     </>
   );
 }
