@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Send, CheckCircle2, AlertTriangle } from "lucide-react";
+import { Send, CheckCircle2, AlertTriangle, Paperclip, X, FileText } from "lucide-react";
+import { ATTACHMENT_RULES, formatBytes } from "@/lib/attachments";
 import { EMAIL_TEMPLATES, fillTemplate, hasUnfilled, templateByKey, type TemplateVars } from "@/lib/email-templates";
 
 const STATUS_LABELS: Record<string, string> = {
@@ -39,6 +40,29 @@ export function EmailComposer({
   // No status change is suggested until staff pick a template themselves.
   const [status, setStatus] = useState<string>("");
   const [state, setState] = useState<{ kind: "idle" | "sending" | "sent" | "error"; msg?: string }>({ kind: "idle" });
+  const [files, setFiles] = useState<File[]>([]);
+  const [fileError, setFileError] = useState("");
+  const fileInput = useRef<HTMLInputElement>(null);
+
+  function addFiles(list: FileList | null) {
+    if (!list?.length) return;
+    const allowed = ATTACHMENT_RULES.accept.split(",");
+    let next = [...files];
+    let err = "";
+    for (const f of Array.from(list)) {
+      const ext = "." + (f.name.split(".").pop() ?? "").toLowerCase();
+      if (ext === ".csv") err = `${f.name}: CSV files can't be emailed (exports contain full SSNs and bank numbers).`;
+      else if (!allowed.includes(ext)) err = `${f.name}: file type not allowed.`;
+      else if (f.size > ATTACHMENT_RULES.maxFileBytes) err = `${f.name} is larger than ${ATTACHMENT_RULES.maxFileMb} MB.`;
+      else if (next.length >= ATTACHMENT_RULES.maxFiles) err = `You can attach up to ${ATTACHMENT_RULES.maxFiles} files.`;
+      else if (next.reduce((n, x) => n + x.size, 0) + f.size > ATTACHMENT_RULES.maxTotalBytes)
+        err = `Attachments can total up to ${ATTACHMENT_RULES.maxTotalMb} MB.`;
+      else if (!next.some((x) => x.name === f.name && x.size === f.size)) next = [...next, f];
+    }
+    setFiles(next);
+    setFileError(err);
+    if (fileInput.current) fileInput.current.value = "";
+  }
 
   function pick(key: string) {
     const t = templateByKey(key);
@@ -58,17 +82,24 @@ export function EmailComposer({
     }
     setState({ kind: "sending" });
     try {
-      const res = await fetch("/api/admin/email", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ to, subject, body, template, ref: reference ?? "", status }),
-      });
-      const data = (await res.json()) as { ok?: boolean; error?: string; statusUpdated?: boolean };
+      const fd = new FormData();
+      fd.set("to", to);
+      fd.set("subject", subject);
+      fd.set("body", body);
+      fd.set("template", template);
+      fd.set("ref", reference ?? "");
+      fd.set("status", status);
+      for (const f of files) fd.append("files", f, f.name);
+      const res = await fetch("/api/admin/email", { method: "POST", body: fd });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; statusUpdated?: boolean };
       if (!res.ok || !data.ok) throw new Error(data.error || "The email could not be sent.");
       setState({
         kind: "sent",
-        msg: `Email sent to ${to}.${data.statusUpdated ? ` Status updated to ${STATUS_LABELS[status] ?? status}.` : ""}`,
+        msg: `Email sent to ${to}${files.length ? ` with ${files.length} attachment${files.length > 1 ? "s" : ""}` : ""}.${
+          data.statusUpdated ? ` Status updated to ${STATUS_LABELS[status] ?? status}.` : ""
+        }`,
       });
+      setFiles([]);
       router.refresh();
     } catch (err) {
       setState({ kind: "error", msg: (err as Error).message });
@@ -111,6 +142,63 @@ export function EmailComposer({
           className={`${field} font-[inherit] leading-relaxed`}
         />
       </label>
+      <div>
+        <span className="mb-1.5 block text-sm font-medium text-white">Attachments</span>
+        <div
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault();
+            addFiles(e.dataTransfer.files);
+          }}
+          className="rounded-xl border border-dashed border-white/20 bg-navy-900/40 p-4"
+        >
+          <input
+            ref={fileInput}
+            type="file"
+            multiple
+            accept={ATTACHMENT_RULES.accept}
+            onChange={(e) => addFiles(e.target.files)}
+            className="sr-only"
+            id={`files-${reference ?? "new"}`}
+          />
+          <div className="flex flex-wrap items-center gap-3">
+            <label
+              htmlFor={`files-${reference ?? "new"}`}
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/15 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              <Paperclip className="h-4 w-4" /> Upload files
+            </label>
+            <span className="text-xs text-silver-500">
+              or drag &amp; drop · up to {ATTACHMENT_RULES.maxFiles} files, {ATTACHMENT_RULES.maxFileMb} MB each,{" "}
+              {ATTACHMENT_RULES.maxTotalMb} MB total · {ATTACHMENT_RULES.label}
+            </span>
+          </div>
+          {files.length > 0 && (
+            <ul className="mt-3 space-y-2">
+              {files.map((f, i) => (
+                <li key={`${f.name}-${i}`} className="flex items-center gap-3 rounded-lg bg-white/5 px-3 py-2 text-sm">
+                  <FileText className="h-4 w-4 shrink-0 text-gold-400" />
+                  <span className="min-w-0 flex-1 truncate text-white">{f.name}</span>
+                  <span className="text-xs text-silver-500">{formatBytes(f.size)}</span>
+                  <button
+                    type="button"
+                    onClick={() => setFiles(files.filter((_, j) => j !== i))}
+                    className="grid h-8 w-8 place-items-center rounded-full text-silver-300 hover:bg-white/10 hover:text-white"
+                    aria-label={`Remove ${f.name}`}
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+          {fileError && (
+            <p role="alert" className="mt-2 text-sm text-red-300">
+              {fileError}
+            </p>
+          )}
+        </div>
+      </div>
       {needsEdit && (
         <p className="flex items-start gap-2 text-sm text-gold-300">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /> Replace the text in [[double brackets]] before sending.
@@ -131,7 +219,7 @@ export function EmailComposer({
       )}
       <p className="text-xs text-silver-500">
         Sent from contact@patriotfinance.site with the Patriot Finance email design; replies come to the contact@ inbox.
-        Never include SSNs, bank numbers or passwords — messages containing them are blocked.
+        Never include SSNs, bank numbers or passwords — in the message or in attachments.
       </p>
       <div className="flex flex-wrap items-center gap-4">
         <button

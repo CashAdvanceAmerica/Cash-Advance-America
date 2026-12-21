@@ -143,6 +143,7 @@ export type EmailLogRow = {
   body_text: string | null;
   status: string;
   error: string | null;
+  attachments?: unknown;
 };
 
 /** Email history, newest first — optionally for one application/message reference. */

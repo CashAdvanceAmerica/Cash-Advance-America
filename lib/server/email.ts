@@ -19,9 +19,13 @@ type SendOpts = {
   text: string;
   replyTo?: string;
   from?: string;
+  /** Files attached to the email (base64 content). */
+  attachments?: Attachment[];
   /** Recorded in the email_log table. */
   log?: { kind: "auto" | "manual"; template?: string; referenceId?: string };
 };
+
+export type Attachment = { filename: string; content: string; size: number };
 
 const defaultFrom = () => process.env.EMAIL_FROM ?? `${site.name} <${site.email.noreply}>`;
 
@@ -39,6 +43,10 @@ async function record(o: SendOpts, from: string, status: "sent" | "failed" | "sk
       status,
       provider_id: providerId ?? null,
       error: error?.slice(0, 300) ?? null,
+      // Names and sizes only — never file contents.
+      attachments: o.attachments?.length
+        ? JSON.stringify(o.attachments.map((a) => ({ name: a.filename, size: a.size })))
+        : null,
     });
   } catch (e) {
     console.error("[email] could not record email log:", (e as Error).message);
@@ -58,7 +66,17 @@ async function send(o: SendOpts) {
   const res = await fetch(`${process.env.RESEND_API_BASE ?? "https://api.resend.com"}/emails`, {
     method: "POST",
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from, to: [to], reply_to: replyTo ?? site.email.contact, subject, html, text }),
+    body: JSON.stringify({
+      from,
+      to: [to],
+      reply_to: replyTo ?? site.email.contact,
+      subject,
+      html,
+      text,
+      ...(o.attachments?.length
+        ? { attachments: o.attachments.map((a) => ({ filename: a.filename, content: a.content })) }
+        : {}),
+    }),
   });
   if (!res.ok) {
     // Log status and Resend's error reason only — never the payload. Email addresses are redacted.
@@ -168,7 +186,14 @@ function textToHtml(text: string) {
  * Manual email written by the Patriot Finance team in the admin portal.
  * Sent from contact@ so replies land in the team inbox.
  */
-export async function sendManual(opts: { to: string; subject: string; body: string; referenceId?: string; template?: string }) {
+export async function sendManual(opts: {
+  to: string;
+  subject: string;
+  body: string;
+  referenceId?: string;
+  template?: string;
+  attachments?: Attachment[];
+}) {
   const from = process.env.EMAIL_MANUAL_FROM ?? `${site.name} <${site.email.contact}>`;
   const ref = opts.referenceId
     ? `<p style="background:#E9EDF5;padding:10px 16px;border-radius:8px;font-size:13px;margin:18px 0 0">Reference ID: <strong>${esc(opts.referenceId)}</strong></p>`
@@ -182,6 +207,7 @@ export async function sendManual(opts: { to: string; subject: string; body: stri
     text,
     from,
     replyTo: site.email.contact,
+    attachments: opts.attachments,
     log: { kind: "manual", template: opts.template, referenceId: opts.referenceId },
   });
 }

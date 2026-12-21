@@ -1,5 +1,16 @@
 import Link from "next/link";
+import { Paperclip } from "lucide-react";
 import type { EmailLogRow } from "@/lib/server/db";
+import { formatBytes } from "@/lib/attachments";
+
+function files(v: unknown): { name: string; size: number }[] {
+  try {
+    const a = typeof v === "string" ? JSON.parse(v) : v;
+    return Array.isArray(a) ? a.filter((x) => x && typeof x.name === "string") : [];
+  } catch {
+    return [];
+  }
+}
 
 const fmt = (v: unknown) => {
   const d = v instanceof Date ? v : new Date(String(v));
@@ -31,6 +42,11 @@ export function EmailHistory({ rows, showReference = false }: { rows: EmailLogRo
                 {r.status}
               </span>
               <span className="text-sm text-white">{r.subject}</span>
+              {files(r.attachments).length > 0 && (
+                <span className="inline-flex items-center gap-1 text-xs text-gold-300">
+                  <Paperclip className="h-3.5 w-3.5" /> {files(r.attachments).length}
+                </span>
+              )}
               <span className="text-xs text-silver-500">
                 {r.kind === "manual" ? "Manual" : TEMPLATE_LABELS[r.template ?? ""] ?? "Automatic"} · to {r.to_email} · {fmt(r.created_at)}
               </span>
@@ -46,6 +62,16 @@ export function EmailHistory({ rows, showReference = false }: { rows: EmailLogRo
             <div className="mt-3 rounded-xl bg-navy-900/60 p-4 text-sm text-silver-100">
               <p className="mb-2 text-xs text-silver-500">From {r.from_email}</p>
               <pre className="whitespace-pre-wrap break-words font-[inherit]">{r.body_text}</pre>
+              {files(r.attachments).length > 0 && (
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {files(r.attachments).map((f, i) => (
+                    <li key={i} className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1 text-xs text-silver-100">
+                      <Paperclip className="h-3.5 w-3.5 text-gold-400" /> {f.name}
+                      <span className="text-silver-500">{formatBytes(Number(f.size) || 0)}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               {r.error && <p className="mt-2 text-xs text-red-300">{r.error}</p>}
             </div>
           </details>

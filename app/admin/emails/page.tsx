@@ -18,7 +18,7 @@ export default async function AdminEmails() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Link href="/admin" className="inline-flex items-center gap-1 text-sm text-silver-300 hover:text-white">
+          <Link href="/admin" className="flex w-fit items-center gap-1 text-sm text-silver-300 hover:text-white">
             <ArrowLeft className="h-4 w-4" /> All applications
           </Link>
           <p className="eyebrow mt-3">Admin · Email</p>

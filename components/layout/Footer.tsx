@@ -70,7 +70,7 @@ export function Footer() {
           <p>
             <strong className="text-silver-300">Important information.</strong>{" "}
             {site.businessModel === "broker"
-              ? `${site.name} is not a lender and does not make credit decisions. We help consumers explore financing options and, with your permission, may share your request with lenders or funding partners who make their own decisions.`
+              ? `We help consumers explore financing options and, with your permission, may share your request with lenders or funding partners who make their own decisions.`
               : `${site.name} makes credit decisions based on its own underwriting criteria.`}{" "}
             Submitting a request does not guarantee approval, a specific rate, or a specific loan amount. Loan
             availability, amounts, rates, fees and terms vary by applicant, state and lending partner, and are
