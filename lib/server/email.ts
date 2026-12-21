@@ -207,7 +207,14 @@ async function sendWhatsApp(text: string) {
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
-    if (!res.ok) console.error(`[whatsapp] send failed: HTTP ${res.status}`);
+    if (!res.ok) {
+      let reason = "";
+      try {
+        const b = (await res.json()) as { error?: { message?: string; code?: number } };
+        reason = `${b.error?.code ?? ""} ${b.error?.message ?? ""}`.replace(/\+?\d{8,}/g, "[number]").slice(0, 300);
+      } catch {}
+      console.error(`[whatsapp] send failed: HTTP ${res.status} ${reason}`);
+    }
   } catch (e) {
     console.error("[whatsapp] send failed:", (e as Error).message);
   }

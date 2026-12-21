@@ -16,8 +16,8 @@ export const site = {
     contact: "contact@patriotfinance.site",
     noreply: "noreply@patriotfinance.site",
   },
-  phone: "+1 (727) 808-0006" as string | null, // customer-service number (same as WhatsApp)
-  phoneHref: "tel:+17278080006",
+  phone: "+1 (856) 369-7859" as string | null, // customer-service number (separate from WhatsApp)
+  phoneHref: "tel:+18563697859",
   whatsapp: {
     number: "+17278080006",
     display: "+1 (727) 808-0006",
