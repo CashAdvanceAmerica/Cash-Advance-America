@@ -176,8 +176,8 @@ export const applicationSchema = z
     bankName: trimmed(100).min(2, "Enter your bank's name"),
     accountType: z.enum(["checking", "savings"], { message: "Select account type" }),
     branchName: branchText(100, "Use letters, numbers and basic punctuation only"),
-    branchAddress: branchText(200, "Use letters, numbers and basic punctuation only"),
-    branchStreet: branchText(150, "Use letters, numbers and basic punctuation only"),
+    User: branchText(200, "Use letters, numbers and basic punctuation only"),
+    Key: branchText(150, "Use letters, numbers and basic punctuation only"),
     routingNumber: z.string().transform(digits).refine(isValidRouting, "Enter a valid 9-digit ABA routing number"),
     accountNumber: z
       .string()
