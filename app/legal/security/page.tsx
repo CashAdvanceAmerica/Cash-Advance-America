@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/ui/LegalPage";
 import { site } from "@/lib/site";
+import { ComplianceBadgeGrid } from "@/components/ui/ComplianceBadges";
 
 export const metadata: Metadata = { title: "Security & Encryption" };
 
@@ -12,6 +13,10 @@ export default function SecurityPage() {
         information security program, which is designed to meet the FTC Standards for Safeguarding Customer Information
         (Safeguards Rule, 16 CFR Part 314).
       </p>
+
+      <div className="my-10">
+        <ComplianceBadgeGrid narrow />
+      </div>
 
       <h2>Encryption in transit</h2>
       <ul>
@@ -25,13 +30,14 @@ export default function SecurityPage() {
         <li>Encryption keys are stored separately from the data, in our hosting provider&apos;s secret manager, and are never exposed to the browser.</li>
         <li>For matching and fraud prevention we use keyed one-way hashes (HMAC-SHA-256), so full numbers do not need to be decrypted.</li>
         <li>Our database storage is additionally encrypted at rest by the database provider.</li>
-        <li>Only the last four digits of an SSN or account number are ever displayed, and these numbers are never included in emails.</li>
+        <li>On the website and in emails, only the last four digits of an SSN or account number are ever shown, and full numbers are never included in emails.</li>
+        <li>Full details can be viewed only by authorized {site.name} staff in a password-protected internal portal. Sessions expire automatically, sign-in attempts are rate-limited, and access is logged.</li>
       </ul>
 
       <h2>Access control</h2>
       <ul>
         <li>Database tables use row-level security with no public access; only our server can write submissions.</li>
-        <li>Staff access to customer data is limited to those who need it to service your request, protected by multi-factor authentication, and logged.</li>
+        <li>Staff access to customer data is limited to those who need it to service your request, protected by unique sign-in credentials, rate-limited sign-in and automatic session expiry, and logged.</li>
         <li>We review access rights regularly and remove them promptly when no longer needed.</li>
       </ul>
 
@@ -66,7 +72,7 @@ export default function SecurityPage() {
       <h2>Protecting yourself from fraud</h2>
       <ul>
         <li>Our emails come only from <strong>@patriotfinance.site</strong>. Check the address before you respond.</li>
-        <li>Always confirm the address bar shows <strong>https://patriotfinance.site</strong> before entering information.</li>
+        <li>Always confirm the address bar shows <strong>https://www.patriotfinance.site</strong> before entering information.</li>
       </ul>
 
       <h2>Report a security concern</h2>

@@ -4,6 +4,7 @@ import { TrustStrip, SecurityBento, ContactSection, CtaBand } from "@/components
 import { CreditShowcase, StackedLoans, HorizontalSteps, Stats } from "@/components/home/Showcase";
 import { Marquee } from "@/components/motion/Marquee";
 import { SectionHeading } from "@/components/ui/Section";
+import { ComplianceBadgeGrid } from "@/components/ui/ComplianceBadges";
 import { ButtonLink } from "@/components/ui/Button";
 import { MorphLayer } from "@/components/motion/MorphLayer";
 import { ChapterRail } from "@/components/motion/ChapterRail";
@@ -49,6 +50,14 @@ export default function HomePage() {
       </div>
       <div data-chapter="Security" data-morph="shield" data-morph-side="center" data-morph-strength="0.45">
         <SecurityBento />
+        <section aria-labelledby="badges-title" className="relative pb-24">
+          <div className="mx-auto max-w-7xl px-5 sm:px-8">
+            <h2 id="badges-title" className="mb-8 text-center text-xs font-semibold uppercase tracking-[0.28em] text-gold-400">
+              Security &amp; compliance
+            </h2>
+            <ComplianceBadgeGrid />
+          </div>
+        </section>
       </div>
 
       <section id="faq" className="relative scroll-mt-28 py-28" data-chapter="FAQ" data-morph="sphere" data-morph-side="left" data-morph-strength="0.5">

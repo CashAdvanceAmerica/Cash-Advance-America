@@ -6,6 +6,7 @@ import { FormPageLayout, AsideCard } from "@/components/ui/FormPageLayout";
 import { LOAN_PURPOSES } from "@/lib/validation";
 import { site } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/ui/WhatsApp";
+import { ComplianceBadgeRow } from "@/components/ui/ComplianceBadges";
 
 export const metadata: Metadata = {
   title: "Apply & Check Your Credit Score",
@@ -22,6 +23,10 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
       intro="Five short steps — about you, your home, your loan, your bank account, then review and sign. We run a soft credit check (no impact on your score) and verify your bank details, and nothing is submitted until you sign."
       aside={
         <>
+          <AsideCard icon={<ShieldCheck className="h-5 w-5" />} title="Security & compliance">
+            Your details are encrypted and handled under US federal law.
+            <ComplianceBadgeRow className="mt-3" />
+          </AsideCard>
           <AsideCard icon={<SearchCheck className="h-5 w-5" />} title="Credit score included">
             With your authorization we run a soft inquiry and show your credit score as soon as you submit. A soft inquiry
             does not affect your credit score.

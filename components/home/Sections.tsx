@@ -1,4 +1,4 @@
-import { ShieldCheck, Lock, Eye, FileText, KeyRound, UserCheck, ArrowRight, Mail, Clock3, Scale, SearchCheck, Phone } from "lucide-react";
+import { ShieldCheck, Lock, Eye, FileText, KeyRound, UserCheck, ArrowRight, Mail, Clock3, Scale, SearchCheck, Phone, MapPin } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/Section";
@@ -145,6 +145,19 @@ export function ContactSection() {
                 <span className="min-w-0">
                   <span className="block text-xs uppercase tracking-widest text-silver-500">Call us</span>
                   <span className="font-medium text-white">{site.phone}</span>
+                </span>
+              </a>
+            )}
+            {site.address && (
+              <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="glass flex items-center gap-4 rounded-2xl p-5 transition hover:border-gold-400/40">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold-400/10 text-gold-400"><MapPin className="h-5 w-5" /></span>
+                <span className="min-w-0">
+                  <span className="block text-xs uppercase tracking-widest text-silver-500">Office</span>
+                  <address className="font-medium not-italic text-white">
+                    {site.addressLines[0]}
+                    <br />
+                    {site.addressLines[1]}
+                  </address>
                 </span>
               </a>
             )}

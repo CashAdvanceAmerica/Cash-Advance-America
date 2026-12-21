@@ -90,7 +90,8 @@ function layout(body: string) {
 <tr><td style="padding:28px;font-size:15px;line-height:1.6">${body}</td></tr>
 <tr><td style="padding:18px 28px;background:#E9EDF5;font-size:12px;color:#4a5875">
 This message was sent by ${site.name} (${site.url}). Our process abides by applicable US federal and state laws.
-Questions? ${site.email.contact} · WhatsApp ${site.whatsapp.display}</td></tr></table></td></tr></table></body></html>`;
+Questions? ${site.email.contact} · WhatsApp ${site.whatsapp.display}${site.address ? `<br>${esc(site.address)}` : ""}
+<br><span style="color:#6b7894">🔒 TLS &amp; AES-256 encrypted · GLBA · FCRA · ECOA · E-SIGN · Nacha</span></td></tr></table></td></tr></table></body></html>`;
 }
 
 function table(rows: [string, string | number | null | undefined][]) {
@@ -173,7 +174,7 @@ export async function sendManual(opts: { to: string; subject: string; body: stri
     ? `<p style="background:#E9EDF5;padding:10px 16px;border-radius:8px;font-size:13px;margin:18px 0 0">Reference ID: <strong>${esc(opts.referenceId)}</strong></p>`
     : "";
   const html = layout(`${textToHtml(opts.body)}${ref}`);
-  const text = `${opts.body.trim()}${opts.referenceId ? `\n\nReference ID: ${opts.referenceId}` : ""}\n\n—\n${site.name} · ${site.url}`;
+  const text = `${opts.body.trim()}${opts.referenceId ? `\n\nReference ID: ${opts.referenceId}` : ""}\n\n—\n${site.name} · ${site.url}${site.address ? `\n${site.address}` : ""}`;
   return send({
     to: opts.to,
     subject: opts.subject,

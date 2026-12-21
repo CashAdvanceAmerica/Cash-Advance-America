@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { Mail, Phone, ShieldCheck } from "lucide-react";
+import { Mail, Phone, ShieldCheck, MapPin } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { site, nav, legalLinks } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/ui/WhatsApp";
+import { ComplianceBadgeRow, BADGE_NOTE } from "@/components/ui/ComplianceBadges";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -25,7 +26,12 @@ export function Footer() {
                 <Phone className="h-4 w-4 text-gold-400" aria-hidden /> {site.phone}
               </a>
             )}
-            {site.address && <address className="text-sm not-italic text-silver-500">{site.address}</address>}
+            {site.address && (
+              <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-start gap-2 text-sm text-silver-300 hover:text-gold-300">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" aria-hidden />
+                <address className="not-italic">{site.address}</address>
+              </a>
+            )}
             <p className="inline-flex items-center gap-2 text-xs text-silver-500">
               <ShieldCheck className="h-4 w-4 text-gold-400" aria-hidden /> TLS-encrypted connection · AES-256 encrypted sensitive data
             </p>
@@ -54,7 +60,13 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 space-y-3 border-t border-white/10 pt-8 text-xs leading-relaxed text-silver-500">
+        <div className="mt-14 border-t border-white/10 pt-8">
+          <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-silver-500">Security &amp; compliance</h2>
+          <ComplianceBadgeRow />
+          <p className="mt-3 text-[11px] text-silver-500">{BADGE_NOTE}</p>
+        </div>
+
+        <div className="mt-8 space-y-3 border-t border-white/10 pt-8 text-xs leading-relaxed text-silver-500">
           <p>
             <strong className="text-silver-300">Important information.</strong>{" "}
             {site.businessModel === "broker"

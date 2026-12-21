@@ -77,10 +77,14 @@ export default function PrivacyPage() {
         Nacha Operating Rules. After required retention periods, records are deleted or de-identified.
       </p>
 
-      <h2>Your choices</h2>
+      <h2 id="choices">Your choices</h2>
       <ul>
         <li>You may opt out of marketing emails using the unsubscribe link or by contacting us.</li>
         <li>You may opt out of text messages at any time by replying STOP.</li>
+        <li>
+          Consistent with the Telephone Consumer Protection Act (TCPA), we only call or text you using automated technology
+          if you have given your consent. Consent is optional and is never a condition of applying.
+        </li>
         <li>You may request access to, correction of, or deletion of your personal information, subject to legal retention requirements.</li>
       </ul>
 

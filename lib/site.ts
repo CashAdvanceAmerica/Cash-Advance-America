@@ -24,7 +24,9 @@ export const site = {
     /** wa.me link with a neutral pre-filled greeting (never ask users to send SSN or bank details here). */
     url: "https://wa.me/17278080006?text=" + encodeURIComponent("Hi Patriot Finance, I have a question."),
   },
-  address: null as string | null, // physical business address (required in many states)
+  address: "97 E River Dr, East Hartford, CT 06108, USA" as string | null, // physical business address
+  addressLines: ["97 E River Dr", "East Hartford, CT 06108", "United States"],
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("97 E River Dr, East Hartford, CT 06108"),
   nmls: null as string | null, // NMLS ID, if applicable
   stateLicenses: [] as { state: string; license: string }[],
   /**
