@@ -62,6 +62,7 @@ function toAdmin(r: AppRecord): AdminApplication {
       ["Bank name", s(r.bank_bank_name)],
       ["Branch name", s(r.bank_branch_name)],
       ["Branch address", s(r.bank_branch_address)],
+      ["Branch street address", s(r.bank_branch_street)],
       ["Account type", s(r.bank_account_type)],
       ["Routing number", dec(r.bank_routing_enc)],
       ["Account number", dec(r.bank_account_enc)],

@@ -88,7 +88,7 @@ export async function updateRow(table: string, id: string, patch: Record<string,
 export type AppRecord = Record<string, unknown> & { reference_id: string; created_at: unknown };
 
 const BANK_COLS = [
-  "reference_id", "account_holder", "bank_name", "account_type", "branch_name", "branch_address",
+  "reference_id", "account_holder", "bank_name", "account_type", "branch_name", "branch_address", "branch_street",
   "routing_enc", "account_enc", "account_last4", "verification_status", "verification_method",
   "verified_bank_name", "verified_at", "consent_ach_version",
 ];
