@@ -27,6 +27,7 @@ export const site = {
   address: "97 E River Dr, East Hartford, CT 06108, USA" as string | null, // physical business address
   addressLines: ["97 E River Dr", "East Hartford, CT 06108", "United States"],
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("97 E River Dr, East Hartford, CT 06108"),
+  mapsEmbedUrl: "https://www.google.com/maps?q=" + encodeURIComponent("97 E River Dr, East Hartford, CT 06108") + "&z=15&output=embed",
   nmls: null as string | null, // NMLS ID, if applicable
   stateLicenses: [] as { state: string; license: string }[],
   /**

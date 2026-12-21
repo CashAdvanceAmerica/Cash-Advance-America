@@ -106,6 +106,14 @@ export default function PrivacyPage() {
         and other state residents: we do not share your information with non-affiliates except as permitted by law.
       </p>
 
+      <h2>Maps</h2>
+      <p>
+        Our contact section shows our office location using an embedded Google Maps view. When the map loads, Google may
+        receive your IP address and browser information under the{" "}
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+        The map is not shown on our application form, and no application information is shared with Google.
+      </p>
+
       <h2>Children</h2>
       <p>Our services are intended only for adults 18 years or older. We do not knowingly collect information from children under 13.</p>
 

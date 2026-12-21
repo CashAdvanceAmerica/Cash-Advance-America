@@ -149,17 +149,29 @@ export function ContactSection() {
               </a>
             )}
             {site.address && (
-              <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="glass flex items-center gap-4 rounded-2xl p-5 transition hover:border-gold-400/40">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold-400/10 text-gold-400"><MapPin className="h-5 w-5" /></span>
-                <span className="min-w-0">
-                  <span className="block text-xs uppercase tracking-widest text-silver-500">Office</span>
-                  <address className="font-medium not-italic text-white">
-                    {site.addressLines[0]}
-                    <br />
-                    {site.addressLines[1]}
-                  </address>
-                </span>
-              </a>
+              <div className="glass overflow-hidden rounded-2xl">
+                <a href={site.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 p-5 transition hover:bg-white/[0.03]">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold-400/10 text-gold-400"><MapPin className="h-5 w-5" /></span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-xs uppercase tracking-widest text-silver-500">Office</span>
+                    <address className="font-medium not-italic text-white">
+                      {site.addressLines[0]}
+                      <br />
+                      {site.addressLines[1]}
+                    </address>
+                  </span>
+                  <span className="hidden text-xs font-semibold text-gold-400 sm:block">Directions →</span>
+                </a>
+                <div className="relative h-56 border-t border-white/10 bg-navy-900 sm:h-64" data-lenis-prevent>
+                  <iframe
+                    title={`Map: ${site.address}`}
+                    src={site.mapsEmbedUrl}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="absolute inset-0 h-full w-full border-0 [filter:invert(90%)_hue-rotate(180deg)_saturate(0.7)_brightness(0.95)]"
+                  />
+                </div>
+              </div>
             )}
             <p className="text-xs leading-relaxed text-silver-500">
               Official messages from us only come from <span className="text-silver-300">@patriotfinance.site</span>. If you
