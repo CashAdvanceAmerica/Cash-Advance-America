@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Check, ArrowRight, Info } from "lucide-react";
 import { LOANS } from "@/lib/loans";
 import { PageHero } from "@/components/ui/Section";
+import { BackHomeBar } from "@/components/ui/BackHome";
 import { Reveal } from "@/components/ui/Reveal";
 import { LoanCards } from "@/components/home/LoanCards";
 import { CtaBand } from "@/components/home/Sections";
@@ -100,6 +101,9 @@ export default function LoanOptionsPage() {
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <h2 className="mb-8 text-center text-3xl font-semibold">Common questions</h2>
           <Faq />
+        </div>
+        <div className="mt-12 px-5 sm:px-8">
+          <BackHomeBar text="Want to see everything else we offer?" />
         </div>
       </section>
 

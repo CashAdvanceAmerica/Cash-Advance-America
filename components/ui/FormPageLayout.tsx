@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { PageHero } from "./Section";
 import { Reveal } from "./Reveal";
+import { BackHomeBar } from "./BackHome";
 
 export function FormPageLayout({
   eyebrow,
@@ -24,6 +25,9 @@ export function FormPageLayout({
           <Reveal delay={0.15}>
             <aside className="space-y-5 lg:sticky lg:top-28">{aside}</aside>
           </Reveal>
+        </div>
+        <div className="px-5 sm:px-8">
+          <BackHomeBar text="Not ready to apply yet?" />
         </div>
       </section>
     </>

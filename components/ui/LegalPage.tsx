@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { PageHero } from "./Section";
+import { BackHomeBar } from "./BackHome";
 import { legalLinks, site } from "@/lib/site";
 
 const missing = () =>
@@ -37,6 +38,9 @@ export function LegalPage({ title, intro, children }: { title: string; intro?: R
           )}
           {children}
         </article>
+      </div>
+      <div className="px-5 pb-16 sm:px-8">
+        <BackHomeBar text="Done reading?" />
       </div>
     </>
   );
