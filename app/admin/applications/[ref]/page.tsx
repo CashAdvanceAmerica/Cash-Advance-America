@@ -9,7 +9,7 @@ const SENSITIVE = new Set(["SSN", "Date of birth", "Routing number", "Account nu
 
 export default async function AdminApplication({ params }: { params: Promise<{ ref: string }> }) {
   const { ref } = await params;
-  if (!(await isAdmin())) redirect("/admin/login");
+  if (!(await isAdmin())) redirect(`/admin/login?next=${encodeURIComponent(`/admin/applications/${ref}`)}`);
 
   const app = await getApplication(decodeURIComponent(ref));
   if (!app) {

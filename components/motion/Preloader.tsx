@@ -15,7 +15,13 @@ export function Preloader() {
 
   useEffect(() => {
     // `started` survives StrictMode's effect re-run so the intro always completes.
-    if (!started.current && (sessionStorage.getItem("pf-intro") || window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    if (
+      !started.current &&
+      (sessionStorage.getItem("pf-intro") ||
+        window.location.pathname.startsWith("/admin") ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    )
+      return;
     started.current = true;
     sessionStorage.setItem("pf-intro", "1");
     setShow(true);

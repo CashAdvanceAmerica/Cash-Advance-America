@@ -10,7 +10,14 @@ import { cookies } from "next/headers";
 export const ADMIN_COOKIE = "pf_admin";
 const SESSION_HOURS = 8;
 
-export const adminConfigured = () => Boolean(process.env.ADMIN_PASSWORD && secret());
+export const adminConfigured = () =>
+  Boolean(process.env.ADMIN_USERNAME && process.env.ADMIN_PASSWORD && secret());
+
+/** Only allow redirects back into the admin area (no open redirects). */
+export function safeNext(next: unknown) {
+  const n = typeof next === "string" ? next : "";
+  return /^\/admin(\/[A-Za-z0-9/_-]*)?$/.test(n) ? n : "/admin";
+}
 
 function secret() {
   return process.env.ADMIN_SESSION_SECRET || process.env.DATA_HASH_KEY || "";
@@ -18,10 +25,14 @@ function secret() {
 
 const sha = (s: string) => createHash("sha256").update(s).digest();
 
-export function passwordMatches(input: string) {
-  const expected = process.env.ADMIN_PASSWORD;
-  if (!expected) return false;
-  return timingSafeEqual(sha(input), sha(expected));
+/** Checks Admin ID (case-insensitive) and password; both are always compared, in constant time. */
+export function credentialsMatch(id: string, password: string) {
+  const expectedId = process.env.ADMIN_USERNAME;
+  const expectedPw = process.env.ADMIN_PASSWORD;
+  if (!expectedId || !expectedPw) return false;
+  const idOk = timingSafeEqual(sha(id.trim().toLowerCase()), sha(expectedId.trim().toLowerCase()));
+  const pwOk = timingSafeEqual(sha(password), sha(expectedPw));
+  return idOk && pwOk;
 }
 
 const sign = (payload: string) => createHmac("sha256", secret()).update(`admin:${payload}`).digest("base64url");
