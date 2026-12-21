@@ -19,7 +19,7 @@ export default function TermsPage() {
       <h2>2. Nature of our service</h2>
       <p>
         {site.businessModel === "broker"
-          ? `${site.name} is not a lender, does not make credit decisions and does not guarantee that you will receive an offer. We help you explore financing options and, with your authorization, may share your information with lenders and funding partners, who make their own decisions under their own criteria and provide their own terms.`
+          ? `We help you explore financing options and, with your authorization, may share your information with lenders and funding partners, who make their own decisions under their own criteria and provide their own terms.`
           : `${site.name} evaluates requests under its own underwriting criteria.`}{" "}
         Submitting a pre-qualification request or application does not guarantee approval, a particular rate, amount or
         term. Pre-qualification is not a commitment to lend. Any offer is subject to verification, final underwriting and

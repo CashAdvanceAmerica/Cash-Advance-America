@@ -11,7 +11,7 @@ export default function DisclosuresPage() {
       <p>
         {entity} is a private company.{" "}
         {site.businessModel === "broker"
-          ? `${site.name} is not a lender and does not make credit decisions. With your authorization, we may share your request with lenders and funding partners, who make their own credit decisions, set their own rates, fees and terms, and we may receive compensation from them.`
+          ? `With your authorization, we may share your request with lenders and funding partners, who make their own credit decisions, set their own rates, fees and terms, and we may receive compensation from them.`
           : `${site.name} makes credit decisions under its own underwriting criteria.`}{" "}
         {site.name} is not a bank and is not a government agency. It is not affiliated with, endorsed by or acting on behalf
         of the United States government or any federal or state agency.
