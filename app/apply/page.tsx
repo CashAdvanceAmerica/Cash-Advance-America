@@ -3,7 +3,6 @@ import Link from "next/link";
 import { FileSignature, ShieldCheck, Scale, Clock3, SearchCheck } from "lucide-react";
 import { ApplicationForm } from "@/components/forms/ApplicationForm";
 import { FormPageLayout, AsideCard } from "@/components/ui/FormPageLayout";
-import { LOAN_PURPOSES } from "@/lib/validation";
 import { site } from "@/lib/site";
 import { WhatsAppIcon } from "@/components/ui/WhatsApp";
 import { ComplianceBadgeRow } from "@/components/ui/ComplianceBadges";
@@ -13,14 +12,12 @@ export const metadata: Metadata = {
   description: "One secure application: your details, a soft credit score check and bank verification — all in one place.",
 };
 
-export default async function ApplyPage({ searchParams }: { searchParams: Promise<{ purpose?: string }> }) {
-  const { purpose } = await searchParams;
-  const defaultPurpose = LOAN_PURPOSES.some(([c]) => c === purpose) ? purpose! : "";
+export default function ApplyPage() {
   return (
     <FormPageLayout
       eyebrow="Apply · Credit check · Bank verification"
       title={<>One form. <span className="text-gradient-brand">Everything in one place.</span></>}
-      intro="Five short steps — about you, your home, your loan, your bank account, then review and sign. We run a soft credit check (no impact on your score) and verify your bank details, and nothing is submitted until you sign."
+      intro="Two steps: your details, then your bank account and e-signature. We run a soft credit check (no impact on your score) and verify your bank details, and nothing is submitted until you sign."
       aside={
         <>
           <AsideCard icon={<ShieldCheck className="h-5 w-5" />} title="Security & compliance">
@@ -56,7 +53,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
         </>
       }
     >
-      <ApplicationForm defaultPurpose={defaultPurpose} />
+      <ApplicationForm />
     </FormPageLayout>
   );
 }
