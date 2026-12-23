@@ -43,7 +43,7 @@ function TiltCard({ loan, index }: { loan: LoanProduct; index: number }) {
         <div className={`absolute -right-16 -top-16 h-44 w-44 rounded-full bg-gradient-to-br ${loan.accent} blur-2xl`} aria-hidden />
 
         <div style={{ transform: "translateZ(40px)" }} className="relative flex h-full flex-col">
-          <div className="mb-8 grid h-14 w-14 place-items-center rounded-2xl border border-white/15 bg-gradient-to-br from-white/15 to-white/0 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_12px_30px_-10px_rgba(0,0,0,0.8)]">
+          <div className="mb-8 grid h-14 w-14 place-items-center rounded-2xl border border-navy-900/15 bg-gradient-to-br from-white/15 to-white/0 shadow-[inset_0_1px_0_rgba(255,255,255,0.2),0_12px_30px_-10px_rgba(0,0,0,0.8)]">
             <Icon className="h-6 w-6 text-gold-300" strokeWidth={1.6} />
           </div>
           <h3 className="text-xl font-semibold">{loan.title}</h3>

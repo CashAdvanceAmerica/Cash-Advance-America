@@ -23,7 +23,7 @@ export function Hero() {
     <section ref={ref} className="noise relative isolate overflow-hidden pt-28 pb-10 sm:pt-32 lg:min-h-[100svh] lg:pt-24">
       {/* Layered atmosphere with parallax */}
       <motion.div aria-hidden style={{ y: bgY }} className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,#1d4a9c_0%,#0d2354_42%,#050f28_80%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,#e8f0fb_0%,#f4f8fd_45%,#ffffff_80%)]" />
         <div className="floor-3d" />
       </motion.div>
       <motion.div aria-hidden style={{ y: glowY }} className="absolute inset-0 -z-10">

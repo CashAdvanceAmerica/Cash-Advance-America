@@ -45,7 +45,7 @@ export default function LoanOptionsPage() {
                   <div className="relative grid gap-10 lg:grid-cols-[1fr_2fr]">
                     <div>
                       <span className="text-xs font-semibold tracking-[0.3em] text-gold-400">0{i + 1}</span>
-                      <div className="mt-4 grid h-16 w-16 place-items-center rounded-2xl border border-white/15 bg-white/5">
+                      <div className="mt-4 grid h-16 w-16 place-items-center rounded-2xl border border-navy-900/15 bg-navy-900/5">
                         <Icon className="h-7 w-7 text-gold-300" strokeWidth={1.5} />
                       </div>
                       <h2 className="mt-6 text-3xl font-semibold">{loan.title}</h2>
@@ -54,7 +54,7 @@ export default function LoanOptionsPage() {
                         <Link href={`/apply?purpose=${purposeFor[loan.slug]}`} className="inline-flex items-center justify-center gap-2 rounded-full bg-patriot-600 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-patriot-500">
                           Check my options <ArrowRight className="h-4 w-4" />
                         </Link>
-                        <Link href={`/apply?purpose=${purposeFor[loan.slug]}`} className="inline-flex items-center justify-center rounded-full border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:border-gold-400/50">
+                        <Link href={`/apply?purpose=${purposeFor[loan.slug]}`} className="inline-flex items-center justify-center rounded-full border border-navy-900/15 px-5 py-3 text-sm font-semibold text-navy-900 transition hover:border-gold-400/50">
                           Apply now
                         </Link>
                       </div>
@@ -65,7 +65,7 @@ export default function LoanOptionsPage() {
                         ["What you'll typically need", loan.needs],
                         ["Things to consider", loan.consider],
                       ].map(([heading, list]) => (
-                        <div key={heading as string} className="rounded-2xl border border-white/10 bg-navy-950/40 p-5">
+                        <div key={heading as string} className="rounded-2xl border border-navy-900/10 bg-white/40 p-5">
                           <h3 className="text-sm font-semibold uppercase tracking-wider text-silver-100">{heading as string}</h3>
                           <ul className="mt-4 space-y-2.5">
                             {(list as string[]).map((item) => (
@@ -84,7 +84,7 @@ export default function LoanOptionsPage() {
           })}
 
           <Reveal>
-            <div className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm leading-relaxed text-silver-300">
+            <div className="flex gap-4 rounded-2xl border border-navy-900/10 bg-navy-900/[0.03] p-6 text-sm leading-relaxed text-silver-300">
               <Info className="mt-0.5 h-5 w-5 shrink-0 text-gold-400" />
               <p>
                 Rates, fees, amounts and repayment terms depend on your credit profile, income, state of residence and the

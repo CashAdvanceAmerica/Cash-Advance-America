@@ -17,7 +17,7 @@ const STATUS_LABELS: Record<string, string> = {
 };
 
 const field =
-  "w-full rounded-xl border border-white/15 bg-navy-900/60 px-4 py-3 text-base text-white outline-none focus:border-gold-400";
+  "w-full rounded-xl border border-navy-900/15 bg-white/60 px-4 py-3 text-base text-navy-900 outline-none focus:border-gold-400";
 
 export function EmailComposer({
   defaultTo = "",
@@ -112,7 +112,7 @@ export function EmailComposer({
     <form onSubmit={submit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-white">Template</span>
+          <span className="mb-1.5 block text-sm font-medium text-navy-900">Template</span>
           <select value={template} onChange={(e) => pick(e.target.value)} className={field}>
             {EMAIL_TEMPLATES.map((t) => (
               <option key={t.key} value={t.key}>
@@ -122,16 +122,16 @@ export function EmailComposer({
           </select>
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-white">To</span>
+          <span className="mb-1.5 block text-sm font-medium text-navy-900">To</span>
           <input type="email" required value={to} onChange={(e) => setTo(e.target.value)} className={field} maxLength={254} />
         </label>
       </div>
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-white">Subject</span>
+        <span className="mb-1.5 block text-sm font-medium text-navy-900">Subject</span>
         <input required value={subject} onChange={(e) => setSubject(e.target.value)} className={field} maxLength={200} />
       </label>
       <label className="block">
-        <span className="mb-1.5 block text-sm font-medium text-white">Message</span>
+        <span className="mb-1.5 block text-sm font-medium text-navy-900">Message</span>
         <textarea
           required
           value={body}
@@ -143,14 +143,14 @@ export function EmailComposer({
         />
       </label>
       <div>
-        <span className="mb-1.5 block text-sm font-medium text-white">Attachments</span>
+        <span className="mb-1.5 block text-sm font-medium text-navy-900">Attachments</span>
         <div
           onDragOver={(e) => e.preventDefault()}
           onDrop={(e) => {
             e.preventDefault();
             addFiles(e.dataTransfer.files);
           }}
-          className="rounded-xl border border-dashed border-white/20 bg-navy-900/40 p-4"
+          className="rounded-xl border border-dashed border-navy-900/20 bg-white/40 p-4"
         >
           <input
             ref={fileInput}
@@ -164,7 +164,7 @@ export function EmailComposer({
           <div className="flex flex-wrap items-center gap-3">
             <label
               htmlFor={`files-${reference ?? "new"}`}
-              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/15 px-5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-navy-900/15 px-5 text-sm font-semibold text-navy-900 transition-colors hover:bg-navy-900/10"
             >
               <Paperclip className="h-4 w-4" /> Upload files
             </label>
@@ -176,14 +176,14 @@ export function EmailComposer({
           {files.length > 0 && (
             <ul className="mt-3 space-y-2">
               {files.map((f, i) => (
-                <li key={`${f.name}-${i}`} className="flex items-center gap-3 rounded-lg bg-white/5 px-3 py-2 text-sm">
+                <li key={`${f.name}-${i}`} className="flex items-center gap-3 rounded-lg bg-navy-900/5 px-3 py-2 text-sm">
                   <FileText className="h-4 w-4 shrink-0 text-gold-400" />
-                  <span className="min-w-0 flex-1 truncate text-white">{f.name}</span>
+                  <span className="min-w-0 flex-1 truncate text-navy-900">{f.name}</span>
                   <span className="text-xs text-silver-500">{formatBytes(f.size)}</span>
                   <button
                     type="button"
                     onClick={() => setFiles(files.filter((_, j) => j !== i))}
-                    className="grid h-8 w-8 place-items-center rounded-full text-silver-300 hover:bg-white/10 hover:text-white"
+                    className="grid h-8 w-8 place-items-center rounded-full text-silver-300 hover:bg-navy-900/10 hover:text-navy-900"
                     aria-label={`Remove ${f.name}`}
                   >
                     <X className="h-4 w-4" />
@@ -206,7 +206,7 @@ export function EmailComposer({
       )}
       {reference && (
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-white">Application status after sending</span>
+          <span className="mb-1.5 block text-sm font-medium text-navy-900">Application status after sending</span>
           <select value={status} onChange={(e) => setStatus(e.target.value)} className={field}>
             <option value="">Don&apos;t change{currentStatus ? ` (currently ${STATUS_LABELS[currentStatus] ?? currentStatus})` : ""}</option>
             {Object.entries(STATUS_LABELS).map(([k, v]) => (

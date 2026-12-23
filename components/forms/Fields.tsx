@@ -14,10 +14,10 @@ type Base = {
 };
 
 const inputCls = (err?: string) =>
-  `peer w-full rounded-xl border bg-navy-950/60 px-4 pb-2.5 pt-6 text-base text-white placeholder-transparent outline-none transition-all duration-200 focus:bg-navy-900/80 ${
+  `peer w-full rounded-xl border bg-white/60 px-4 pb-2.5 pt-6 text-base text-navy-900 placeholder-transparent outline-none transition-all duration-200 focus:bg-white/80 ${
     err
       ? "border-patriot-500/80 focus:border-patriot-500 focus:ring-4 focus:ring-patriot-500/15"
-      : "border-white/12 hover:border-white/25 focus:border-gold-400/70 focus:ring-4 focus:ring-gold-400/10"
+      : "border-navy-900/12 hover:border-navy-900/25 focus:border-gold-400/70 focus:ring-4 focus:ring-gold-400/10"
   }`;
 
 const labelCls =
@@ -101,7 +101,7 @@ export function TextField({
           <button
             type="button"
             onClick={() => setReveal((r) => !r)}
-            className="absolute right-1.5 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg text-silver-500 hover:text-white"
+            className="absolute right-1.5 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-lg text-silver-500 hover:text-navy-900"
             aria-label={reveal ? `Hide ${label}` : `Show ${label}`}
           >
             {reveal ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -151,7 +151,7 @@ export function SelectField({
             Select…
           </option>
           {options.map(([v, l]) => (
-            <option key={v} value={v} className="bg-navy-900 text-white">
+            <option key={v} value={v} className="bg-white text-navy-900">
               {l}
             </option>
           ))}
@@ -187,7 +187,7 @@ export function CheckboxField({
       <label
         htmlFor={id}
         className={`flex cursor-pointer items-start gap-3.5 rounded-2xl border p-4 transition-colors ${
-          error ? "border-patriot-500/60 bg-patriot-600/5" : checked ? "border-gold-400/40 bg-gold-400/5" : "border-white/10 bg-white/[0.02] hover:border-white/20"
+          error ? "border-patriot-500/60 bg-patriot-600/5" : checked ? "border-gold-400/40 bg-gold-400/5" : "border-navy-900/10 bg-navy-900/[0.02] hover:border-navy-900/20"
         }`}
       >
         <span className="relative mt-0.5 grid h-5 w-5 shrink-0 place-items-center">
@@ -200,7 +200,7 @@ export function CheckboxField({
             aria-invalid={Boolean(error)}
             aria-describedby={error ? `${id}-msg` : undefined}
             onChange={(e) => onChange(e.target.checked)}
-            className="peer absolute inset-0 h-5 w-5 cursor-pointer appearance-none rounded-md border border-white/30 bg-navy-950 transition-colors checked:border-gold-400 checked:bg-gold-400"
+            className="peer absolute inset-0 h-5 w-5 cursor-pointer appearance-none rounded-md border border-navy-900/30 bg-white transition-colors checked:border-gold-400 checked:bg-gold-400"
           />
           <Check className="pointer-events-none relative h-3.5 w-3.5 text-navy-900 opacity-0 peer-checked:opacity-100" strokeWidth={3} aria-hidden />
         </span>
@@ -218,7 +218,7 @@ export function FieldGroup({ title, description, children }: { title: string; de
   return (
     <fieldset className="space-y-4">
       <legend className="mb-1">
-        <span className="font-display text-lg font-semibold text-white">{title}</span>
+        <span className="font-display text-lg font-semibold text-navy-900">{title}</span>
         {description && <span className="mt-1 block text-sm text-silver-500">{description}</span>}
       </legend>
       {children}

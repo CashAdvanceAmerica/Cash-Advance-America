@@ -21,7 +21,7 @@ export default async function AdminHome() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow">Admin · Confidential</p>
-          <h1 className="mt-2 text-3xl font-semibold text-white">Applications</h1>
+          <h1 className="mt-2 text-3xl font-semibold text-navy-900">Applications</h1>
           <p className="mt-1 text-sm text-silver-300">
             {apps.length} most recent · times shown in Eastern Time
           </p>
@@ -50,15 +50,15 @@ export default async function AdminHome() {
             <thead className="text-silver-300">
               <tr>
                 {["Submitted", "Reference", "Name", "Amount", "Email", "Phone", "Status", ""].map((h) => (
-                  <th key={h} className="border-b border-white/10 px-4 py-3 font-medium">
+                  <th key={h} className="border-b border-navy-900/10 px-4 py-3 font-medium">
                     {h}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="text-white">
+            <tbody className="text-navy-900">
               {apps.map((a) => (
-                <tr key={a.ref} className="border-b border-white/5 hover:bg-white/5">
+                <tr key={a.ref} className="border-b border-navy-900/5 hover:bg-navy-900/5">
                   <td className="whitespace-nowrap px-4 py-3">{fmt(a.createdAt)}</td>
                   <td className="px-4 py-3 font-mono text-xs">{a.ref}</td>
                   <td className="px-4 py-3">{a.name}</td>

@@ -10,7 +10,7 @@ const variants: Record<Variant, string> = {
   primary:
     "bg-gradient-to-b from-patriot-500 to-patriot-600 text-white shadow-[0_10px_30px_-10px_rgba(200,16,46,0.8),inset_0_1px_0_rgba(255,255,255,0.25)] hover:-translate-y-0.5 hover:shadow-[0_18px_40px_-12px_rgba(200,16,46,0.9),inset_0_1px_0_rgba(255,255,255,0.3)]",
   secondary:
-    "glass text-white hover:-translate-y-0.5 hover:border-gold-400/50 hover:bg-white/10",
+    "glass text-navy-900 hover:-translate-y-0.5 hover:border-gold-400/50 hover:bg-navy-900/5",
   ghost: "text-silver-100 hover:text-gold-300",
 };
 

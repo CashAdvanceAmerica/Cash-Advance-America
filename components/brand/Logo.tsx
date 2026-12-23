@@ -54,7 +54,7 @@ function SpeedLines({ flip = false }: { flip?: boolean }) {
 type LogoProps = { className?: string; tone?: "dark" | "light" };
 
 /** Primary horizontal logo: shield + CASH ADVANCE over the AMERICA banner. */
-export function Logo({ className = "", tone = "dark" }: LogoProps) {
+export function Logo({ className = "", tone = "light" }: LogoProps) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <span aria-hidden className="shrink-0">

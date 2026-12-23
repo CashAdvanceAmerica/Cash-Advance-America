@@ -34,7 +34,7 @@ function VideoCard({ v, i, onOpen }: { v: Video; i: number; onOpen: () => void }
         onMouseLeave={stop}
         onFocus={play}
         onBlur={stop}
-        className="group relative block w-full overflow-hidden rounded-3xl border border-white/10 bg-navy-900/60 text-left shadow-2xl shadow-black/40 transition-transform duration-500 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-gold-400"
+        className="group relative block w-full overflow-hidden rounded-3xl border border-navy-900/10 bg-white/60 text-left shadow-2xl shadow-black/40 transition-transform duration-500 hover:-translate-y-1.5 focus-visible:outline-2 focus-visible:outline-gold-400"
         aria-label={`Play video: ${v.title} (30 seconds)`}
       >
         <div className="relative aspect-video overflow-hidden">
@@ -52,14 +52,14 @@ function VideoCard({ v, i, onOpen }: { v: Video; i: number; onOpen: () => void }
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
             />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/10 to-transparent" />
-          <span className="absolute top-4 right-4 rounded-full border border-white/15 bg-navy-950/70 px-2.5 py-1 font-mono text-xs text-silver-200 backdrop-blur">0:30</span>
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-100/90 via-slate-100/10 to-transparent" />
+          <span className="absolute top-4 right-4 rounded-full border border-navy-900/15 bg-white/70 px-2.5 py-1 font-mono text-xs text-silver-200 backdrop-blur">0:30</span>
           <span className="absolute right-4 bottom-4 grid h-12 w-12 place-items-center rounded-full bg-patriot-600 text-white shadow-lg shadow-patriot-600/40 transition-transform duration-300 group-hover:scale-110">
             <Play className="h-5 w-5 translate-x-0.5" fill="currentColor" />
           </span>
         </div>
         <div className="p-6">
-          <h3 className="text-lg font-semibold text-white">{v.title}</h3>
+          <h3 className="text-lg font-semibold text-navy-900">{v.title}</h3>
           <p className="mt-2 text-sm leading-relaxed text-silver-300">{v.body}</p>
         </div>
       </button>
@@ -99,7 +99,7 @@ export function VideoShowcase() {
       <AnimatePresence>
         {open && (
           <motion.div
-            className="fixed inset-0 z-[90] grid place-items-center bg-navy-950/85 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[90] grid place-items-center bg-white/85 p-4 backdrop-blur-md"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -109,7 +109,7 @@ export function VideoShowcase() {
             aria-label={open.title}
           >
             <motion.div
-              className="relative w-full max-w-5xl overflow-hidden rounded-3xl border border-white/10 shadow-2xl"
+              className="relative w-full max-w-5xl overflow-hidden rounded-3xl border border-navy-900/10 shadow-2xl"
               initial={{ scale: 0.92, y: 24 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.95, y: 12 }}
@@ -117,7 +117,7 @@ export function VideoShowcase() {
               onClick={(e) => e.stopPropagation()}
             >
               <video src={`/videos/${open.id}.mp4`} poster={`/videos/${open.id}.jpg`} controls autoPlay playsInline className="block aspect-video w-full bg-black" />
-              <button type="button" onClick={() => setOpen(null)} aria-label="Close video" autoFocus className="absolute top-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-navy-950/80 text-white hover:bg-patriot-600">
+              <button type="button" onClick={() => setOpen(null)} aria-label="Close video" autoFocus className="absolute top-3 right-3 grid h-10 w-10 place-items-center rounded-full bg-white/80 text-navy-900 hover:bg-patriot-600">
                 <X className="h-5 w-5" />
               </button>
             </motion.div>

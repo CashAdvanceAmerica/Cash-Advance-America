@@ -40,7 +40,7 @@ export const FAQS: FaqItem[] = [
 export function Faq({ items = FAQS }: { items?: FaqItem[] }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <div className="divide-y divide-white/10 rounded-3xl glass">
+    <div className="divide-y divide-navy-900/10 rounded-3xl glass">
       {items.map((item, i) => {
         const isOpen = open === i;
         return (
@@ -52,7 +52,7 @@ export function Faq({ items = FAQS }: { items?: FaqItem[] }) {
                 aria-expanded={isOpen}
                 aria-controls={`faq-panel-${i}`}
                 onClick={() => setOpen(isOpen ? null : i)}
-                className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left text-base font-medium text-white sm:px-8"
+                className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left text-base font-medium text-navy-900 sm:px-8"
               >
                 {item.q}
                 <Plus className={`h-5 w-5 shrink-0 text-gold-400 transition-transform duration-300 ${isOpen ? "rotate-45" : ""}`} />

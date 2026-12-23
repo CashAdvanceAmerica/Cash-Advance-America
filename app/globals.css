@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 @theme {
-  /* Cash Advance America — deep royal navy, US-flag red, warm gold */
+  /* Cash Advance America — light theme. navy/patriot/gold stay dark accents;
+     the "silver" tokens are repointed to dark greys so muted text reads on white. */
   --color-navy-950: #050f28;
   --color-navy-900: #0a1a40;
   --color-navy-800: #0f2555;
   --color-royal-700: #14356e;
   --color-royal-500: #2c62be;
   --color-patriot-600: #c8102e;
-  --color-patriot-500: #e71d3b;
-  --color-silver-100: #eaeef7;
-  --color-silver-300: #b7c3db;
-  --color-silver-500: #8190ae;
-  --color-gold-400: #e9a63a;
-  --color-gold-300: #f4c877;
+  --color-patriot-500: #e11d34;
+  --color-silver-100: #16233f;
+  --color-silver-300: #45506a;
+  --color-silver-500: #6b7794;
+  --color-gold-400: #b5801d;
+  --color-gold-300: #d6a63e;
 
   --font-display: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -30,42 +31,36 @@
   /* Smooth scrolling is handled by Lenis on desktop; native CSS smoothing would fight it. */
   html:not(.lenis) { scroll-behavior: smooth; }
   body {
-    @apply bg-navy-950 text-silver-100 font-sans antialiased;
+    @apply bg-white text-navy-900 font-sans antialiased;
     font-feature-settings: "ss01", "cv11";
   }
-  ::selection { background: rgba(233, 166, 58, 0.35); color: #fff; }
+  ::selection { background: rgba(181, 128, 29, 0.28); color: #0a1a40; }
   :focus-visible { outline: 2px solid var(--color-gold-400); outline-offset: 3px; border-radius: 6px; }
-  h1, h2, h3, h4 { @apply font-display tracking-tight text-white; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight text-navy-900; }
 }
 
 @layer components {
   .glass {
-    background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.025));
-    border: 1px solid rgba(255,255,255,0.10);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 24px 60px -24px rgba(0,0,0,0.6);
+    background: linear-gradient(160deg, rgba(255,255,255,0.92), rgba(246,249,253,0.82));
+    border: 1px solid rgba(12,24,58,0.08);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 20px 50px -26px rgba(12,24,70,0.22);
+    backdrop-filter: blur(14px) saturate(130%);
+    -webkit-backdrop-filter: blur(14px) saturate(130%);
+  }
+  .glass-strong {
+    background: linear-gradient(160deg, #ffffff, #f2f6fc);
+    border: 1px solid rgba(12,24,58,0.1);
+    box-shadow: 0 1px 0 rgba(255,255,255,1) inset, 0 30px 60px -30px rgba(12,24,70,0.28);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
   }
-  .glass-strong {
-    background: linear-gradient(160deg, rgba(18,52,107,0.55), rgba(7,21,47,0.75));
-    border: 1px solid rgba(255,255,255,0.12);
-    box-shadow: 0 1px 0 rgba(255,255,255,0.1) inset, 0 40px 80px -30px rgba(0,0,0,0.7);
-    backdrop-filter: blur(22px) saturate(150%);
-    -webkit-backdrop-filter: blur(22px) saturate(150%);
-  }
-  .text-gradient-brand {
-    background: linear-gradient(100deg, #ff8a98 0%, #ff4059 45%, #e71d3b 100%);
+  .text-gradient-gold {
+    background: linear-gradient(100deg, #caa24a 0%, #b5801d 45%, #8a5f12 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  /* 3D emblem/card treatment used across the refreshed Cash Advance America theme */
-  .card-3d {
-    transform-style: preserve-3d;
-    background: linear-gradient(155deg, rgba(20,53,110,0.55), rgba(10,26,64,0.85));
-    border: 1px solid rgba(255,255,255,0.12);
-    box-shadow:
-      0 1px 0 rgba(255,255,255,0.14) inset,
-      0 2px 6px rgba(199,16,46,0.15),
-      0 40px 80px -34px rgba(0,0,0,0.75);
+  .text-gradient-brand {
+    background: linear-gradient(100deg, #e11d34 0%, #c8102e 55%, #9a0c22 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   /* Raised, bevelled icon tile */
   .icon-3d {
@@ -75,36 +70,45 @@
       inset 0 2px 1px rgba(255,255,255,0.45),
       inset 0 -4px 6px rgba(70,0,12,0.55),
       0 5px 0 -1px #6d0818,
-      0 18px 28px -8px rgba(0,0,0,0.65);
+      0 18px 28px -10px rgba(120,10,30,0.4);
   }
   /* Perspective floor receding to the horizon behind the hero */
   .floor-3d {
     position: absolute; left: -50%; right: -50%; bottom: 0; height: 75%;
     transform: perspective(520px) rotateX(58deg); transform-origin: 50% 100%;
     background-image:
-      linear-gradient(rgba(130,175,255,0.5) 2px, transparent 2px),
-      linear-gradient(90deg, rgba(130,175,255,0.5) 2px, transparent 2px);
+      linear-gradient(rgba(44,98,190,0.22) 2px, transparent 2px),
+      linear-gradient(90deg, rgba(44,98,190,0.22) 2px, transparent 2px);
     background-size: 80px 80px;
     mask-image: linear-gradient(to top, black 5%, transparent 85%);
     animation: floor-move 6s linear infinite;
   }
   @keyframes floor-move { to { background-position: 0 80px; } }
-  .emblem-3d { filter: drop-shadow(0 10px 22px rgba(199,16,46,0.35)) drop-shadow(0 4px 8px rgba(0,0,0,0.45)); }
+  .card-3d {
+    transform-style: preserve-3d;
+    background: linear-gradient(155deg, #ffffff, #eef2f9);
+    border: 1px solid rgba(12,24,58,0.1);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.9) inset,
+      0 2px 6px rgba(199,16,46,0.08),
+      0 30px 60px -34px rgba(12,24,70,0.3);
+  }
+  .emblem-3d { filter: drop-shadow(0 10px 22px rgba(199,16,46,0.28)) drop-shadow(0 4px 8px rgba(12,24,70,0.22)); }
   .text-gradient-silver {
-    background: linear-gradient(180deg, #ffffff 30%, #b9c3d8 100%);
+    background: linear-gradient(180deg, #0a1a40 25%, #3a4a6b 100%);
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .hairline { background: linear-gradient(90deg, transparent, rgba(233,166,58,0.6), transparent); height: 1px; }
+  .hairline { background: linear-gradient(90deg, transparent, rgba(181,128,29,0.5), transparent); height: 1px; }
   .eyebrow { @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-400; }
   .grid-bg {
     background-image:
-      linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      linear-gradient(rgba(12,24,70,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(12,24,70,0.05) 1px, transparent 1px);
     background-size: 64px 64px;
     mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
   }
   .noise::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .03; mix-blend-mode: multiply;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
   .legal h2 { @apply mt-12 mb-4 text-2xl font-semibold; }
@@ -114,10 +118,10 @@
   .legal ul { @apply mb-4 list-disc space-y-2 pl-6; }
   .legal ol { @apply mb-4 list-decimal space-y-2 pl-6; }
   .legal a { @apply text-gold-400 underline underline-offset-4 hover:text-gold-300; }
-  .legal strong { @apply text-white; }
+  .legal strong { @apply text-navy-900; }
   .legal table { @apply mb-6 w-full text-left text-sm; }
-  .legal th { @apply border-b border-white/15 py-2 pr-4 font-semibold text-white; }
-  .legal td { @apply border-b border-white/5 py-2 pr-4 align-top text-silver-300; }
+  .legal th { @apply border-b border-navy-900/15 py-2 pr-4 font-semibold text-navy-900; }
+  .legal td { @apply border-b border-navy-900/10 py-2 pr-4 align-top text-silver-300; }
 }
 
 @media (prefers-reduced-motion: reduce) {
