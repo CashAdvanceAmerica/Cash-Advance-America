@@ -5,7 +5,7 @@ import { dbConfigured, insertRow } from "./db";
 /**
  * Transactional email via Resend's REST API (HTTPS — works on hosts that block SMTP).
  *
- *  - Applicant receipt: from noreply@cashadvanceamerica.site to the person who submitted.
+ *  - Applicant receipt: from contact@cashadvanceamerica.site to the person who submitted.
  *  - Team notification: to contact@cashadvanceamerica.site (EMAIL_INTERNAL_TO), with
  *    Reply-To set to the applicant so the team can answer directly.
  *
@@ -108,6 +108,7 @@ function layout(body: string) {
 <tr><td style="padding:28px;font-size:15px;line-height:1.6">${body}</td></tr>
 <tr><td style="padding:18px 28px;background:#E9EDF5;font-size:12px;color:#4a5875">
 <strong style="color:#c8102e">${esc(site.tagline)}</strong><br>
+<a href="${site.url}/apply" style="color:#c8102e;font-weight:600;text-decoration:none">Apply &amp; check your credit →</a><br>
 This message was sent by ${site.name} (${site.url}). Our process abides by applicable US federal and state laws.
 Questions? ${site.email.contact} · WhatsApp ${site.whatsapp.display}${site.address ? `<br>${esc(site.address)}` : ""}
 <br><span style="color:#6b7894">🔒 TLS &amp; AES-256 encrypted · GLBA · FCRA · ECOA · E-SIGN · Nacha</span></td></tr></table></td></tr></table></body></html>`;
@@ -123,16 +124,16 @@ function table(rows: [string, string | number | null | undefined][]) {
   };
 }
 
-/** Confirmation to the person who submitted, from noreply@. */
+/** Confirmation to the person who submitted, from contact@ (replies welcome). */
 export async function sendReceipt(opts: { to: string; firstName: string; referenceId: string; kind: string }) {
   const first = esc(opts.firstName);
   const subject = `We received your ${opts.kind} — Ref ${opts.referenceId}`;
-  const text = `Hi ${opts.firstName},\n\nThank you for submitting your ${opts.kind}. After verification of your details, a member of our team will get back to you within the next ${site.responseWindowHours} hours.\n\nReference: ${opts.referenceId}\n\nSubmitting a request does not guarantee approval.\n\nThis is an automated message from ${site.email.noreply} — please don't reply. Questions? ${site.email.contact} or WhatsApp ${site.whatsapp.display}.\n\n${site.name}`;
+  const text = `Hi ${opts.firstName},\n\nThank you for submitting your ${opts.kind}. After verification of your details, a member of our team will get back to you within the next ${site.responseWindowHours} hours.\n\nReference: ${opts.referenceId}\n\nSubmitting a request does not guarantee approval.\n\nYou can reply directly to this email, or reach us at ${site.email.contact} or on WhatsApp ${site.whatsapp.display}.\n\n${site.name}`;
   const html = layout(
     `<p>Hi ${first},</p><p>Thank you for submitting your ${esc(opts.kind)}. After verification of your details, a member of our team will get back to you within the next <strong>${site.responseWindowHours} hours</strong>.</p>
 <p style="background:#E9EDF5;padding:12px 16px;border-radius:8px">Reference ID: <strong>${esc(opts.referenceId)}</strong></p>
 <p style="font-size:13px;color:#4a5875">Submitting a request does not guarantee approval. Available options depend on verification and eligibility.</p>
-<p style="font-size:13px;color:#4a5875">This is an automated message — please don't reply. Questions? Email <a href="mailto:${site.email.contact}">${site.email.contact}</a> or <a href="${site.whatsapp.url}">WhatsApp ${site.whatsapp.display}</a>.</p>`,
+<p style="font-size:13px;color:#4a5875">You can reply directly to this email, or reach us at <a href="mailto:${site.email.contact}">${site.email.contact}</a> or on <a href="${site.whatsapp.url}">WhatsApp ${site.whatsapp.display}</a>.</p>`,
   );
   return send({ to: opts.to, subject, html, text, log: { kind: "auto", template: "receipt", referenceId: opts.referenceId } });
 }
