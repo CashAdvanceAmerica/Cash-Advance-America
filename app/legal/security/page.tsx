@@ -71,8 +71,8 @@ export default function SecurityPage() {
 
       <h2>Protecting yourself from fraud</h2>
       <ul>
-        <li>Our emails come only from <strong>@patriotfinance.site</strong>. Check the address before you respond.</li>
-        <li>Always confirm the address bar shows <strong>https://www.patriotfinance.site</strong> before entering information.</li>
+        <li>Our emails come only from <strong>@cashadvanceamerica.site</strong>. Check the address before you respond.</li>
+        <li>Always confirm the address bar shows <strong>https://www.cashadvanceamerica.site</strong> before entering information.</li>
       </ul>
 
       <h2>Report a security concern</h2>

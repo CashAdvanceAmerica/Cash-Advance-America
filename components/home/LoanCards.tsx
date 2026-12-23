@@ -36,7 +36,7 @@ function TiltCard({ loan, index }: { loan: LoanProduct; index: number }) {
           style={{
             background: useTransform(
               [glowX, glowY] as never,
-              ([x, y]: string[]) => `radial-gradient(420px circle at ${x} ${y}, rgba(217,181,109,0.16), transparent 45%)`,
+              ([x, y]: string[]) => `radial-gradient(420px circle at ${x} ${y}, rgba(233,166,58,0.16), transparent 45%)`,
             ),
           }}
         />

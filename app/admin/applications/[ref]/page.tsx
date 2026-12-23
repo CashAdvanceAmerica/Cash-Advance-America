@@ -76,7 +76,7 @@ export default async function AdminApplication({ params }: { params: Promise<{ r
       <section id="email" className="glass mt-8 scroll-mt-28 rounded-2xl p-5 sm:p-6">
         <h2 className="text-xl font-semibold text-white">Email the applicant</h2>
         <p className="mt-1 mb-5 text-sm text-silver-300">
-          Pick a template, edit it if needed, and send. The applicant receives it in the Patriot Finance email design.
+          Pick a template, edit it if needed, and send. The applicant receives it in the Cash Advance America email design.
         </p>
         <EmailComposer defaultTo={f("Email")} reference={app.ref} vars={vars} currentStatus={f("Status")} />
       </section>

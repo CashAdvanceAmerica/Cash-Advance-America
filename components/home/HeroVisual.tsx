@@ -4,24 +4,10 @@ import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, type MotionValue } from "motion/react";
 import { ShieldCheck, Clock3, FileCheck2, Car, Briefcase, Wallet, Layers } from "lucide-react";
-import { EagleMark } from "@/components/brand/Logo";
+import { BrandMark } from "@/components/brand/Logo";
+import { canUse3D } from "@/lib/can-use-3d";
 
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false, loading: () => null });
-
-function canUse3D() {
-  if (typeof window === "undefined") return false;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  if (!window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches) return false;
-  const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
-  if (nav.connection?.saveData) return false;
-  if (nav.deviceMemory && nav.deviceMemory < 4) return false;
-  try {
-    const c = document.createElement("canvas");
-    return Boolean(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
 
 /** Lightweight CSS/SVG visual used on mobile, low-power devices and reduced-motion. */
 function Fallback() {
@@ -30,7 +16,7 @@ function Fallback() {
       <div className="absolute h-[78%] aspect-square rounded-full border border-white/10" />
       <div className="absolute h-[60%] aspect-square rounded-full border border-gold-400/20" />
       <div className="absolute h-[46%] aspect-square rounded-full bg-royal-700/40 blur-3xl" />
-      <EagleMark className="relative w-[62%] max-w-[420px] drop-shadow-[0_30px_60px_rgba(201,38,58,0.35)]" />
+      <BrandMark className="relative w-[52%] max-w-[360px] drop-shadow-[0_30px_60px_rgba(200,16,46,0.35)]" />
     </div>
   );
 }

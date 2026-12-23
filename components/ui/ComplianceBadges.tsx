@@ -49,7 +49,7 @@ export function ComplianceBadgeGrid({ badges = BADGES, narrow = false }: { badge
             >
               <span className="relative grid h-16 w-16 place-items-center">
                 {/* Seal: gold ring + navy core */}
-                <span aria-hidden className="absolute inset-0 rounded-full bg-[conic-gradient(from_210deg,#D9B56D,#8a6f36,#F1D89B,#8a6f36,#D9B56D)] opacity-90" />
+                <span aria-hidden className="absolute inset-0 rounded-full bg-[conic-gradient(from_210deg,#e9a63a,#8a6f36,#F1D89B,#8a6f36,#e9a63a)] opacity-90" />
                 <span aria-hidden className="absolute inset-[3px] rounded-full bg-navy-950" />
                 <span aria-hidden className="absolute inset-[7px] rounded-full border border-dashed border-gold-400/40" />
                 <Icon className="relative h-6 w-6 text-gold-400 transition group-hover:scale-110" strokeWidth={1.6} aria-hidden />

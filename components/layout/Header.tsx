@@ -36,7 +36,7 @@ export function Header() {
           scrolled ? "glass-strong !bg-navy-950/95 lg:!bg-navy-950/85 mx-3 sm:mx-auto" : "border border-transparent"
         }`}
       >
-        <Link href="/" aria-label="Patriot Finance home" className="min-w-0 shrink">
+        <Link href="/" aria-label="Cash Advance America home" className="min-w-0 shrink">
           <Logo />
         </Link>
 
@@ -71,7 +71,7 @@ export function Header() {
           </span>
           <Link
             href="/apply"
-            className="rounded-full bg-gradient-to-b from-patriot-500 to-patriot-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(201,38,58,0.9)] transition-transform hover:-translate-y-0.5"
+            className="rounded-full bg-gradient-to-b from-patriot-500 to-patriot-600 px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_-8px_rgba(200,16,46,0.9)] transition-transform hover:-translate-y-0.5"
           >
             Apply Now
           </Link>

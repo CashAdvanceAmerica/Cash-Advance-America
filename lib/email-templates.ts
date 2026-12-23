@@ -1,5 +1,5 @@
 /**
- * Email templates the Patriot Finance team can send from the admin portal.
+ * Email templates the Cash Advance America team can send from the admin portal.
  * Placeholders in {{double braces}} are filled in automatically.
  * Parts in [[double brackets]] MUST be edited by staff — sending is blocked until they are.
  *
@@ -28,9 +28,9 @@ export type EmailTemplate = {
 const SIGN_OFF = `If you have any questions, simply reply to this email, call us at {{phone}} or message us on WhatsApp at {{whatsapp}}.
 
 Thank you,
-The Patriot Finance Team`;
+The Cash Advance America Team`;
 
-const SECURITY = `For your security, please never send your Social Security number, bank account numbers or passwords by email, text or chat. Patriot Finance will never ask for your online-banking password.`;
+const SECURITY = `For your security, please never send your Social Security number, bank account numbers or passwords by email, text or chat. Cash Advance America will never ask for your online-banking password.`;
 
 export const EMAIL_TEMPLATES: EmailTemplate[] = [
   {
@@ -40,7 +40,7 @@ export const EMAIL_TEMPLATES: EmailTemplate[] = [
     subject: "We've received your application — Ref {{reference}}",
     body: `Hi {{firstName}},
 
-This is to confirm that the Patriot Finance team has received your application (reference {{reference}}).
+This is to confirm that the Cash Advance America team has received your application (reference {{reference}}).
 
 We are now reviewing and verifying the details you provided. A member of our team will contact you within {{hours}} hours. You don't need to do anything right now.
 
@@ -133,7 +133,7 @@ You have the right to a statement of specific reasons why your application was n
 NOTICE: The federal Equal Credit Opportunity Act prohibits creditors from discriminating against credit applicants on the basis of race, color, religion, national origin, sex, marital status, age (provided the applicant has the capacity to contract); because all or part of the applicant's income derives from any public assistance program; or because the applicant has in good faith exercised any right under the Consumer Credit Protection Act. The federal agency that administers compliance with this law concerning this creditor is the Federal Trade Commission, Equal Credit Opportunity, Washington, DC 20580.
 
 Thank you,
-The Patriot Finance Team`,
+The Cash Advance America Team`,
   },
   {
     key: "completed",
@@ -142,11 +142,11 @@ The Patriot Finance Team`,
     subject: "Your request is complete — Ref {{reference}}",
     body: `Hi {{firstName}},
 
-This is to let you know that your request (reference {{reference}}) has been completed by the Patriot Finance team.
+This is to let you know that your request (reference {{reference}}) has been completed by the Cash Advance America team.
 
 [[Optional: add a short summary of what was completed.]]
 
-Thank you for choosing Patriot Finance. We're here if you need anything else.
+Thank you for choosing Cash Advance America. We're here if you need anything else.
 
 ${SIGN_OFF}`,
   },

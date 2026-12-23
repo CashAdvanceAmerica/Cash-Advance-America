@@ -80,7 +80,7 @@ export function formHandler<S extends z.ZodType>(
 
     // Honeypot tripped → pretend success so bots learn nothing.
     if (body && typeof body === "object" && (body as Record<string, unknown>).website) {
-      return NextResponse.json({ ok: true, referenceId: referenceId("PF") });
+      return NextResponse.json({ ok: true, referenceId: referenceId("AP") });
     }
 
     const parsed = schema.safeParse(body);

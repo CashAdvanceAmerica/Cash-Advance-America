@@ -6,15 +6,15 @@
  * than displaying invented data. See README → "Pre-launch compliance checklist".
  */
 export const site = {
-  name: "Patriot Finance",
-  legalName: null as string | null, // e.g. "Patriot Finance LLC" — exact registered entity name
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://patriotfinance.site",
-  tagline: "Your Goals. Your Future. Your Financial Options.",
+  name: "Cash Advance America",
+  legalName: null as string | null, // e.g. "Cash Advance America LLC" — exact registered entity name
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://cashadvanceamerica.site",
+  tagline: "Fast Funds for Life's Next Step",
   description:
-    "Explore personal, business, auto and debt consolidation financing options with a clear, secure digital experience from Patriot Finance.",
+    "Explore personal, business, auto and debt consolidation financing options with a clear, secure digital experience from Cash Advance America.",
   email: {
-    contact: "contact@patriotfinance.site",
-    noreply: "noreply@patriotfinance.site",
+    contact: "contact@cashadvanceamerica.site",
+    noreply: "noreply@cashadvanceamerica.site",
   },
   phone: "+1 (856) 369-7859" as string | null, // customer-service number (separate from WhatsApp)
   phoneHref: "tel:+18563697859",
@@ -22,7 +22,7 @@ export const site = {
     number: "+17278080006",
     display: "+1 (727) 808-0006",
     /** wa.me link with a neutral pre-filled greeting (never ask users to send SSN or bank details here). */
-    url: "https://wa.me/17278080006?text=" + encodeURIComponent("Hi Patriot Finance, I have a question."),
+    url: "https://wa.me/17278080006?text=" + encodeURIComponent("Hi Cash Advance America, I have a question."),
   },
   address: "97 E River Dr, East Hartford, CT 06108, USA" as string | null, // physical business address
   addressLines: ["97 E River Dr", "East Hartford, CT 06108", "United States"],
@@ -32,8 +32,8 @@ export const site = {
   stateLicenses: [] as { state: string; license: string }[],
   /**
    * How the business operates. Drives the footer disclosure wording.
-   * "lender"  – Patriot Finance funds loans itself.
-   * "broker"  – Patriot Finance connects consumers with third-party lenders.
+   * "lender"  – Cash Advance America funds loans itself.
+   * "broker"  – Cash Advance America connects consumers with third-party lenders.
    */
   businessModel: "broker" as "lender" | "broker",
   responseWindowHours: 24,
@@ -43,7 +43,7 @@ export const site = {
     statement:
       "Our verification process is designed to comply with applicable federal and state law — including the Fair Credit Reporting Act, the Gramm-Leach-Bliley Act, the Electronic Fund Transfer Act (Regulation E) and the Nacha Operating Rules. To pre-approve your eligibility, and only with your authorization, we verify the banking details you provide — bank name, account number and routing number — together with your identity and credit information.",
   },
-  lastUpdated: "December 20, 2026",
+  lastUpdated: "December 23, 2026",
 } as const;
 
 export const nav = [

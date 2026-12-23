@@ -4,58 +4,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Lightformer, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
-import { SVGLoader } from "three/examples/jsm/loaders/SVGLoader.js";
-import { EAGLE_LAYERS, type EagleLayer } from "@/components/brand/eagle-paths";
+import { Emblem } from "@/components/three/Emblem";
 import type { MotionValue } from "motion/react";
 
 type Progress = MotionValue<number> | undefined;
 
-/* ───────── Materials ───────── */
-function useMaterials() {
-  return useMemo(() => {
-    const m = (p: THREE.MeshPhysicalMaterialParameters) => new THREE.MeshPhysicalMaterial(p);
-    return {
-      white: m({ color: "#f4f6fb", roughness: 0.22, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12, sheen: 0.4, sheenColor: new THREE.Color("#c9d6ff") }),
-      red: m({ color: "#c9263a", roughness: 0.28, metalness: 0.45, clearcoat: 1, clearcoatRoughness: 0.2 }),
-      gold: m({ color: "#f0c56a", roughness: 0.28, metalness: 0.65, clearcoat: 0.8, emissive: new THREE.Color("#6b4300"), emissiveIntensity: 0.35 }),
-      navy: m({ color: "#081a3a", roughness: 0.4, metalness: 0.6 }),
-      royal: m({ color: "#163f86", roughness: 0.3, metalness: 0.55, clearcoat: 1 }),
-      eye: m({ color: "#e8b54d", roughness: 0.15, metalness: 0.9, emissive: new THREE.Color("#7a4d00"), emissiveIntensity: 0.6 }),
-      star: m({ color: "#ffffff", roughness: 0.1, metalness: 0.2, emissive: new THREE.Color("#ffffff"), emissiveIntensity: 0.35 }),
-    } satisfies Record<EagleLayer["fill"], THREE.Material>;
-  }, []);
-}
-
-/* ───────── Eagle sculpture: the brand mark, extruded into layered 3D relief ───────── */
-function Eagle({ pointer, progress }: { pointer: React.RefObject<{ x: number; y: number }>; progress: Progress }) {
+/* ───────── Brand shield sculpture ───────── */
+function HeroEmblem({ pointer, progress }: { pointer: React.RefObject<{ x: number; y: number }>; progress: Progress }) {
   const group = useRef<THREE.Group>(null);
-  const mats = useMaterials();
-
-  const meshes = useMemo(() => {
-    const loader = new SVGLoader();
-    return EAGLE_LAYERS.map((layer) => {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg"><path d="${layer.d}"/></svg>`;
-      const shapes = loader.parse(svg).paths.flatMap((p) => p.toShapes());
-      const depth = layer.fill === "star" || layer.fill === "eye" ? 0.6 : layer.fill === "navy" ? 1.2 : 3.2;
-      const geo = new THREE.ExtrudeGeometry(shapes, {
-        depth,
-        bevelEnabled: true,
-        bevelThickness: 0.6,
-        bevelSize: 0.35,
-        bevelSegments: 4,
-        curveSegments: 24,
-      });
-      // Place detail layers (feather cuts, eye, stars) on the front face of the layer beneath them.
-      const z =
-        layer.fill === "navy" || layer.fill === "eye" ? 7.1
-        : layer.fill === "star" ? 4.0
-        : layer.depth === 4 ? 7.5
-        : layer.depth * 1.6;
-      return { geo, layer, z };
-    });
-  }, []);
-
-  useEffect(() => () => meshes.forEach((m) => m.geo.dispose()), [meshes]);
 
   useFrame((state, dt) => {
     const g = group.current;
@@ -76,12 +32,7 @@ function Eagle({ pointer, progress }: { pointer: React.RefObject<{ x: number; y:
 
   return (
     <group ref={group}>
-      {/* SVG space is y-down; flip and center the 120×100 viewBox. */}
-      <group scale={[0.034, -0.034, 0.034]} position={[-2.04, 1.75, 0]}>
-        {meshes.map(({ geo, layer, z }, i) => (
-          <mesh key={i} geometry={geo} material={mats[layer.fill]} position={[0, 0, z]} castShadow />
-        ))}
-      </group>
+      <Emblem scale={0.82} />
     </group>
   );
 }
@@ -114,8 +65,8 @@ function Ribbon({ color, offset, y, z, width = 0.16, speed = 0.5, progress }: { 
 }
 
 
-/* ───────── Orbiting chips: small glass/metal blocks and coins circling the eagle ───────── */
-const CHIP_COLORS = ["#D9B56D", "#c9263a", "#f4f6fb", "#1d4ea3"];
+/* ───────── Orbiting chips: small glass/metal blocks and coins circling the shield ───────── */
+const CHIP_COLORS = ["#e9a63a", "#d0112f", "#f4f6fb", "#2c62be"];
 function OrbitChips({ progress }: { progress: Progress }) {
   const group = useRef<THREE.Group>(null);
   const items = useMemo(
@@ -152,7 +103,7 @@ function OrbitChips({ progress }: { progress: Progress }) {
   return (
     <group ref={group} rotation={[1.2, 0.15, -0.25]} position={[0.1, 0.1, -0.6]}>
       <lineLoop geometry={ring}>
-        <lineBasicMaterial color="#D9B56D" transparent opacity={0.28} />
+        <lineBasicMaterial color="#e9a63a" transparent opacity={0.28} />
       </lineLoop>
       {items.map((it, i) =>
         it.coin ? (
@@ -190,7 +141,7 @@ function Dust({ count = 260 }: { count?: number }) {
       <bufferGeometry>
         <bufferAttribute attach="attributes-position" args={[positions, 3]} />
       </bufferGeometry>
-      <pointsMaterial size={0.035} color="#e8cd93" transparent opacity={0.7} sizeAttenuation depthWrite={false} />
+      <pointsMaterial size={0.035} color="#f4c877" transparent opacity={0.7} sizeAttenuation depthWrite={false} />
     </points>
   );
 }
@@ -244,22 +195,22 @@ export default function HeroScene({ progress }: { progress?: MotionValue<number>
         <ambientLight intensity={0.25} />
         <directionalLight position={[4, 6, 6]} intensity={2.8} color="#fff4e0" />
         <directionalLight position={[-3, 2, 8]} intensity={0.9} color="#dfe8ff" />
-        <pointLight position={[-6, -2, 2]} intensity={10} color="#c9263a" />
+        <pointLight position={[-6, -2, 2]} intensity={10} color="#d0112f" />
         <pointLight position={[5, 2, -2]} intensity={40} color="#3b6fd8" />
         <Environment resolution={256}>
           <Lightformer intensity={2.5} position={[0, 5, -6]} scale={[12, 2, 1]} color="#ffffff" />
           <Lightformer intensity={1.6} position={[-6, 1, 2]} rotation-y={Math.PI / 2} scale={[8, 3, 1]} color="#ff5a6e" />
           <Lightformer intensity={1.6} position={[6, 0, 2]} rotation-y={-Math.PI / 2} scale={[8, 3, 1]} color="#5b8cff" />
-          <Lightformer intensity={1.2} position={[0, -4, 4]} scale={[10, 2, 1]} color="#e8cd93" />
+          <Lightformer intensity={1.2} position={[0, -4, 4]} scale={[10, 2, 1]} color="#f4c877" />
         </Environment>
 
         <CameraRig pointer={pointer} />
         <group position={[0, -2.9, -4.5]}>
-          <Ribbon color="#c9263a" offset={0} y={0.35} z={0} width={0.18} progress={progress} />
+          <Ribbon color="#d0112f" offset={0} y={0.35} z={0} width={0.18} progress={progress} />
           <Ribbon color="#f4f6fb" offset={0.9} y={0} z={-0.3} width={0.16} progress={progress} />
-          <Ribbon color="#1d4ea3" offset={1.8} y={-0.35} z={-0.6} width={0.18} progress={progress} />
+          <Ribbon color="#2c62be" offset={1.8} y={-0.35} z={-0.6} width={0.18} progress={progress} />
         </group>
-        <Eagle pointer={pointer} progress={progress} />
+        <HeroEmblem pointer={pointer} progress={progress} />
         <OrbitChips progress={progress} />
         <Dust />
       </Canvas>

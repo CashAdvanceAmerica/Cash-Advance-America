@@ -1,4 +1,4 @@
--- Patriot Finance — initial schema
+-- Cash Advance America — initial schema
 -- Sensitive fields (*_enc) hold AES-256-GCM ciphertext produced by the app
 -- server (lib/server/crypto.ts). The database never sees plaintext SSNs,
 -- dates of birth, bank account or routing numbers.

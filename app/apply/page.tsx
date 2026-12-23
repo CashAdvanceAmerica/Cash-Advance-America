@@ -19,7 +19,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
   return (
     <FormPageLayout
       eyebrow="Apply · Credit check · Bank verification"
-      title={<>One form. <span className="text-gradient-gold">Everything in one place.</span></>}
+      title={<>One form. <span className="text-gradient-brand">Everything in one place.</span></>}
       intro="Five short steps — about you, your home, your loan, your bank account, then review and sign. We run a soft credit check (no impact on your score) and verify your bank details, and nothing is submitted until you sign."
       aside={
         <>
@@ -36,7 +36,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
             obligate you to accept any offer.
           </AsideCard>
           <AsideCard icon={<Clock3 className="h-5 w-5" />} title={`Follow-up within ${site.responseWindowHours} hours`}>
-            After verification of your details, a member of our team will contact you from an @patriotfinance.site address.
+            After verification of your details, a member of our team will contact you from an @cashadvanceamerica.site address.
           </AsideCard>
           <AsideCard icon={<Scale className="h-5 w-5" />} title="Equal Credit Opportunity">
             The federal Equal Credit Opportunity Act prohibits creditors from discriminating against credit applicants on

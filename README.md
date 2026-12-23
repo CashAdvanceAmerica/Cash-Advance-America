@@ -1,6 +1,6 @@
-# Patriot Finance — patriotfinance.site
+# Cash Advance America — cashadvanceamerica.site
 
-Premium, conversion-focused lending website for **Patriot Finance**: cinematic 3D hero, secure multi-step forms, field-level encryption and a complete compliance/legal layer.
+Premium, conversion-focused lending website for **Cash Advance America**: cinematic 3D hero, secure multi-step forms, field-level encryption and a complete compliance/legal layer.
 
 **Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Motion · React Three Fiber / drei · Zod · Supabase · Resend · Lucide.
 
@@ -19,9 +19,10 @@ On successful submission every form shows: *"Thank you for submitting! After ver
 
 - **Preloader** — branded intro (once per session), curtain reveal.
 - **Smooth scroll** (Lenis), top scroll-progress bar, page transitions (`app/template.tsx`).
-- **Scroll-driven 3D hero** — the extruded eagle swings in, then rotates/recedes as you scroll; ribbons accelerate with scroll; parallax glass cards follow the mouse.
-- **Scroll-morphing particle field** (`components/motion/ParticleMorph.tsx`) — ~5k particles reform into a new shape per section (galaxy → briefcase → gauge → eagle → shield → sphere → dollar → lock), part around the cursor and scatter with scroll speed. Sections opt in with `data-morph="shape"`.
-- **Orbiting 3D chips & coins** around the hero eagle; **chapter rail** on the right edge (`data-chapter`).
+- **Scroll-driven 3D hero** — the extruded shield emblem swings in, then rotates/recedes as you scroll; ribbons accelerate with scroll; parallax glass cards follow the mouse.
+- **Scroll-morphing particle field** (`components/motion/ParticleMorph.tsx`) — ~5k particles reform into a new shape per section (galaxy → briefcase → gauge → emblem → shield → sphere → dollar → lock), part around the cursor and scatter with scroll speed. Sections opt in with `data-morph="shape"`.
+- **Orbiting 3D chips & coins** around the hero emblem; **chapter rail** on the right edge (`data-chapter`).
+- **3D call to action** (`components/three/CtaScene.tsx`) — the emblem among floating coins; **tilting depth cards** (`components/ui/Tilt.tsx`).
 - **3D credit gyroscope** (`components/home/OrbitScene.tsx`) behind a live credit-score gauge.
 - **Sticky stacking loan cards**, **pinned horizontal "How it works"**, velocity-reactive **marquee**, count-up **stats**, word-by-word **text reveals**, **magnetic buttons**, custom **cursor**.
 - **Three 30-second motion films** (`public/videos/*.mp4`, posters `*.jpg`) — *What we offer*, *Check your credit score*, *Secure verification* — in the home page "Watch" section: hover to preview, click for a lightbox player. Rendered frame-by-frame from a canvas engine (sample data, illustrative score) and encoded H.264 with `+faststart`.
@@ -40,9 +41,9 @@ On successful submission every form shows: *"Thank you for submitting! After ver
 
 ## Brand assets
 
-- `components/brand/eagle-paths.ts` — the eagle mark as vector path data (used by the SVG logo **and** extruded into the 3D hero).
+- `components/brand/mark-paths.ts` — the shield mark as vector path data (used by the SVG logo, the extruded 3D emblem and the particle morph).
 - `public/brand/logo-horizontal-dark.svg`, `logo-horizontal-light.svg`, `logo-icon.svg`, `favicon.svg`; `app/icon.svg` is the browser favicon.
-- `public/brand/patriot-finance-logo-original.webp` — the supplied raster logo (used for Open Graph).
+- `public/brand/logo-email.png` — header image in every email (loaded from `NEXT_PUBLIC_SITE_URL`); `og-image.png` — social sharing card.
 
 ## Getting started
 
@@ -73,8 +74,8 @@ node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"   # 
 Store them in your host's secret manager. Losing `DATA_ENCRYPTION_KEY` makes stored SSNs/account numbers unrecoverable; rotating it requires re-encrypting.
 
 ### Email (Resend)
-Every application and contact message sends two emails: a confirmation **from noreply@patriotfinance.site to the applicant**, and a summary **to contact@patriotfinance.site** (Reply-To = applicant). SSN, DOB and full bank numbers are never emailed.
-Verify `patriotfinance.site` in Resend (add its SPF/DKIM records in DNS), then set `RESEND_API_KEY` on the host. `EMAIL_FROM` and `EMAIL_INTERNAL_TO` are optional overrides. Without the key, emails are skipped and a warning is logged.
+Every application and contact message sends two emails: a confirmation **from noreply@cashadvanceamerica.site to the applicant**, and a summary **to contact@cashadvanceamerica.site** (Reply-To = applicant). SSN, DOB and full bank numbers are never emailed.
+Verify `cashadvanceamerica.site` in Resend (add its SPF/DKIM records in DNS), then set `RESEND_API_KEY` on the host. `EMAIL_FROM` and `EMAIL_INTERNAL_TO` are optional overrides. Without the key, emails are skipped and a warning is logged.
 
 ### WhatsApp
 `site.whatsapp` in `lib/site.ts` drives the floating button, contact card, footer link and application aside.

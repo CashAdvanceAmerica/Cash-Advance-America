@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title: `${site.name} — Move Forward with Confidence`,
     description: site.description,
     url: site.url,
-    images: [{ url: "/brand/patriot-finance-logo-original.webp", width: 2000, height: 667, alt: "Patriot Finance" }],
+    images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "Cash Advance America" }],
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#07152F",
+  themeColor: "#0a1a40",
   colorScheme: "dark",
 };
 

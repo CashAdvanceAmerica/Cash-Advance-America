@@ -25,7 +25,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <SectionHeading
             eyebrow="Loan options"
-            title={<>Financing for your <span className="text-gradient-gold">next chapter.</span></>}
+            title={<>Financing for your <span className="text-gradient-brand">next chapter.</span></>}
             intro="Whether it's a planned purchase, a growing business, a new vehicle or simplifying existing debt — explore options that fit your goals."
           />
         </div>
@@ -42,10 +42,10 @@ export default function HomePage() {
       <div data-chapter="Credit check" data-morph="gauge" data-morph-side="left" data-morph-strength="0.22">
         <CreditShowcase />
       </div>
-      <div data-morph="eagle" data-morph-side="center" data-morph-strength="0.4">
+      <div data-morph="emblem" data-morph-side="center" data-morph-strength="0.4">
         <Stats />
       </div>
-      <div data-chapter="How it works" data-morph="eagle" data-morph-side="right" data-morph-strength="0.5">
+      <div data-chapter="How it works" data-morph="emblem" data-morph-side="right" data-morph-strength="0.5">
         <HorizontalSteps />
       </div>
       <div data-chapter="Security" data-morph="shield" data-morph-side="center" data-morph-strength="0.45">

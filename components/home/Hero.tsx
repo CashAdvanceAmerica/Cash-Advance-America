@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { ArrowRight, Lock } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
+import { site } from "@/lib/site";
 import { HeroVisual } from "./HeroVisual";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -22,8 +23,8 @@ export function Hero() {
     <section ref={ref} className="noise relative isolate overflow-hidden pt-28 pb-10 sm:pt-32 lg:min-h-[100svh] lg:pt-24">
       {/* Layered atmosphere with parallax */}
       <motion.div aria-hidden style={{ y: bgY }} className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,#12346B_0%,#07152F_45%,#040d1f_80%)]" />
-        <div className="grid-bg absolute inset-0 opacity-70" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,#1d4a9c_0%,#0d2354_42%,#050f28_80%)]" />
+        <div className="floor-3d" />
       </motion.div>
       <motion.div aria-hidden style={{ y: glowY }} className="absolute inset-0 -z-10">
         <div className="absolute right-[8%] top-[18%] h-[420px] w-[420px] rounded-full bg-patriot-600/20 blur-[130px]" />
@@ -39,15 +40,15 @@ export function Hero() {
             transition={{ duration: 0.7, ease }}
             className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs text-silver-300"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-patriot-500 shadow-[0_0_10px_#e03a4f]" />
-            Your Goals. Your Future. Your Financial Options.
+            <span className="h-1.5 w-1.5 rounded-full bg-patriot-500 shadow-[0_0_10px_#e71d3b]" />
+            {site.tagline}
           </motion.span>
 
           <h1 className="text-[2.6rem] font-semibold leading-[1.04] sm:text-6xl lg:text-[clamp(3.5rem,5.2vw,5rem)]">
             {["Move Forward", "with Confidence."].map((line, i) => (
               <span key={line} className="block overflow-hidden pb-1 lg:whitespace-nowrap">
                 <motion.span
-                  className={`block ${i === 1 ? "text-gradient-gold" : "text-gradient-silver"}`}
+                  className={`block ${i === 1 ? "text-gradient-brand" : "text-gradient-silver"}`}
                   initial={{ y: "105%" }}
                   animate={{ y: 0 }}
                   transition={{ duration: 1, delay: 0.15 + i * 0.12, ease }}
