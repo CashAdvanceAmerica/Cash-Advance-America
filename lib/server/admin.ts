@@ -7,7 +7,7 @@ import { cookies } from "next/headers";
  * HttpOnly session cookie. Full, decrypted applicant data is only ever shown
  * or downloaded here — never emailed.
  */
-export const ADMIN_COOKIE = "pf_admin";
+export const ADMIN_COOKIE = "caa_admin";
 const SESSION_HOURS = 8;
 
 export const adminConfigured = () =>
