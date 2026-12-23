@@ -14,7 +14,7 @@ export const site = {
     "Explore personal, business, auto and debt consolidation financing options with a clear, secure digital experience from Cash Advance America.",
   email: {
     contact: "contact@cashadvanceamerica.site",
-    noreply: "noreply@cashadvanceamerica.site",
+    noreply: "contact@cashadvanceamerica.site",
   },
   phone: "+1 (856) 369-7859" as string | null, // customer-service number (separate from WhatsApp)
   phoneHref: "tel:+18563697859",
