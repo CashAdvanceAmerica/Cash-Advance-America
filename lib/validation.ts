@@ -156,22 +156,16 @@ const sameName = (sig: string, first: string, last: string) =>
 export const applicationSchema = z
   .object({
     ...identity,
-    militaryStatus: z.enum(["no", "yes", "dependent"], {
-      message: "Please answer the Military Lending Act question",
-    }),
     ...address,
-    housingStatus: z.enum(housingCodes, { message: "Select housing status" }),
-    monthlyHousingPayment: money(0, 100000, "your monthly payment"),
-    yearsAtAddress: z.coerce.number({ message: "Enter years at address" }).int().min(0).max(80),
-    loanPurpose: z.enum(purposeCodes, { message: "Select a purpose" }),
-    loanAmount: money(500, 100000, "an amount"),
-    employmentStatus: z.enum(employmentCodes, { message: "Select employment status" }),
-    employerName: trimmed(100).optional().or(z.literal("")),
-    jobTitle: trimmed(80).optional().or(z.literal("")),
-    annualIncome: money(0, 10_000_000, "your annual income"),
-    payFrequency: z.enum(["weekly", "biweekly", "semimonthly", "monthly", "other"], {
-      message: "Select pay frequency",
-    }),
+    // Required: an empty value must not silently coerce to $0.
+    annualIncome: z.preprocess(
+      (v) => (typeof v === "string" && v.trim() === "" ? undefined : v),
+      z.coerce
+        .number({ message: "Enter your annual income" })
+        .int("Whole dollars only")
+        .min(1, "Enter your annual income")
+        .max(10_000_000, "Maximum is $10,000,000"),
+    ),
     accountHolder: trimmed(120).min(3, "Enter the name on the account"),
     bankName: trimmed(100).min(2, "Enter your bank's name"),
     accountType: z.enum(["checking", "savings"], { message: "Select account type" }),

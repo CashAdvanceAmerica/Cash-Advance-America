@@ -5,7 +5,6 @@ import { insertRow, updateRow } from "@/lib/server/db";
 import { checkCredit } from "@/lib/server/credit";
 import { verifyAccount } from "@/lib/server/bank-verify";
 import { sendReceipt, notifyTeam } from "@/lib/server/email";
-import { LOAN_PURPOSES, EMPLOYMENT } from "@/lib/validation";
 import { CONSENT_VERSIONS } from "@/lib/server/consent";
 import { site } from "@/lib/site";
 
@@ -42,21 +41,23 @@ export const POST = formHandler(
       city: d.city,
       state: d.state,
       zip: d.zip,
-      housing_status: d.housingStatus,
-      monthly_housing_payment: d.monthlyHousingPayment,
-      years_at_address: d.yearsAtAddress,
+      // Fields no longer collected in the simplified form — kept as safe
+      // defaults so the existing (NOT NULL) columns still accept the row.
+      housing_status: "",
+      monthly_housing_payment: 0,
+      years_at_address: 0,
       dob_enc: encrypt(d.dob),
       ssn_enc: encrypt(d.ssn),
       ssn_last4: last4(d.ssn),
       ssn_hash: blindIndex(d.ssn),
-      loan_purpose: d.loanPurpose,
-      loan_amount: d.loanAmount,
-      employment_status: d.employmentStatus,
-      employer_name: d.employerName || null,
-      job_title: d.jobTitle || null,
+      loan_purpose: "",
+      loan_amount: 0,
+      employment_status: "",
+      employer_name: null,
+      job_title: null,
       annual_income: d.annualIncome,
-      pay_frequency: d.payFrequency,
-      military_status: d.militaryStatus,
+      pay_frequency: "",
+      military_status: "",
       signature_name: d.signature,
       signed_at: signedAt,
       consent_terms_version: CONSENT_VERSIONS.terms,
@@ -119,10 +120,7 @@ export const POST = formHandler(
           ["Email", d.email],
           ["Phone", d.phone.replace(/^(\d{3})(\d{3})(\d{4})$/, "($1) $2-$3")],
           ["Location", `${d.city}, ${d.state} ${d.zip}`],
-          ["Loan purpose", LOAN_PURPOSES.find(([c]) => c === d.loanPurpose)?.[1] ?? d.loanPurpose],
-          ["Amount requested", `$${d.loanAmount.toLocaleString("en-US")}`],
           ["Annual income", `$${d.annualIncome.toLocaleString("en-US")}`],
-          ["Employment", EMPLOYMENT.find(([c]) => c === d.employmentStatus)?.[1] ?? d.employmentStatus],
           ["Credit check", credit.status === "completed" ? `${credit.score} (${credit.band})${credit.sandbox ? " — sandbox" : ""}` : "Pending"],
           ["Bank", d.bankName],
           ["Branch", d.branchName],

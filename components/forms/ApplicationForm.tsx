@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BadgeCheck, Landmark } from "lucide-react";
-import { applicationSchema, isValidRouting, US_STATES, LOAN_PURPOSES, EMPLOYMENT, HOUSING } from "@/lib/validation";
+import { applicationSchema, isValidRouting, US_STATES } from "@/lib/validation";
 import { site } from "@/lib/site";
 import { scrollToTarget } from "@/lib/scroll";
 import { useFormFlow } from "./useFormFlow";
@@ -16,32 +16,29 @@ import { CreditResultPanel, BankResultPanel } from "./ResultPanels";
 import type { BankVerification, CreditResult } from "@/lib/credit-bands";
 
 const STEPS = [
-  { label: "About you", fields: ["firstName", "lastName", "email", "phone", "dob", "ssn", "militaryStatus"] },
-  { label: "Home", fields: ["street", "unit", "city", "state", "zip", "housingStatus", "monthlyHousingPayment", "yearsAtAddress"] },
-  { label: "Loan & income", fields: ["loanPurpose", "loanAmount", "employmentStatus", "employerName", "jobTitle", "annualIncome", "payFrequency"] },
-  { label: "Bank account", fields: ["accountHolder", "bankName", "accountType", "branchName", "branchAddress", "branchStreet", "routingNumber", "accountNumber", "accountNumberConfirm"] },
+  { label: "About you", fields: ["firstName", "lastName", "email", "phone", "dob", "ssn"] },
+  { label: "Home address", fields: ["street", "unit", "city", "state", "zip"] },
+  { label: "Income", fields: ["annualIncome"] },
+  { label: "Bank account", fields: ["accountHolder", "bankName", "accountType", "branchName", "routingNumber", "accountNumber", "accountNumberConfirm"] },
   { label: "Review & sign", fields: ["consentCredit", "consentAch", "consentEsign", "consentTerms", "consentContact", "signature"] },
 ];
 
 const initial = {
-  firstName: "", lastName: "", email: "", phone: "", dob: "", ssn: "", militaryStatus: "",
-  street: "", unit: "", city: "", state: "", zip: "", housingStatus: "", monthlyHousingPayment: "", yearsAtAddress: "",
-  loanPurpose: "", loanAmount: "", employmentStatus: "", employerName: "", jobTitle: "", annualIncome: "", payFrequency: "",
+  firstName: "", lastName: "", email: "", phone: "", dob: "", ssn: "",
+  street: "", unit: "", city: "", state: "", zip: "",
+  annualIncome: "",
   accountHolder: "", bankName: "", accountType: "", branchName: "", routingNumber: "", accountNumber: "", accountNumberConfirm: "",
   consentCredit: false, consentAch: false, consentEsign: false, consentTerms: false, consentContact: false, signature: "",
   website: "",
 };
 
-const PAY = [["weekly", "Weekly"], ["biweekly", "Every two weeks"], ["semimonthly", "Twice a month"], ["monthly", "Monthly"], ["other", "Other"]] as const;
-const MILITARY = [["no", "No"], ["yes", "Yes — active duty or active Guard/Reserve"], ["dependent", "Yes — dependent of a covered member"]] as const;
-
-export function ApplicationForm({ defaultPurpose = "" }: { defaultPurpose?: string }) {
+export function ApplicationForm() {
   const [step, setStep] = useState(0);
   const f = useFormFlow({
     schema: applicationSchema,
     endpoint: "/api/apply",
-    initial: { ...initial, loanPurpose: defaultPurpose },
-    moneyFields: ["loanAmount", "annualIncome", "monthlyHousingPayment"],
+    initial,
+    moneyFields: ["annualIncome"],
   });
   const last = STEPS.length - 1;
   const v = f.values as Record<string, string>;
@@ -101,7 +98,6 @@ export function ApplicationForm({ defaultPurpose = "" }: { defaultPurpose?: stri
     }
   };
 
-  const employed = ["employed_full", "employed_part", "self_employed", "military"].includes(v.employmentStatus);
   const acct = v.accountNumber.replace(/\D/g, "");
 
   return (
@@ -121,12 +117,6 @@ export function ApplicationForm({ defaultPurpose = "" }: { defaultPurpose?: stri
                 <TextField label="Date of birth" type="date" autoComplete="bday" {...f.fieldProps("dob")} />
                 <TextField label="Social Security number" inputMode="numeric" mask={maskSsn} sensitive {...f.fieldProps("ssn")} />
               </div>
-              <SelectField
-                label="Are you a covered member of the Armed Forces or a dependent? (Military Lending Act)"
-                options={MILITARY}
-                hint="Federal law provides additional protections to covered service members and their dependents."
-                {...f.fieldProps("militaryStatus")}
-              />
               <SecureNote>Sensitive fields are encrypted with AES-256 before they are stored.</SecureNote>
             </FieldGroup>
           )}
@@ -140,32 +130,13 @@ export function ApplicationForm({ defaultPurpose = "" }: { defaultPurpose?: stri
                 <SelectField label="State" options={US_STATES} {...f.fieldProps("state")} />
                 <TextField label="ZIP code" inputMode="numeric" autoComplete="postal-code" mask={maskZip} {...f.fieldProps("zip")} />
               </div>
-              <div className="grid gap-4 sm:grid-cols-3">
-                <SelectField label="Housing" options={HOUSING} {...f.fieldProps("housingStatus")} />
-                <TextField label="Monthly housing payment" inputMode="numeric" prefix="$" mask={maskMoney} {...f.fieldProps("monthlyHousingPayment")} />
-                <TextField label="Years at address" inputMode="numeric" mask={maskDigits(2)} {...f.fieldProps("yearsAtAddress")} />
-              </div>
             </FieldGroup>
           )}
 
           {step === 2 && (
-            <>
-              <FieldGroup title="Your request">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <SelectField label="Loan purpose" options={LOAN_PURPOSES} {...f.fieldProps("loanPurpose")} />
-                  <TextField label="Requested amount" inputMode="numeric" prefix="$" mask={maskMoney} hint="$500 – $100,000" {...f.fieldProps("loanAmount")} />
-                </div>
-              </FieldGroup>
-              <FieldGroup title="Income & employment" description="Alimony, child support or separate maintenance income need not be disclosed if you do not wish it considered.">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <SelectField label="Employment status" options={EMPLOYMENT} {...f.fieldProps("employmentStatus")} />
-                  <SelectField label="Pay frequency" options={PAY} {...f.fieldProps("payFrequency")} />
-                  {employed && <TextField label="Employer name" required={false} autoComplete="organization" {...f.fieldProps("employerName")} />}
-                  {employed && <TextField label="Job title" required={false} autoComplete="organization-title" {...f.fieldProps("jobTitle")} />}
-                  <TextField label="Annual income (before taxes)" inputMode="numeric" prefix="$" mask={maskMoney} className="sm:col-span-2" {...f.fieldProps("annualIncome")} />
-                </div>
-              </FieldGroup>
-            </>
+            <FieldGroup title="Income" description="Your total annual income before taxes. Alimony, child support or separate maintenance income need not be disclosed if you do not wish it considered.">
+              <TextField label="Annual income (before taxes)" inputMode="numeric" prefix="$" mask={maskMoney} {...f.fieldProps("annualIncome")} />
+            </FieldGroup>
           )}
 
           {step === 3 && (
@@ -200,7 +171,7 @@ export function ApplicationForm({ defaultPurpose = "" }: { defaultPurpose?: stri
                     ["Email", v.email],
                     ["Phone", v.phone],
                     ["Address", `${v.street}${v.unit ? `, ${v.unit}` : ""}, ${v.city}, ${v.state} ${v.zip}`],
-                    ["Requested", v.loanAmount ? `$${v.loanAmount}` : "—"],
+                    ["Annual income", v.annualIncome ? `$${v.annualIncome}` : "—"],
                     ["SSN", v.ssn ? `•••-••-${v.ssn.replace(/\D/g, "").slice(-4)}` : "—"],
                     ["Bank", v.bankName || "—"],
                     ["Branch", v.branchName || "—"],
