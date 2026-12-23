@@ -228,7 +228,7 @@ export function FieldGroup({ title, description, children }: { title: string; de
 
 export function SecureNote({ children }: { children: ReactNode }) {
   return (
-    <p className="flex items-start gap-2.5 rounded-xl border border-emerald-400/20 bg-emerald-400/5 px-4 py-3 text-xs leading-relaxed text-emerald-100/90">
+    <p className="flex items-start gap-2.5 rounded-xl border border-emerald-400/20 bg-emerald-400/5 px-4 py-3 text-xs leading-relaxed text-black">
       <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-300" aria-hidden />
       <span>{children}</span>
     </p>
