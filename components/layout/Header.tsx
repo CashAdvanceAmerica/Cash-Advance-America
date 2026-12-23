@@ -33,7 +33,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={`mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-2xl px-4 py-3 transition-all duration-500 sm:px-6 ${
-          scrolled ? "glass-strong !bg-navy-950/95 lg:!bg-navy-950/85 mx-3 sm:mx-auto" : "border border-transparent"
+          scrolled ? "glass-strong !bg-white/95 lg:!bg-white/85 mx-3 sm:mx-auto" : "border border-transparent"
         }`}
       >
         <Link href="/" aria-label="Cash Advance America home" className="min-w-0 shrink">
@@ -49,13 +49,13 @@ export function Header() {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
-                  active ? "text-white" : "text-silver-300 hover:text-white"
+                  active ? "text-navy-900" : "text-silver-300 hover:text-navy-900"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full bg-white/10"
+                    className="absolute inset-0 rounded-full bg-navy-900/10"
                     transition={{ type: "spring", stiffness: 400, damping: 34 }}
                   />
                 )}
@@ -79,7 +79,7 @@ export function Header() {
 
         <button
           type="button"
-          className="glass rounded-xl p-2.5 text-white lg:hidden"
+          className="glass rounded-xl p-2.5 text-navy-900 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -98,7 +98,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25 }}
-            className="glass-strong mx-3 mt-2 rounded-2xl !bg-navy-950/[0.97] p-3 lg:hidden"
+            className="glass-strong mx-3 mt-2 rounded-2xl !bg-white/[0.97] p-3 lg:hidden"
           >
             {nav.map((item) => (
               <Link
@@ -106,7 +106,7 @@ export function Header() {
                 href={item.href}
                 aria-current={pathname === item.href ? "page" : undefined}
                 className={`block rounded-xl px-4 py-3.5 text-base font-medium ${
-                  pathname === item.href ? "bg-white/10 text-white" : "text-silver-300"
+                  pathname === item.href ? "bg-navy-900/10 text-navy-900" : "text-silver-300"
                 }`}
               >
                 {item.label}

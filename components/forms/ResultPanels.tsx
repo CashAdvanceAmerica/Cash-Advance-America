@@ -16,10 +16,10 @@ export function CreditResultPanel({ credit }: { credit?: CreditResult }) {
   if (!credit) return null;
   if (credit.status !== "completed" || credit.score === undefined) {
     return (
-      <div className="mx-auto mb-2 flex max-w-md items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-5 text-left">
+      <div className="mx-auto mb-2 flex max-w-md items-start gap-3 rounded-2xl border border-navy-900/10 bg-navy-900/5 p-5 text-left">
         <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-gold-400" />
         <div>
-          <p className="font-semibold text-white">Credit score check in progress</p>
+          <p className="font-semibold text-navy-900">Credit score check in progress</p>
           <p className="mt-1 text-sm text-silver-300">
             Your soft credit review is being completed as part of verification. We&apos;ll share the result when we
             contact you within {site.responseWindowHours} hours. This does not affect your credit score.
@@ -34,7 +34,7 @@ export function CreditResultPanel({ credit }: { credit?: CreditResult }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="mx-auto mb-4 w-full max-w-xl rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-transparent p-6 sm:p-8"
+      className="mx-auto mb-4 w-full max-w-xl rounded-3xl border border-navy-900/10 bg-gradient-to-b from-white/[0.06] to-transparent p-6 sm:p-8"
     >
       <div className="flex flex-wrap items-center justify-center gap-2">
         <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-400">
@@ -74,12 +74,12 @@ export function BankResultPanel({ bank }: { bank?: BankVerification }) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       className={`mx-auto mb-4 flex w-full max-w-md items-start gap-3 rounded-2xl border p-5 text-left ${
-        verified ? "border-emerald-400/30 bg-emerald-400/5" : "border-white/10 bg-white/5"
+        verified ? "border-emerald-400/30 bg-emerald-400/5" : "border-navy-900/10 bg-navy-900/5"
       }`}
     >
       {verified ? <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-300" /> : <Landmark className="mt-0.5 h-5 w-5 shrink-0 text-gold-400" />}
       <div>
-        <p className="font-semibold text-white">{verified ? "Bank details verified" : bank.status === "failed" ? "Bank details need review" : "Bank verification in progress"}</p>
+        <p className="font-semibold text-navy-900">{verified ? "Bank details verified" : bank.status === "failed" ? "Bank details need review" : "Bank verification in progress"}</p>
         <p className="mt-1 text-sm text-silver-300">
           {verified
             ? `${bank.bankName ?? "Your bank"} — account and routing number validated for eligibility pre-approval.`

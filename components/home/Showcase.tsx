@@ -43,7 +43,7 @@ export function CreditShowcase() {
           <span className="eyebrow"><span className="h-px w-6 bg-gold-400" />Credit score check</span>
           <TextReveal as="h2" text="Know your score. See your options." className="mt-4 block text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl" />
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-silver-300">
-            Check your credit score as part of pre-qualification. We use a <strong className="text-white">soft inquiry</strong> with your
+            Check your credit score as part of pre-qualification. We use a <strong className="text-navy-900">soft inquiry</strong> with your
             authorization — it won&apos;t affect your score — and show you where you stand before our team follows up.
           </p>
           <ul className="mt-8 space-y-3 text-silver-100">
@@ -101,11 +101,11 @@ function StackCard({ i, total, progress, stacked }: { i: number; total: number; 
     >
       <motion.article
         style={stacked ? { scale } : undefined}
-        className="relative flex w-full will-change-transform [contain:paint] md:min-h-[58vh] max-w-6xl origin-top flex-col justify-center overflow-hidden rounded-[36px] border border-white/12 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 p-8 shadow-[0_-24px_48px_-16px_rgba(0,0,0,0.85)] sm:p-14"
+        className="relative flex w-full will-change-transform [contain:paint] md:min-h-[58vh] max-w-6xl origin-top flex-col justify-center overflow-hidden rounded-[36px] border border-navy-900/12 bg-gradient-to-br from-slate-50 via-white to-slate-100 p-8 shadow-[0_-24px_48px_-16px_rgba(0,0,0,0.85)] sm:p-14"
       >
-        {stacked && <motion.div aria-hidden style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-10 bg-navy-950" />}
+        {stacked && <motion.div aria-hidden style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-10 bg-white" />}
         <div aria-hidden className="absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full opacity-70" style={{ background: "radial-gradient(closest-side, rgba(200,16,46,0.28), rgba(44,98,190,0.14) 55%, transparent)" }} />
-        <span aria-hidden className="pointer-events-none absolute -bottom-16 right-6 font-display text-[10rem] font-bold leading-none text-white/[0.035] sm:text-[16rem]">0{i + 1}</span>
+        <span aria-hidden className="pointer-events-none absolute -bottom-16 right-6 font-display text-[10rem] font-bold leading-none text-navy-900/[0.035] sm:text-[16rem]">0{i + 1}</span>
         <div className="relative grid gap-10 md:grid-cols-[1.1fr_1fr]">
           <div>
             <span className="font-mono text-sm text-gold-400">0{i + 1} / 0{total}</span>
@@ -198,7 +198,7 @@ export function HorizontalSteps() {
           <span className="eyebrow"><span className="h-px w-6 bg-gold-400" />How it works</span>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
             <TextReveal as="h2" text="Four clear steps. No surprises." className="block text-4xl font-semibold sm:text-5xl lg:text-6xl" />
-            <div className="hidden h-px w-64 bg-white/10 lg:block">
+            <div className="hidden h-px w-64 bg-navy-900/10 lg:block">
               <motion.div style={{ width: bar }} className="h-full bg-gradient-to-r from-patriot-500 to-gold-400" />
             </div>
           </div>
@@ -207,7 +207,7 @@ export function HorizontalSteps() {
           {STEPS.map((s) => (
             <article key={s.n} className="shrink-0 lg:w-[38vw] lg:max-w-[560px]">
               <Tilt max={5} className="flex min-h-[240px] flex-col justify-between gap-8 overflow-hidden rounded-[28px] p-7 sm:p-10 lg:min-h-[340px] lg:rounded-[32px]">
-              <span aria-hidden className="pointer-events-none absolute -right-4 -top-10 font-display text-[11rem] font-bold leading-none text-white/[0.04] transition-colors duration-700 group-hover:text-gold-400/10">{s.n}</span>
+              <span aria-hidden className="pointer-events-none absolute -right-4 -top-10 font-display text-[11rem] font-bold leading-none text-navy-900/[0.04] transition-colors duration-700 group-hover:text-gold-400/10">{s.n}</span>
               <span className="font-mono text-sm text-gold-400">STEP {s.n}</span>
               <div>
                 <h3 className="text-2xl font-semibold sm:text-3xl">{s.title}</h3>
@@ -237,7 +237,7 @@ export function Stats() {
     <section className="relative py-20">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-12 px-5 sm:px-8 lg:grid-cols-4">
         {items.map((it, i) => (
-          <motion.div key={it.label} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="border-l border-white/10 pl-6">
+          <motion.div key={it.label} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="border-l border-navy-900/10 pl-6">
             <p className="whitespace-nowrap font-display text-3xl font-semibold text-gradient-brand min-[400px]:text-4xl sm:text-6xl">{it.node}</p>
             <p className="mt-2 text-sm text-silver-500">{it.label}</p>
           </motion.div>

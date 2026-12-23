@@ -8,7 +8,7 @@ import { ComplianceBadgeRow, BADGE_NOTE } from "@/components/ui/ComplianceBadges
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="relative mt-24 border-t border-white/10 bg-navy-950">
+    <footer className="relative mt-24 border-t border-navy-900/10 bg-white">
       <div aria-hidden className="hairline absolute inset-x-0 top-0" />
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr_1fr]">
@@ -42,7 +42,7 @@ export function Footer() {
             <ul className="space-y-2.5">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="text-sm text-silver-300 hover:text-white">{n.label}</Link>
+                  <Link href={n.href} className="text-sm text-silver-300 hover:text-navy-900">{n.label}</Link>
                 </li>
               ))}
             </ul>
@@ -53,20 +53,20 @@ export function Footer() {
             <ul className="space-y-2.5">
               {legalLinks.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="text-sm text-silver-300 hover:text-white">{n.label}</Link>
+                  <Link href={n.href} className="text-sm text-silver-300 hover:text-navy-900">{n.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        <div className="mt-14 border-t border-white/10 pt-8">
+        <div className="mt-14 border-t border-navy-900/10 pt-8">
           <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-silver-500">Security &amp; compliance</h2>
           <ComplianceBadgeRow />
           <p className="mt-3 text-[11px] text-silver-500">{BADGE_NOTE}</p>
         </div>
 
-        <div className="mt-8 space-y-3 border-t border-white/10 pt-8 text-xs leading-relaxed text-silver-500">
+        <div className="mt-8 space-y-3 border-t border-navy-900/10 pt-8 text-xs leading-relaxed text-silver-500">
           <p>
             <strong className="text-silver-300">Important information.</strong>{" "}
             {site.businessModel === "broker"

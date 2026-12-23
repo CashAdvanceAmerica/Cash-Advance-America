@@ -4,7 +4,7 @@ import { adminConfigured, isAdmin, safeNext } from "@/lib/server/admin";
 import { Notice, btnGold } from "../ui";
 
 const input =
-  "w-full rounded-xl border border-white/15 bg-navy-900/60 px-4 py-3 text-base text-white outline-none focus:border-gold-400";
+  "w-full rounded-xl border border-navy-900/15 bg-white/60 px-4 py-3 text-base text-navy-900 outline-none focus:border-gold-400";
 
 export default async function AdminLogin({
   searchParams,
@@ -37,7 +37,7 @@ export default async function AdminLogin({
         <span className="grid h-10 w-10 place-items-center rounded-full bg-gold-400/15 text-gold-400">
           <Lock className="h-5 w-5" />
         </span>
-        <h1 className="text-2xl font-semibold text-white">Admin sign in</h1>
+        <h1 className="text-2xl font-semibold text-navy-900">Admin sign in</h1>
       </div>
       <p className="mt-3 text-sm text-silver-300">
         {viewingRecord
@@ -48,7 +48,7 @@ export default async function AdminLogin({
       <form action="/api/admin/login" method="post" className="mt-6 space-y-4">
         <input type="hidden" name="next" value={next} />
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-white">Admin ID</span>
+          <span className="mb-1.5 block text-sm font-medium text-navy-900">Admin ID</span>
           <input
             type="text"
             name="adminId"
@@ -62,7 +62,7 @@ export default async function AdminLogin({
           />
         </label>
         <label className="block">
-          <span className="mb-1.5 block text-sm font-medium text-white">Password</span>
+          <span className="mb-1.5 block text-sm font-medium text-navy-900">Password</span>
           <input type="password" name="password" required autoComplete="current-password" maxLength={200} className={input} />
         </label>
         {message && (

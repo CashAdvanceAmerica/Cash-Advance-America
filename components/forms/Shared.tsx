@@ -38,7 +38,7 @@ export function ConsentEsign(p: CheckProps) {
 export function ConsentCredit(p: CheckProps) {
   return (
     <CheckboxField {...p}>
-      <strong className="text-white">Credit authorization (written instructions).</strong> I authorize {site.name}
+      <strong className="text-navy-900">Credit authorization (written instructions).</strong> I authorize {site.name}
       {site.businessModel === "broker" ? " and its lending partners" : ""} to obtain my consumer credit report and related
       information from one or more consumer reporting agencies under the Fair Credit Reporting Act, to verify my identity
       and evaluate my request. Pre-qualification uses a soft inquiry that does not affect my credit score. See the{" "}
@@ -61,7 +61,7 @@ export function StepIndicator({ steps, current }: { steps: string[]; current: nu
   return (
     <div className="mb-8">
       {/* Phones: one clear line for the current step, so long labels never clip. */}
-      <p className="mb-3 text-xs font-medium uppercase tracking-wider text-white sm:hidden" aria-hidden>
+      <p className="mb-3 text-xs font-medium uppercase tracking-wider text-navy-900 sm:hidden" aria-hidden>
         <span className="text-gold-400">Step {current + 1} of {steps.length}</span> · {steps[current]}
       </p>
       <ol className="grid gap-2" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }} aria-label="Progress">
@@ -69,7 +69,7 @@ export function StepIndicator({ steps, current }: { steps: string[]; current: nu
           const state = i < current ? "done" : i === current ? "current" : "todo";
           return (
             <li key={s} aria-current={state === "current" ? "step" : undefined} className="min-w-0">
-              <div className="h-1 overflow-hidden rounded-full bg-white/10">
+              <div className="h-1 overflow-hidden rounded-full bg-navy-900/10">
                 <motion.div
                   className="h-full rounded-full bg-gradient-to-r from-patriot-500 to-gold-400"
                   initial={false}
@@ -77,7 +77,7 @@ export function StepIndicator({ steps, current }: { steps: string[]; current: nu
                   transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                 />
               </div>
-              <p className={`mt-2 hidden truncate text-[11px] font-medium uppercase tracking-wider sm:block ${state === "todo" ? "text-silver-500" : "text-white"}`}>
+              <p className={`mt-2 hidden truncate text-[11px] font-medium uppercase tracking-wider sm:block ${state === "todo" ? "text-silver-500" : "text-navy-900"}`}>
                 <span className="text-gold-400">{String(i + 1).padStart(2, "0")}</span> {s}
               </p>
               <span className="sr-only">{`Step ${i + 1}: ${s}${state === "done" ? " (complete)" : ""}`}</span>
@@ -109,7 +109,7 @@ export function StepTransition({ step, children }: { step: number; children: Rea
 export function FormError({ message }: { message: string | null }) {
   if (!message) return null;
   return (
-    <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-patriot-500/40 bg-patriot-600/10 px-4 py-3 text-sm text-red-100">
+    <div role="alert" className="flex items-start gap-2.5 rounded-xl border border-patriot-500/40 bg-patriot-600/10 px-4 py-3 text-sm text-red-700">
       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-patriot-500" aria-hidden /> {message}
     </div>
   );
@@ -181,10 +181,10 @@ export function SuccessPanel({ referenceId, title = "Thank you for submitting!",
       {children && <div className="mt-6 w-full">{children}</div>}
       <p className="mt-4 max-w-md text-base leading-relaxed text-silver-300">
         After verification of your details, we will get back to you within the next{" "}
-        <strong className="text-white">{site.responseWindowHours} hours</strong>.
+        <strong className="text-navy-900">{site.responseWindowHours} hours</strong>.
       </p>
       {referenceId && (
-        <div className="mt-6 rounded-2xl border border-white/10 bg-white/5 px-6 py-4">
+        <div className="mt-6 rounded-2xl border border-navy-900/10 bg-navy-900/5 px-6 py-4">
           <p className="text-[11px] uppercase tracking-[0.2em] text-silver-500">Reference ID</p>
           <p className="mt-1 font-mono text-xl font-semibold tracking-wider text-gold-300">{referenceId}</p>
           <p className="mt-1 text-xs text-silver-500">Keep this for your records. A confirmation email is on its way.</p>
@@ -192,7 +192,7 @@ export function SuccessPanel({ referenceId, title = "Thank you for submitting!",
       )}
       <ul className="mt-8 w-full max-w-md space-y-3 text-left text-sm text-silver-300">
         <li className="flex gap-3"><span className="text-gold-400">01</span> We verify the details you submitted.</li>
-        <li className="flex gap-3"><span className="text-gold-400">02</span> <span>A team member contacts you by phone or email from <span className="text-white">@cashadvanceamerica.site</span>.</span></li>
+        <li className="flex gap-3"><span className="text-gold-400">02</span> <span>A team member contacts you by phone or email from <span className="text-navy-900">@cashadvanceamerica.site</span>.</span></li>
         <li className="flex gap-3"><span className="text-gold-400">03</span> You review any available options — there&apos;s no obligation to accept.</li>
       </ul>
       <p className="mt-6 max-w-md text-xs text-silver-500">

@@ -159,7 +159,7 @@ export function ApplicationForm() {
               </div>
               <SecureNote>Routing and account numbers are encrypted with AES-256 before storage; only the last four digits are ever shown on this site.</SecureNote>
             </FieldGroup>
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm">
+              <div className="rounded-2xl border border-navy-900/10 bg-navy-900/[0.03] p-5 text-sm">
                 <p className="mb-3 text-[11px] uppercase tracking-[0.2em] text-silver-500">Review</p>
                 <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
                   {[
@@ -173,9 +173,9 @@ export function ApplicationForm() {
                     ["Branch", v.branchName || "—"],
                     ["Account", acct ? `${v.accountType === "savings" ? "Savings" : "Checking"} ••••${acct.slice(-4)}` : "—"],
                   ].map(([k, val]) => (
-                    <div key={k} className="flex min-w-0 justify-between gap-3 border-b border-white/5 py-1.5">
+                    <div key={k} className="flex min-w-0 justify-between gap-3 border-b border-navy-900/5 py-1.5">
                       <dt className="shrink-0 text-silver-500">{k}</dt>
-                      <dd className="truncate text-right text-white">{val}</dd>
+                      <dd className="truncate text-right text-navy-900">{val}</dd>
                     </div>
                   ))}
                 </dl>
@@ -190,8 +190,8 @@ export function ApplicationForm() {
 
               <FieldGroup title="Authorizations & signature">
                 <ConsentCredit {...f.checkProps("consentCredit")} />
-                <div className="max-h-56 overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-navy-950/60 p-5 text-[13px] leading-relaxed text-silver-300" tabIndex={0} aria-label="ACH authorization terms" data-lenis-prevent>
-                  <p className="mb-3 flex items-center gap-2 font-semibold text-white"><Landmark className="h-4 w-4 text-gold-400" /> Authorization Agreement for Electronic Payments (ACH)</p>
+                <div className="max-h-56 overflow-y-auto overscroll-contain rounded-2xl border border-navy-900/10 bg-white/60 p-5 text-[13px] leading-relaxed text-silver-300" tabIndex={0} aria-label="ACH authorization terms" data-lenis-prevent>
+                  <p className="mb-3 flex items-center gap-2 font-semibold text-navy-900"><Landmark className="h-4 w-4 text-gold-400" /> Authorization Agreement for Electronic Payments (ACH)</p>
                   <p className="mb-3">
                     I authorize {site.name}{site.businessModel === "broker" ? ", and the lender that funds my loan," : ""} and their
                     servicers (&quot;Company&quot;) to verify the bank account above and to initiate electronic credit entries to
@@ -200,7 +200,7 @@ export function ApplicationForm() {
                     entry is made in error, I authorize Company to debit the account to correct it.
                   </p>
                   <p className="mb-3">
-                    This authorization remains in effect until I revoke it by emailing <span className="text-white">{site.email.contact}</span> at
+                    This authorization remains in effect until I revoke it by emailing <span className="text-navy-900">{site.email.contact}</span> at
                     least three (3) business days before a scheduled entry, or by contacting my financial institution. Revoking it
                     does not cancel any amount owed under a loan agreement. Company will notify me of any change in the amount or
                     date of a debit as required by the Electronic Fund Transfer Act and Regulation E. I am not required to authorize

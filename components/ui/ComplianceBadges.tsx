@@ -45,16 +45,16 @@ export function ComplianceBadgeGrid({ badges = BADGES, narrow = false }: { badge
           <li key={code}>
             <Link
               href={href}
-              className="group flex h-full flex-col no-underline items-center rounded-2xl border border-white/10 bg-navy-950/85 px-3 py-5 backdrop-blur-sm text-center transition hover:border-gold-400/50 hover:bg-navy-900"
+              className="group flex h-full flex-col no-underline items-center rounded-2xl border border-navy-900/10 bg-white/85 px-3 py-5 backdrop-blur-sm text-center transition hover:border-gold-400/50 hover:bg-white"
             >
               <span className="relative grid h-16 w-16 place-items-center">
                 {/* Seal: gold ring + navy core */}
                 <span aria-hidden className="absolute inset-0 rounded-full bg-[conic-gradient(from_210deg,#e9a63a,#8a6f36,#F1D89B,#8a6f36,#e9a63a)] opacity-90" />
-                <span aria-hidden className="absolute inset-[3px] rounded-full bg-navy-950" />
+                <span aria-hidden className="absolute inset-[3px] rounded-full bg-white" />
                 <span aria-hidden className="absolute inset-[7px] rounded-full border border-dashed border-gold-400/40" />
                 <Icon className="relative h-6 w-6 text-gold-400 transition group-hover:scale-110" strokeWidth={1.6} aria-hidden />
               </span>
-              <span className="mt-3 text-sm font-bold tracking-wide text-white">{code}</span>
+              <span className="mt-3 text-sm font-bold tracking-wide text-navy-900">{code}</span>
               <span className="mt-0.5 text-xs font-medium text-silver-100">{title}</span>
               <span className="mt-1 text-[11px] leading-snug text-silver-500">{detail}</span>
             </Link>
@@ -75,7 +75,7 @@ export function ComplianceBadgeRow({ className = "" }: { className?: string }) {
           <Link
             href={href}
             title={title}
-            className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-gold-400/30 bg-gold-400/[0.06] px-3 py-1 text-[11px] font-semibold tracking-wide text-silver-100 transition hover:border-gold-400/70 hover:text-white"
+            className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-gold-400/30 bg-gold-400/[0.06] px-3 py-1 text-[11px] font-semibold tracking-wide text-silver-100 transition hover:border-gold-400/70 hover:text-navy-900"
           >
             <Icon className="h-3.5 w-3.5 text-gold-400" aria-hidden /> {code}
           </Link>

@@ -18,17 +18,17 @@ export default async function AdminEmails() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Link href="/admin" className="flex w-fit items-center gap-1 text-sm text-silver-300 hover:text-white">
+          <Link href="/admin" className="flex w-fit items-center gap-1 text-sm text-silver-300 hover:text-navy-900">
             <ArrowLeft className="h-4 w-4" /> All applications
           </Link>
           <p className="eyebrow mt-3">Admin · Email</p>
-          <h1 className="mt-2 text-3xl font-semibold text-white">Emails</h1>
+          <h1 className="mt-2 text-3xl font-semibold text-navy-900">Emails</h1>
         </div>
         <LogoutButton />
       </div>
 
       <section className="glass mt-6 rounded-2xl p-5 sm:p-6">
-        <h2 className="text-xl font-semibold text-white">Compose a new email</h2>
+        <h2 className="text-xl font-semibold text-navy-900">Compose a new email</h2>
         <p className="mt-1 mb-5 text-sm text-silver-300">
           Send to anyone — for example to answer a contact-form message. To email an applicant about their application, open
           the application and use &ldquo;Email applicant&rdquo; so it is linked to their record.
@@ -45,7 +45,7 @@ export default async function AdminEmails() {
 
       <section className="glass mt-8 rounded-2xl p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-xl font-semibold text-white">Email log</h2>
+          <h2 className="text-xl font-semibold text-navy-900">Email log</h2>
           <p className="text-sm text-silver-300">
             Last {emails.length} · {sent} sent{failed ? ` · ${failed} failed` : ""}
           </p>

@@ -47,7 +47,7 @@ export function ContactForm() {
             onBlur={() => undefined}
             aria-invalid={Boolean(f.errors.message)}
             aria-label="Message"
-            className={`w-full resize-none rounded-xl border bg-navy-950/60 px-4 py-3.5 text-[15px] text-white placeholder-silver-500 outline-none transition focus:ring-4 ${f.errors.message ? "border-patriot-500/80 focus:ring-patriot-500/15" : "border-white/12 focus:border-gold-400/70 focus:ring-gold-400/10"}`}
+            className={`w-full resize-none rounded-xl border bg-white/60 px-4 py-3.5 text-[15px] text-navy-900 placeholder-silver-500 outline-none transition focus:ring-4 ${f.errors.message ? "border-patriot-500/80 focus:ring-patriot-500/15" : "border-navy-900/12 focus:border-gold-400/70 focus:ring-gold-400/10"}`}
           />
         </div>
         {f.errors.message && <p role="alert" className="mt-1.5 text-xs text-patriot-500">{f.errors.message}</p>}

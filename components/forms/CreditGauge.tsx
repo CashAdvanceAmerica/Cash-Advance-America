@@ -78,7 +78,7 @@ export function CreditGauge({ score, size = 300, label = true }: { score?: numbe
       </svg>
       {label && (
         <div className="absolute inset-x-0 top-[34%] flex flex-col items-center">
-          <span className="font-display text-6xl font-semibold tabular-nums text-white">{display}</span>
+          <span className="font-display text-6xl font-semibold tabular-nums text-navy-900">{display}</span>
           <span className="mt-1 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-widest" style={{ color: band.color, background: `${band.color}1f` }}>
             {band.label}
           </span>
