@@ -17,7 +17,7 @@ export default function ApplyPage() {
     <FormPageLayout
       eyebrow="Apply · Credit check · Bank verification"
       title={<>One form. <span className="text-gradient-brand">Everything in one place.</span></>}
-      intro="A few short steps — your details, your home address, your income and your bank account, then review and sign. We run a soft credit check (no impact on your score) and verify your bank details, and nothing is submitted until you sign."
+      intro="Two steps: your details, then your bank account and e-signature. We run a soft credit check (no impact on your score) and verify your bank details, and nothing is submitted until you sign."
       aside={
         <>
           <AsideCard icon={<ShieldCheck className="h-5 w-5" />} title="Security & compliance">

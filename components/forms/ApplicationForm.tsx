@@ -16,11 +16,14 @@ import { CreditResultPanel, BankResultPanel } from "./ResultPanels";
 import type { BankVerification, CreditResult } from "@/lib/credit-bands";
 
 const STEPS = [
-  { label: "About you", fields: ["firstName", "lastName", "email", "phone", "dob", "ssn"] },
-  { label: "Home address", fields: ["street", "unit", "city", "state", "zip"] },
-  { label: "Income", fields: ["annualIncome"] },
-  { label: "Bank account", fields: ["accountHolder", "bankName", "accountType", "branchName", "routingNumber", "accountNumber", "accountNumberConfirm"] },
-  { label: "Review & sign", fields: ["consentCredit", "consentAch", "consentEsign", "consentTerms", "consentContact", "signature"] },
+  {
+    label: "Your details",
+    fields: ["firstName", "lastName", "email", "phone", "dob", "ssn", "street", "unit", "city", "state", "zip", "annualIncome"],
+  },
+  {
+    label: "Bank & signature",
+    fields: ["accountHolder", "bankName", "accountType", "branchName", "routingNumber", "accountNumber", "accountNumberConfirm", "consentCredit", "consentAch", "consentEsign", "consentTerms", "consentContact", "signature"],
+  },
 ];
 
 const initial = {
@@ -65,7 +68,7 @@ export function ApplicationForm() {
   // Pre-fill the account holder from the applicant's name.
   const fullName = `${v.firstName} ${v.lastName}`.trim();
   useEffect(() => {
-    if (step === 3 && !v.accountHolder && fullName) set("accountHolder", fullName);
+    if (step === 1 && !v.accountHolder && fullName) set("accountHolder", fullName);
   }, [step, fullName, v.accountHolder, set]);
 
   // Keep the top of the form in view when moving between steps.
@@ -108,6 +111,7 @@ export function ApplicationForm() {
         <Honeypot value={v.website} onChange={(x) => f.set("website", x)} />
         <StepTransition step={step}>
           {step === 0 && (
+            <>
             <FieldGroup title="About you" description="Use your full legal name as it appears on your ID. Your date of birth and SSN are used to verify your identity and check your credit score.">
               <div className="grid gap-4 sm:grid-cols-2">
                 <TextField label="First name" autoComplete="given-name" maxLength={60} {...f.fieldProps("firstName")} />
@@ -119,9 +123,6 @@ export function ApplicationForm() {
               </div>
               <SecureNote>Sensitive fields are encrypted with AES-256 before they are stored.</SecureNote>
             </FieldGroup>
-          )}
-
-          {step === 1 && (
             <FieldGroup title="Home address" description="Your current residential address — no P.O. boxes.">
               <TextField label="Street address" autoComplete="address-line1" maxLength={120} {...f.fieldProps("street")} />
               <TextField label="Apt, suite, unit" autoComplete="address-line2" required={false} maxLength={30} {...f.fieldProps("unit")} />
@@ -131,15 +132,14 @@ export function ApplicationForm() {
                 <TextField label="ZIP code" inputMode="numeric" autoComplete="postal-code" mask={maskZip} {...f.fieldProps("zip")} />
               </div>
             </FieldGroup>
-          )}
-
-          {step === 2 && (
-            <FieldGroup title="Income" description="Your total annual income before taxes. Alimony, child support or separate maintenance income need not be disclosed if you do not wish it considered.">
+            <FieldGroup title="Annual income" description="Your total annual income before taxes. Alimony, child support or separate maintenance income need not be disclosed if you do not wish it considered.">
               <TextField label="Annual income (before taxes)" inputMode="numeric" prefix="$" mask={maskMoney} {...f.fieldProps("annualIncome")} />
             </FieldGroup>
+            </>
           )}
 
-          {step === 3 && (
+          {step === 1 && (
+            <>
             <FieldGroup title="Bank account" description="A U.S. checking or savings account in your name. We verify the bank name, routing and account number to pre-approve eligibility.">
               <div className="grid gap-4 sm:grid-cols-2">
                 <TextField
@@ -159,10 +159,6 @@ export function ApplicationForm() {
               </div>
               <SecureNote>Routing and account numbers are encrypted with AES-256 before storage; only the last four digits are ever shown on this site.</SecureNote>
             </FieldGroup>
-          )}
-
-          {step === 4 && (
-            <>
               <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-sm">
                 <p className="mb-3 text-[11px] uppercase tracking-[0.2em] text-silver-500">Review</p>
                 <dl className="grid gap-x-6 gap-y-2 sm:grid-cols-2">
