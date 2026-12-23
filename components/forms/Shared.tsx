@@ -192,7 +192,7 @@ export function SuccessPanel({ referenceId, title = "Thank you for submitting!",
       )}
       <ul className="mt-8 w-full max-w-md space-y-3 text-left text-sm text-silver-300">
         <li className="flex gap-3"><span className="text-gold-400">01</span> We verify the details you submitted.</li>
-        <li className="flex gap-3"><span className="text-gold-400">02</span> <span>A team member contacts you by phone or email from <span className="text-white">@patriotfinance.site</span>.</span></li>
+        <li className="flex gap-3"><span className="text-gold-400">02</span> <span>A team member contacts you by phone or email from <span className="text-white">@cashadvanceamerica.site</span>.</span></li>
         <li className="flex gap-3"><span className="text-gold-400">03</span> You review any available options — there&apos;s no obligation to accept.</li>
       </ul>
       <p className="mt-6 max-w-md text-xs text-silver-500">

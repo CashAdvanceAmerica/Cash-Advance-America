@@ -42,7 +42,7 @@ export function Cursor() {
         aria-hidden
         className="pointer-events-none fixed left-0 top-0 z-[90] rounded-full border border-gold-300/70 mix-blend-difference"
         style={{ x: rx, y: ry, translateX: "-50%", translateY: "-50%" }}
-        animate={{ width: hover ? 56 : 32, height: hover ? 56 : 32, opacity: 1, scale: down ? 0.8 : 1, backgroundColor: hover ? "rgba(217,181,109,0.18)" : "rgba(0,0,0,0)" }}
+        animate={{ width: hover ? 56 : 32, height: hover ? 56 : 32, opacity: 1, scale: down ? 0.8 : 1, backgroundColor: hover ? "rgba(233,166,58,0.18)" : "rgba(0,0,0,0)" }}
         transition={{ type: "spring", stiffness: 300, damping: 24 }}
       />
       <motion.div

@@ -218,7 +218,7 @@ export function EmailComposer({
         </label>
       )}
       <p className="text-xs text-silver-500">
-        Sent from contact@patriotfinance.site with the Patriot Finance email design; replies come to the contact@ inbox.
+        Sent from contact@cashadvanceamerica.site with the Cash Advance America email design; replies come to the contact@ inbox.
         Never include SSNs, bank numbers or passwords — in the message or in attachments.
       </p>
       <div className="flex flex-wrap items-center gap-4">

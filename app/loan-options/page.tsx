@@ -26,7 +26,7 @@ export default function LoanOptionsPage() {
     <>
       <PageHero
         eyebrow="Loan options"
-        title={<>Find the path that <span className="text-gradient-gold">fits your goals.</span></>}
+        title={<>Find the path that <span className="text-gradient-brand">fits your goals.</span></>}
         intro="Four ways to move forward. Each option below explains what it's typically used for, what you'll need, and what to weigh before you decide."
       >
         <div className="mt-14">

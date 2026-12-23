@@ -1,4 +1,4 @@
-import { EAGLE_LAYERS } from "@/components/brand/eagle-paths";
+import { MARK_LAYERS } from "@/components/brand/mark-paths";
 
 /**
  * Builds particle target clouds by rasterising 2D artwork into an offscreen
@@ -42,15 +42,15 @@ function rasterCloud(count: number, draw: (ctx: CanvasRenderingContext2D, s: num
 
 const rgb = (c: number[]) => `rgb(${c.map((v) => Math.round(v * 255)).join(",")})`;
 
-export function eagleCloud(count: number) {
+export function emblemCloud(count: number) {
   return rasterCloud(count, (ctx, S) => {
     const sc = S / 124;
-    ctx.setTransform(sc, 0, 0, sc, 2 * sc, 6 * sc);
+    ctx.setTransform(sc, 0, 0, sc, 2 * sc, 2 * sc);
     const fills: Record<string, string> = {
       red: rgb(PALETTE.red), white: rgb(PALETTE.white), gold: rgb(PALETTE.gold),
-      royal: rgb(PALETTE.royal), eye: rgb(PALETTE.gold), star: rgb(PALETTE.white),
+      royal: rgb(PALETTE.royal), star: rgb(PALETTE.white),
     };
-    for (const l of EAGLE_LAYERS) {
+    for (const l of MARK_LAYERS) {
       const p = new Path2D(l.d);
       if (l.fill === "navy") {
         ctx.globalCompositeOperation = "destination-out";
@@ -132,7 +132,7 @@ export function galaxyCloud(count: number): Cloud {
 
 export const SHAPES = {
   galaxy: galaxyCloud,
-  eagle: eagleCloud,
+  emblem: emblemCloud,
   shield: shieldCloud,
   lock: lockCloud,
   briefcase: briefcaseCloud,

@@ -5,8 +5,8 @@ import { dbConfigured, insertRow } from "./db";
 /**
  * Transactional email via Resend's REST API (HTTPS — works on hosts that block SMTP).
  *
- *  - Applicant receipt: from noreply@patriotfinance.site to the person who submitted.
- *  - Team notification: to contact@patriotfinance.site (EMAIL_INTERNAL_TO), with
+ *  - Applicant receipt: from noreply@cashadvanceamerica.site to the person who submitted.
+ *  - Team notification: to contact@cashadvanceamerica.site (EMAIL_INTERNAL_TO), with
  *    Reply-To set to the applicant so the team can answer directly.
  *
  * Emails NEVER contain SSNs, dates of birth, or full account/routing numbers —
@@ -101,12 +101,13 @@ const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 function layout(body: string) {
-  return `<!doctype html><html><body style="margin:0;background:#f4f6fb;font-family:Arial,Helvetica,sans-serif;color:#07152F">
+  return `<!doctype html><html><body style="margin:0;background:#f4f6fb;font-family:Arial,Helvetica,sans-serif;color:#0a1a40">
 <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:32px 12px">
 <table width="560" cellpadding="0" cellspacing="0" style="background:#fff;border-radius:12px;overflow:hidden">
-<tr><td style="background:#07152F;padding:22px 28px;color:#fff;font-size:20px;font-weight:bold;letter-spacing:1px">PATRIOT <span style="color:#D9B56D">FINANCE</span></td></tr>
+<tr><td align="center" bgcolor="#0a1a40" style="background:#0a1a40;padding:18px 20px;border-bottom:4px solid #c8102e"><a href="${site.url}" style="text-decoration:none;color:#ffffff"><img src="${site.url}/brand/logo-email.png" width="336" height="90" alt="CASH ADVANCE AMERICA" style="display:block;border:0;max-width:100%;height:auto;font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:bold;letter-spacing:1px;color:#ffffff"></a></td></tr>
 <tr><td style="padding:28px;font-size:15px;line-height:1.6">${body}</td></tr>
 <tr><td style="padding:18px 28px;background:#E9EDF5;font-size:12px;color:#4a5875">
+<strong style="color:#c8102e">${esc(site.tagline)}</strong><br>
 This message was sent by ${site.name} (${site.url}). Our process abides by applicable US federal and state laws.
 Questions? ${site.email.contact} · WhatsApp ${site.whatsapp.display}${site.address ? `<br>${esc(site.address)}` : ""}
 <br><span style="color:#6b7894">🔒 TLS &amp; AES-256 encrypted · GLBA · FCRA · ECOA · E-SIGN · Nacha</span></td></tr></table></td></tr></table></body></html>`;
@@ -152,7 +153,7 @@ export async function notifyTeam(opts: {
     ? "SSN, date of birth and full bank numbers are never emailed. View them, or download the CSV, in the secure admin area (password required)."
     : "SSN, date of birth and full bank numbers are never emailed — they are stored encrypted.";
   const link = opts.adminUrl
-    ? `<p><a href="${esc(opts.adminUrl)}" style="display:inline-block;background:#0B1B3F;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">View full application</a></p>`
+    ? `<p><a href="${esc(opts.adminUrl)}" style="display:inline-block;background:#c8102e;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600">View full application</a></p>`
     : "";
   const text = `New ${opts.kind} received.\n\n${t.text}\n\n${opts.note ? opts.note + "\n\n" : ""}${opts.adminUrl ? `Full application: ${opts.adminUrl}\n` : ""}${footer}\nReply to this email to respond to the applicant.`;
   const html = layout(
@@ -224,8 +225,8 @@ async function sendWhatsApp(text: string) {
 function textToHtml(text: string) {
   const linkify = (h: string) =>
     h
-      .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#0B1B3F">$1</a>')
-      .replace(/(^|[\s(])([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, '$1<a href="mailto:$2" style="color:#0B1B3F">$2</a>');
+      .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#14356e">$1</a>')
+      .replace(/(^|[\s(])([A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,})/g, '$1<a href="mailto:$2" style="color:#14356e">$2</a>');
   return text
     .trim()
     .split(/\n{2,}/)
@@ -234,7 +235,7 @@ function textToHtml(text: string) {
 }
 
 /**
- * Manual email written by the Patriot Finance team in the admin portal.
+ * Manual email written by the Cash Advance America team in the admin portal.
  * Sent from contact@ so replies land in the team inbox.
  */
 export async function sendManual(opts: {

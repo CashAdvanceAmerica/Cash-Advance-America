@@ -63,7 +63,7 @@ export default function TermsPage() {
       </ul>
 
       <h2>8. Intellectual property</h2>
-      <p>The Site, including the {site.name} name, eagle logo, design, text and graphics, is owned by {entity} and protected by law. You may not use them without our written permission.</p>
+      <p>The Site, including the {site.name} name, shield logo, design, text and graphics, is owned by {entity} and protected by law. You may not use them without our written permission.</p>
 
       <h2>9. Third-party sites</h2>
       <p>The Site may link to third-party websites. We are not responsible for their content, policies or practices.</p>

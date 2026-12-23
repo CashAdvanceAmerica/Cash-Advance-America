@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
   }
 
   const date = new Date().toISOString().slice(0, 10);
-  const file = ref ? `patriot-finance-${ref.replace(/[^A-Za-z0-9-]/g, "")}.csv` : `patriot-finance-applications-${date}.csv`;
+  const file = ref ? `cash-advance-america-${ref.replace(/[^A-Za-z0-9-]/g, "")}.csv` : `cash-advance-america-applications-${date}.csv`;
   console.info(`[admin] export ${ref ? "single" : "all"} (${apps.length} record${apps.length === 1 ? "" : "s"})`);
   return new NextResponse(toCsv(apps), {
     headers: {

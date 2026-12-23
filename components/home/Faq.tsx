@@ -28,11 +28,11 @@ export const FAQS: FaqItem[] = [
     a: "To pre-approve eligibility we verify your bank name, account number and routing number, in line with applicable law and the Nacha Operating Rules. The ACH authorization you sign is used only if you move forward with an approved loan: it lets funds be deposited to — and, if you agree, scheduled payments drawn from — your account by ACH. You can revoke it at any time.",
   },
   {
-    q: "Is Patriot Finance a government program or a bank?",
-    a: "No. Patriot Finance is a private company. It is not a bank or a government agency and is not affiliated with or endorsed by any government agency.",
+    q: "Is Cash Advance America a government program or a bank?",
+    a: "No. Cash Advance America is a private company. It is not a bank or a government agency and is not affiliated with or endorsed by any government agency.",
   },
   {
-    q: "Does Patriot Finance follow US lending laws?",
+    q: "Does Cash Advance America follow US lending laws?",
     a: "Yes. Our process is designed to comply with applicable US federal and state laws and acts, including the Fair Credit Reporting Act, the Gramm-Leach-Bliley Act, the Equal Credit Opportunity Act, the Truth in Lending Act, the Electronic Fund Transfer Act, the E-SIGN Act and the Nacha Operating Rules.",
   },
 ];

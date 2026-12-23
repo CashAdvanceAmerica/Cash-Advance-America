@@ -1,71 +1,78 @@
 import { useId } from "react";
-import { EAGLE_LAYERS } from "./eagle-paths";
+import { MARK_LAYERS } from "./mark-paths";
 
-type MarkProps = { className?: string; title?: string; /** "dark" bg (default) uses navy cut-outs; "light" bg uses the same palette */ tone?: "dark" | "light" };
+type MarkProps = { className?: string; title?: string };
 
-export function EagleMark({ className, title = "Patriot Finance", tone = "dark" }: MarkProps) {
-  const id = useId().replace(/:/g, "");
-  const navy = tone === "dark" ? "#07152F" : "#ffffff";
-  const fills: Record<string, string> = {
+/** Cash Advance America emblem: stars-and-stripes shield with a rising arrow. */
+export function BrandMark({ className, title = "Cash Advance America" }: MarkProps) {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const fills = {
     red: `url(#r${id})`,
-    white: tone === "dark" ? `url(#w${id})` : `url(#wl${id})`,
+    white: `url(#w${id})`,
     gold: `url(#g${id})`,
-    navy,
-    royal: "#12346B",
-    eye: "#d9a441",
+    navy: "#0a1a40",
+    royal: `url(#b${id})`,
     star: "#ffffff",
   };
   return (
-    <svg viewBox="0 0 120 100" className={className} role="img" aria-label={title}>
+    <svg viewBox="0 0 120 120" className={className} role="img" aria-label={title}>
       <defs>
-        <linearGradient id={`w${id}`} x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id={`w${id}`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#ffffff" />
-          <stop offset="1" stopColor="#c9d2e3" />
+          <stop offset="1" stopColor="#cdd6e8" />
         </linearGradient>
-        <linearGradient id={`wl${id}`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#1a3f7d" />
-          <stop offset="1" stopColor="#07152F" />
+        <linearGradient id={`g${id}`} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#ffe09a" />
+          <stop offset="0.5" stopColor="#f0ad35" />
+          <stop offset="1" stopColor="#b9771a" />
         </linearGradient>
-        <linearGradient id={`g${id}`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#f6d27a" />
-          <stop offset="1" stopColor="#d99a2b" />
+        <linearGradient id={`r${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#ee2342" />
+          <stop offset="1" stopColor="#a50d25" />
         </linearGradient>
-        <linearGradient id={`r${id}`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="#e03a4f" />
-          <stop offset="1" stopColor="#a81c2f" />
+        <linearGradient id={`b${id}`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#2454ad" />
+          <stop offset="1" stopColor="#12306b" />
         </linearGradient>
       </defs>
-      {EAGLE_LAYERS.map((l, i) => (
+      {MARK_LAYERS.map((l, i) => (
         <path key={i} d={l.d} fill={fills[l.fill]} />
       ))}
     </svg>
   );
 }
 
-type LogoProps = { className?: string; tone?: "dark" | "light"; compact?: boolean };
-
-/** Primary horizontal logo: eagle mark + PATRIOT / — FINANCE — wordmark. */
-export function Logo({ className = "", tone = "dark", compact = false }: LogoProps) {
-  const word = tone === "dark" ? "text-white" : "text-navy-900";
+/** Three tapering speed lines either side of the AMERICA banner. */
+function SpeedLines({ flip = false }: { flip?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
-      <EagleMark className="h-10 w-12 shrink-0 drop-shadow-[0_4px_14px_rgba(201,38,58,0.25)]" tone={tone} />
-      {!compact && (
-        <>
-          <span aria-hidden className="h-8 w-px bg-gradient-to-b from-transparent via-gold-400/80 to-transparent" />
-          <span className="flex flex-col leading-none" aria-hidden>
-            <span className={`font-display text-[19px] font-extrabold italic tracking-[0.02em] ${word}`}>
-              PATRIOT
-            </span>
-            <span className="mt-1 flex items-center gap-1.5">
-              <span className="hidden h-px w-3 bg-gold-400 min-[360px]:block" />
-              <span className="font-display text-[9.5px] font-bold tracking-[0.42em] text-gold-400">FINANCE</span>
-              <span className="hidden h-px w-3 bg-gold-400 min-[360px]:block" />
-            </span>
+    <svg viewBox="0 0 30 16" className={`h-3 min-w-0 flex-1 ${flip ? "-scale-100" : ""}`} preserveAspectRatio="none">
+      <path d="M0 1 H30 L29 4 H2 Z M5 6.5 H28 L27 9.5 H7 Z M10 12 H26 L25 15 H12 Z" fill="var(--color-patriot-500)" />
+    </svg>
+  );
+}
+
+type LogoProps = { className?: string; tone?: "dark" | "light" };
+
+/** Primary horizontal logo: shield + CASH ADVANCE over the AMERICA banner. */
+export function Logo({ className = "", tone = "dark" }: LogoProps) {
+  return (
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <span aria-hidden className="shrink-0">
+        <BrandMark className="emblem-3d h-12 w-12" />
+      </span>
+      <span className="flex flex-col leading-none" aria-hidden>
+        <span className={`whitespace-nowrap font-display text-[19px] font-extrabold italic ${tone === "dark" ? "text-white" : "text-navy-900"}`}>
+          CASH ADVANCE
+        </span>
+        <span className="mt-1 flex items-center gap-1">
+          <SpeedLines />
+          <span className="-skew-x-[18deg] bg-gradient-to-b from-patriot-500 to-patriot-600 px-2 py-[3px]">
+            <span className="block skew-x-[6deg] pl-[0.2em] font-display text-[10px] font-extrabold tracking-[0.2em] text-white">AMERICA</span>
           </span>
-          <span className="sr-only">Patriot Finance</span>
-        </>
-      )}
+          <SpeedLines flip />
+        </span>
+      </span>
+      <span className="sr-only">Cash Advance America</span>
     </span>
   );
 }

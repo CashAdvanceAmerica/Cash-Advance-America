@@ -86,7 +86,7 @@ export function VideoShowcase() {
         <Reveal className="mx-auto flex max-w-2xl flex-col items-center gap-4 text-center">
           <span className="eyebrow"><span className="h-px w-6 bg-gold-400" />Watch<span className="h-px w-6 bg-gold-400" /></span>
           <h2 className="text-3xl font-semibold leading-[1.1] sm:text-4xl lg:text-5xl">
-            See what we offer <span className="text-gradient-gold">in 30 seconds.</span>
+            See what we offer <span className="text-gradient-brand">in 30 seconds.</span>
           </h2>
           <p className="text-base leading-relaxed text-silver-300 sm:text-lg">Three short films on our loan options, the credit score check and how your information is protected.</p>
         </Reveal>

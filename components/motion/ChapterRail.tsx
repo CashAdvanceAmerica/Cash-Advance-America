@@ -37,7 +37,7 @@ export function ChapterRail() {
               </span>
               <motion.span
                 className="block h-px"
-                animate={{ width: i === active ? 28 : 12, backgroundColor: i === active ? "#D9B56D" : "rgba(233,237,245,0.3)" }}
+                animate={{ width: i === active ? 28 : 12, backgroundColor: i === active ? "#e9a63a" : "rgba(233,237,245,0.3)" }}
                 transition={{ type: "spring", stiffness: 300, damping: 26 }}
               />
             </button>

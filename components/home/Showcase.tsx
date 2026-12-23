@@ -13,6 +13,7 @@ import { Magnetic } from "@/components/motion/Magnetic";
 import { TextReveal } from "@/components/motion/TextReveal";
 import { Counter } from "@/components/motion/Counter";
 import { site } from "@/lib/site";
+import { Tilt } from "@/components/ui/Tilt";
 
 const OrbitScene = dynamic(() => import("./OrbitScene"), { ssr: false });
 
@@ -64,7 +65,7 @@ export function CreditShowcase() {
 
         <motion.div style={{ y }} className="relative mx-auto aspect-square w-full max-w-[520px]">
           {use3D ? <OrbitScene progress={scrollYProgress} /> : (
-            <div aria-hidden className="absolute inset-[8%] rounded-full border border-gold-400/20 [box-shadow:0_0_120px_rgba(42,91,176,0.35)_inset]" />
+            <div aria-hidden className="absolute inset-[8%] rounded-full border border-gold-400/20 [box-shadow:0_0_120px_rgba(44,98,190,0.35)_inset]" />
           )}
           <div className="absolute inset-0 grid place-items-center">
             <div className="glass-strong rounded-[32px] px-6 pb-6 pt-4">
@@ -103,7 +104,7 @@ function StackCard({ i, total, progress, stacked }: { i: number; total: number; 
         className="relative flex w-full will-change-transform [contain:paint] md:min-h-[58vh] max-w-6xl origin-top flex-col justify-center overflow-hidden rounded-[36px] border border-white/12 bg-gradient-to-br from-navy-800 via-navy-900 to-navy-950 p-8 shadow-[0_-24px_48px_-16px_rgba(0,0,0,0.85)] sm:p-14"
       >
         {stacked && <motion.div aria-hidden style={{ opacity: dim }} className="pointer-events-none absolute inset-0 z-10 bg-navy-950" />}
-        <div aria-hidden className="absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full opacity-70" style={{ background: "radial-gradient(closest-side, rgba(201,38,58,0.28), rgba(42,91,176,0.14) 55%, transparent)" }} />
+        <div aria-hidden className="absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full opacity-70" style={{ background: "radial-gradient(closest-side, rgba(200,16,46,0.28), rgba(44,98,190,0.14) 55%, transparent)" }} />
         <span aria-hidden className="pointer-events-none absolute -bottom-16 right-6 font-display text-[10rem] font-bold leading-none text-white/[0.035] sm:text-[16rem]">0{i + 1}</span>
         <div className="relative grid gap-10 md:grid-cols-[1.1fr_1fr]">
           <div>
@@ -115,8 +116,8 @@ function StackCard({ i, total, progress, stacked }: { i: number; total: number; 
             </Link>
           </div>
           <div className="flex flex-col justify-between gap-6">
-            <div className="grid h-20 w-20 place-items-center rounded-3xl border border-white/15 bg-white/5 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
-              <Icon className="h-9 w-9 text-gold-300" strokeWidth={1.4} />
+            <div className="icon-3d h-24 w-24 rounded-[28px]">
+              <Icon className="h-10 w-10" strokeWidth={1.5} />
             </div>
             <ul className="space-y-2.5">
               {loan.uses.slice(0, 3).map((u) => (
@@ -204,13 +205,15 @@ export function HorizontalSteps() {
         </div>
         <motion.div ref={track} style={reduce ? undefined : { x }} className="flex flex-col gap-6 px-5 sm:px-8 lg:flex-row lg:pl-[max(2rem,calc((100vw-80rem)/2+2rem))]">
           {STEPS.map((s) => (
-            <article key={s.n} className="glass group relative flex min-h-[240px] shrink-0 flex-col justify-between gap-8 overflow-hidden rounded-[28px] p-7 sm:p-10 lg:min-h-[340px] lg:rounded-[32px] lg:w-[38vw] lg:max-w-[560px]">
+            <article key={s.n} className="shrink-0 lg:w-[38vw] lg:max-w-[560px]">
+              <Tilt max={5} className="flex min-h-[240px] flex-col justify-between gap-8 overflow-hidden rounded-[28px] p-7 sm:p-10 lg:min-h-[340px] lg:rounded-[32px]">
               <span aria-hidden className="pointer-events-none absolute -right-4 -top-10 font-display text-[11rem] font-bold leading-none text-white/[0.04] transition-colors duration-700 group-hover:text-gold-400/10">{s.n}</span>
               <span className="font-mono text-sm text-gold-400">STEP {s.n}</span>
               <div>
                 <h3 className="text-2xl font-semibold sm:text-3xl">{s.title}</h3>
                 <p className="mt-4 max-w-sm text-silver-300">{s.body}</p>
               </div>
+              </Tilt>
             </article>
           ))}
           <div className="hidden shrink-0 items-center lg:flex lg:w-[30vw]">
@@ -235,7 +238,7 @@ export function Stats() {
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-y-12 px-5 sm:px-8 lg:grid-cols-4">
         {items.map((it, i) => (
           <motion.div key={it.label} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }} className="border-l border-white/10 pl-6">
-            <p className="whitespace-nowrap font-display text-3xl font-semibold text-gradient-gold min-[400px]:text-4xl sm:text-6xl">{it.node}</p>
+            <p className="whitespace-nowrap font-display text-3xl font-semibold text-gradient-brand min-[400px]:text-4xl sm:text-6xl">{it.node}</p>
             <p className="mt-2 text-sm text-silver-500">{it.label}</p>
           </motion.div>
         ))}

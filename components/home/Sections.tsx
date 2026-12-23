@@ -2,10 +2,12 @@ import { ShieldCheck, Lock, Eye, FileText, KeyRound, UserCheck, ArrowRight, Mail
 import { Reveal } from "@/components/ui/Reveal";
 import { ButtonLink } from "@/components/ui/Button";
 import { SectionHeading } from "@/components/ui/Section";
-import { EagleMark } from "@/components/brand/Logo";
+import { BrandMark } from "@/components/brand/Logo";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { WhatsAppIcon } from "@/components/ui/WhatsApp";
 import { site } from "@/lib/site";
+import { Tilt } from "@/components/ui/Tilt";
+import { CtaVisual } from "@/components/three/CtaVisual";
 
 export function TrustStrip() {
   const items = [
@@ -19,7 +21,7 @@ export function TrustStrip() {
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px px-5 sm:px-8 lg:grid-cols-4">
         {items.map(({ icon: Icon, label, sub }, i) => (
           <Reveal key={label} delay={i * 0.06} className="flex items-center gap-4 py-7 lg:justify-center">
-            <Icon className="h-6 w-6 shrink-0 text-gold-400" strokeWidth={1.5} aria-hidden />
+            <span className="icon-3d h-11 w-11 shrink-0 rounded-xl" aria-hidden><Icon className="h-5 w-5" strokeWidth={1.7} /></span>
             <div>
               <p className="text-sm font-semibold text-white">{label}</p>
               <p className="text-xs text-silver-500">{sub}</p>
@@ -40,7 +42,7 @@ export function HowItWorks() {
   return (
     <section className="relative py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <SectionHeading eyebrow="How it works" title={<>Three clear steps.<br className="hidden sm:block" /> <span className="text-gradient-gold">No surprises.</span></>} />
+        <SectionHeading eyebrow="How it works" title={<>Three clear steps.<br className="hidden sm:block" /> <span className="text-gradient-brand">No surprises.</span></>} />
         <div className="relative mt-16 grid gap-6 lg:grid-cols-3">
           <div aria-hidden className="hairline absolute left-[16%] right-[16%] top-12 hidden lg:block" />
           {steps.map((s, i) => (
@@ -48,7 +50,7 @@ export function HowItWorks() {
               <div className="glass h-full rounded-3xl p-8">
                 <div className="relative mb-6 grid h-24 w-24 place-items-center">
                   <div className="absolute inset-0 rounded-full bg-gradient-to-br from-royal-500/40 to-patriot-600/20 blur-xl" />
-                  <div className="relative grid h-20 w-20 place-items-center rounded-full border border-white/15 bg-navy-900 font-display text-2xl font-semibold text-gradient-gold">
+                  <div className="relative grid h-20 w-20 place-items-center rounded-full border border-white/15 bg-navy-900 font-display text-2xl font-semibold text-gradient-brand">
                     {s.n}
                   </div>
                 </div>
@@ -76,7 +78,7 @@ export function SecurityBento() {
         <div className="mt-16 grid gap-5 lg:grid-cols-6 lg:grid-rows-2">
           <Reveal className="lg:col-span-3 lg:row-span-2">
             <div className="glass-strong relative h-full overflow-hidden rounded-3xl p-8 sm:p-10">
-              <EagleMark className="absolute -bottom-10 -right-10 w-72 opacity-[0.12]" />
+              <BrandMark className="absolute -bottom-10 -right-10 w-72 opacity-[0.12]" />
               <ShieldCheck className="h-9 w-9 text-gold-400" strokeWidth={1.4} />
               <h3 className="mt-6 text-2xl font-semibold sm:text-3xl">Layered encryption</h3>
               <p className="mt-4 max-w-md leading-relaxed text-silver-300">
@@ -98,13 +100,13 @@ export function SecurityBento() {
             { icon: FileText, title: "Plain-language policies", body: "Privacy, terms and disclosures written to be read, not skimmed past." },
           ].map(({ icon: Icon, title, body }, i) => (
             <Reveal key={title} delay={0.08 * (i + 1)} className="lg:col-span-3 xl:col-span-3">
-              <div className="glass flex h-full gap-5 rounded-3xl p-7">
-                <Icon className="h-6 w-6 shrink-0 text-gold-400" strokeWidth={1.5} />
-                <div>
+              <Tilt className="flex gap-5 rounded-3xl p-7">
+                <span className="icon-3d h-12 w-12 shrink-0 rounded-2xl"><Icon className="h-5 w-5" strokeWidth={1.7} /></span>
+                <div className="[transform:translateZ(24px)]">
                   <h3 className="font-semibold">{title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-silver-300">{body}</p>
                 </div>
-              </div>
+              </Tilt>
             </Reveal>
           ))}
         </div>
@@ -174,7 +176,7 @@ export function ContactSection() {
               </div>
             )}
             <p className="text-xs leading-relaxed text-silver-500">
-              Official messages from us only come from <span className="text-silver-300">@patriotfinance.site</span>. If you
+              Official messages from us only come from <span className="text-silver-300">@cashadvanceamerica.site</span>. If you
               receive a suspicious message claiming to be from {site.name}, forward it to {site.email.contact}.
             </p>
           </Reveal>
@@ -195,8 +197,8 @@ export function CtaBand({ title = "Ready to see your options?", body = "Start wi
       <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] border border-white/10 bg-gradient-to-br from-royal-700 via-navy-900 to-navy-950 p-10 sm:p-16">
         <div aria-hidden className="absolute -right-20 -top-20 h-80 w-80 rounded-full bg-patriot-600/30 blur-[100px]" />
         <div aria-hidden className="absolute -bottom-24 left-10 h-72 w-72 rounded-full bg-gold-400/15 blur-[100px]" />
-        <EagleMark className="absolute -right-6 bottom-[-30px] hidden w-80 opacity-20 md:block" />
-        <div className="relative max-w-2xl">
+        <CtaVisual />
+        <div className="relative max-w-2xl md:max-w-[56%]">
           <h2 className="text-3xl font-semibold sm:text-5xl">{title}</h2>
           <p className="mt-4 text-lg text-silver-300">{body}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

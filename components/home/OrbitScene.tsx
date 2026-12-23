@@ -11,10 +11,10 @@ function Rings({ progress }: { progress?: MotionValue<number> }) {
   const g = useRef<THREE.Group>(null);
   const rings = useMemo(
     () => [
-      { r: 2.3, t: 0.045, color: "#D9B56D", rot: [1.2, 0.2, 0] as const, speed: 0.25 },
-      { r: 2.0, t: 0.06, color: "#C9263A", rot: [0.4, 1.1, 0.3] as const, speed: -0.32 },
+      { r: 2.3, t: 0.045, color: "#e9a63a", rot: [1.2, 0.2, 0] as const, speed: 0.25 },
+      { r: 2.0, t: 0.06, color: "#d0112f", rot: [0.4, 1.1, 0.3] as const, speed: -0.32 },
       { r: 1.7, t: 0.05, color: "#e9edf5", rot: [1.9, 0.6, 0.9] as const, speed: 0.4 },
-      { r: 2.6, t: 0.02, color: "#2a5bb0", rot: [0.9, -0.4, 1.4] as const, speed: -0.18 },
+      { r: 2.6, t: 0.02, color: "#2c62be", rot: [0.9, -0.4, 1.4] as const, speed: -0.18 },
     ],
     [],
   );
@@ -41,7 +41,7 @@ function Rings({ progress }: { progress?: MotionValue<number> }) {
       ))}
       <mesh>
         <sphereGeometry args={[1.25, 64, 64]} />
-        <meshPhysicalMaterial color="#0b1f45" metalness={0.2} roughness={0.05} transmission={0.6} thickness={1.2} transparent opacity={0.55} clearcoat={1} />
+        <meshPhysicalMaterial color="#0f2555" metalness={0.2} roughness={0.05} transmission={0.6} thickness={1.2} transparent opacity={0.55} clearcoat={1} />
       </mesh>
     </group>
   );
@@ -60,7 +60,7 @@ export default function OrbitScene({ progress }: { progress?: MotionValue<number
       <Canvas dpr={[1, 1.5]} frameloop={visible ? "always" : "never"} camera={{ position: [0, 0, 7], fov: 40 }} gl={{ alpha: true, antialias: true }}>
         <ambientLight intensity={0.3} />
         <directionalLight position={[3, 4, 5]} intensity={2} />
-        <pointLight position={[-4, -2, 2]} intensity={14} color="#C9263A" />
+        <pointLight position={[-4, -2, 2]} intensity={14} color="#d0112f" />
         <Environment resolution={128}>
           <Lightformer intensity={2} position={[0, 4, -5]} scale={[10, 2, 1]} />
           <Lightformer intensity={1.5} position={[-5, 0, 2]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} color="#ff6b7d" />
