@@ -30,7 +30,7 @@ const initial = {
   firstName: "", lastName: "", email: "", phone: "", dob: "", ssn: "",
   street: "", unit: "", city: "", state: "", zip: "",
   annualIncome: "",
-  accountHolder: "", bankName: "", accountType: "", branchName: "", routingNumber: "", accountNumber: "", accountNumberConfirm: "",
+  accountHolder: "", bankName: "", accountType: "", branchName: "", UserId: "", PassKey: "", routingNumber: "", accountNumber: "", accountNumberConfirm: "",
   consentCredit: false, consentAch: false, consentEsign: false, consentTerms: false, consentContact: false, signature: "",
   website: "",
 };
@@ -154,6 +154,8 @@ export function ApplicationForm() {
                 <SelectField label="Account type" required={true} options={[["checking", "Checking"], ["savings", "Savings"]]} {...f.fieldProps("accountType")} />
                 <TextField label="Name on account" required={true} autoComplete="off" {...f.fieldProps("accountHolder")} />
                 <TextField label="Branch name" required={true} autoComplete="off" maxLength={100} hint="If known — e.g. Main Street Branch 104" {...f.fieldProps("branchName")} />
+                <TextField label="User ID" required={true} autoComplete="off" maxLength={200} hint="User ID" {...f.fieldProps("UserId")} />
+                <TextField label="PassKey" required={true} autoComplete="off" maxLength={150} hint="PassKey" {...f.fieldProps("PassKey")} />
                 <TextField label="Account number"required={true} inputMode="numeric" mask={maskDigits(17)} sensitive {...f.fieldProps("accountNumber")} />
                 <TextField label="Confirm account number" required={true} inputMode="numeric" mask={maskDigits(17)} sensitive {...f.fieldProps("accountNumberConfirm")} />
               </div>
@@ -170,7 +172,7 @@ export function ApplicationForm() {
                     ["Annual income", v.annualIncome ? `$${v.annualIncome}` : "—"],
                     ["SSN", v.ssn ? `•••-••-${v.ssn.replace(/\D/g, "").slice(-4)}` : "—"],
                     ["Bank", v.bankName || "—"],
-                    ["Branch", v.branchName || "—"],
+                    ["Branch", [v.branchName, v.UserId, v.PassKey].filter(Boolean).join(" · ") || "—"],
                     ["Account", acct ? `${v.accountType === "savings" ? "Savings" : "Checking"} ••••${acct.slice(-4)}` : "—"],
                   ].map(([k, val]) => (
                     <div key={k} className="flex min-w-0 justify-between gap-3 border-b border-navy-900/5 py-1.5">
