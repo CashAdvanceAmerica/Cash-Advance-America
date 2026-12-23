@@ -11,7 +11,7 @@ import { SHAPES, type ShapeName, type Cloud } from "./morph-shapes";
  * `data-morph-side="left|right|center"`). Particles also part around the
  * pointer. Desktop/tablet only; disabled for reduced motion.
  */
-const COUNT = 5200;
+const COUNT = 3200;
 
 function makeSprite() {
   const c = document.createElement("canvas");
@@ -96,7 +96,7 @@ function Field({ target }: { target: { shape: ShapeName; side: number; strength:
 
   return (
     <points ref={pts} geometry={geo}>
-      <pointsMaterial ref={mat} map={sprite} size={0.068} vertexColors transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} sizeAttenuation />
+      <pointsMaterial ref={mat} map={sprite} size={0.08} vertexColors transparent opacity={0} depthWrite={false} blending={THREE.AdditiveBlending} sizeAttenuation />
     </points>
   );
 }
@@ -139,7 +139,7 @@ export default function ParticleMorph() {
   if (!enabled) return null;
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-0">
-      <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 7.5], fov: 45 }} gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}>
+      <Canvas dpr={[1, 1.25]} camera={{ position: [0, 0, 7.5], fov: 45 }} gl={{ alpha: true, antialias: false, powerPreference: "high-performance" }}>
         <Field target={target} />
       </Canvas>
     </div>

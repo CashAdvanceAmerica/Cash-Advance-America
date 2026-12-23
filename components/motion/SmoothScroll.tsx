@@ -15,7 +15,16 @@ export function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (!window.matchMedia("(pointer: fine)").matches) return;
-    const lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, smoothWheel: true, anchors: { offset: -100 }, autoRaf: true });
+    const lenis = new Lenis({
+      duration: 1.1,
+      // easeOutExpo — a smooth, well-damped settle
+      easing: (t) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      syncTouch: false,
+      anchors: { offset: -100 },
+      autoRaf: true,
+    });
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     if (scrollLocked()) lenis.stop();
     return () => {

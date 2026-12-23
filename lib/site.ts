@@ -24,10 +24,10 @@ export const site = {
     /** wa.me link with a neutral pre-filled greeting (never ask users to send SSN or bank details here). */
     url: "https://wa.me/17278080006?text=" + encodeURIComponent("Hi Cash Advance America, I have a question."),
   },
-  address: "97 E River Dr, East Hartford, CT 06108, USA" as string | null, // physical business address
-  addressLines: ["97 E River Dr", "East Hartford, CT 06108", "United States"],
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("97 E River Dr, East Hartford, CT 06108"),
-  mapsEmbedUrl: "https://www.google.com/maps?q=" + encodeURIComponent("97 E River Dr, East Hartford, CT 06108") + "&z=15&output=embed",
+  address: "94 E River Dr, East Hartford, CT 06108, USA" as string | null, // physical business address
+  addressLines: ["94 E River Dr", "East Hartford, CT 06108", "United States"],
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("94 E River Dr, East Hartford, CT 06108"),
+  mapsEmbedUrl: "https://www.google.com/maps?q=" + encodeURIComponent("94 E River Dr, East Hartford, CT 06108") + "&z=15&output=embed",
   nmls: null as string | null, // NMLS ID, if applicable
   stateLicenses: [] as { state: string; license: string }[],
   /**
