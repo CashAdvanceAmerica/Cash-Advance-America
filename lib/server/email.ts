@@ -108,6 +108,7 @@ function layout(body: string) {
 <tr><td style="padding:28px;font-size:15px;line-height:1.6">${body}</td></tr>
 <tr><td style="padding:18px 28px;background:#E9EDF5;font-size:12px;color:#4a5875">
 <strong style="color:#c8102e">${esc(site.tagline)}</strong><br>
+<a href="${site.url}/apply" style="color:#c8102e;font-weight:600;text-decoration:none">Apply &amp; check your credit →</a><br>
 This message was sent by ${site.name} (${site.url}). Our process abides by applicable US federal and state laws.
 Questions? ${site.email.contact} · WhatsApp ${site.whatsapp.display}${site.address ? `<br>${esc(site.address)}` : ""}
 <br><span style="color:#6b7894">🔒 TLS &amp; AES-256 encrypted · GLBA · FCRA · ECOA · E-SIGN · Nacha</span></td></tr></table></td></tr></table></body></html>`;
